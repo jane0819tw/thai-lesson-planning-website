@@ -22,7 +22,8 @@ function viewBoxOf(char: string, data: StrokeData): string {
   return `${V / 2 - half} ${cy - half} ${half * 2} ${half * 2}`
 }
 
-export default function StrokePlayer({ char, data }: { char: string; data: StrokeData }) {
+// onClose：放在投影片頁面裡用（只有筆畫：按鈕縮成圖示、沒有筆數與草稿註記，點格子就播放，多一個收起按鈕）
+export default function StrokePlayer({ char, data, onClose }: { char: string; data: StrokeData; onClose?: () => void }) {
   const total = data.strokes.length
   const mg = useMarkGhost(data.scale === 'mark' ? char : null) // 聲調符號：用字型畫真正的符號當底
   const [pos, setPos] = useState(0)          // 0..total；整數部分＝已完成筆數，小數＝目前這筆的進度
@@ -72,8 +73,8 @@ export default function StrokePlayer({ char, data }: { char: string; data: Strok
   const stop = () => setMode(null)
 
   return (
-    <div className={`stroke${data.scale === 'mark' ? ' mark' : ''}`}>
-      <svg viewBox={viewBoxOf(char, data)} role="img" aria-label={`${char} 的筆順`}>
+    <div className={`stroke${data.scale === 'mark' ? ' mark' : ''}${onClose ? ' inpage' : ''}`}>
+      <svg viewBox={viewBoxOf(char, data)} role="img" aria-label={`${char} 的筆順`} onClick={onClose && (() => play('normal'))}>
         {(data.scale === 'mark' ? guideLines().slice(0, 2) : guideLines(data.fs)).map((y, i) => <line key={y} x1={8} x2={V - 8} y1={y} y2={y} className={i === 2 ? 'guide base' : 'guide'} />)}
         <line x1={V / 2} x2={V / 2} y1={30} y2={V - 20} className="guide v" />
         {data.ghost === 'path' && mg
@@ -94,15 +95,17 @@ export default function StrokePlayer({ char, data }: { char: string; data: Strok
         {dot && <circle cx={dot.x} cy={dot.y} r={7} className="penTip" />}
       </svg>
       <div className="strokebar">
-        <button onClick={() => play('normal')}>▶ 播放</button>
-        <button onClick={() => play('slow')}>🐢 慢速播放</button>
-        {mode && <button onClick={stop}>⏸ 暫停</button>}
-        <button onClick={() => { stop(); set(Math.max(0, Math.ceil(posRef.current) - 1)) }} disabled={pos === 0}>上一筆</button>
-        <button onClick={() => { stop(); set(Math.min(total, Math.floor(posRef.current) + 1)) }} disabled={done >= total}>下一筆</button>
+        <button onClick={() => play('normal')} aria-label="播放">{onClose ? '▶' : '▶ 播放'}</button>
+        <button onClick={() => play('slow')} aria-label="慢速播放">{onClose ? '🐢' : '🐢 慢速播放'}</button>
+        {!onClose && mode && <button onClick={stop}>⏸ 暫停</button>}
+        <button onClick={() => { stop(); set(Math.max(0, Math.ceil(posRef.current) - 1)) }} disabled={pos === 0} aria-label="上一筆">{onClose ? '‹' : '上一筆'}</button>
+        <button onClick={() => { stop(); set(Math.min(total, Math.floor(posRef.current) + 1)) }} disabled={done >= total} aria-label="下一筆">{onClose ? '›' : '下一筆'}</button>
         <button onClick={() => { stop(); set(total) }}>全部</button>
-        <span className="muted small">{Math.min(total, done + (active ? 1 : 0))} / {total}</span>
+        {onClose
+          ? <button onClick={onClose} aria-label="收起筆順">✕</button>
+          : <span className="muted small">{Math.min(total, done + (active ? 1 : 0))} / {total}</span>}
       </div>
-      {data.draft && <p className="small muted">※ 筆順為自動產生的草稿，待老師確認。</p>}
+      {data.draft && !onClose && <p className="small muted">※ 筆順為自動產生的草稿，待老師確認。</p>}
     </div>
   )
 }

@@ -5,7 +5,8 @@ import ZoomImage from './ZoomImage'
 import WordList from './WordList'
 import VowelText from './VowelText'
 import MouthFigure from './MouthFigure'
-import { vowelForm, vowelSpeech } from '../strokes'
+import StrokePlayer from './StrokePlayer'
+import { getStrokes, vowelForm, vowelSpeech } from '../strokes'
 
 // 課程頁與投影片共用的卡片：母音卡、練習卡內容、補充卡（投影片一張卡一頁）
 const img = (src: string) => /^(https?:|data:|\/)/.test(src) ? src : `${import.meta.env.BASE_URL}${src}`
@@ -34,7 +35,8 @@ export function VowelWords({ words, showZh, showRoman = false }: { words: Lesson
 
 // 母音卡：音標＋長短音大字（點了看筆順）＋拼讀表＋例字
 // aside：列印講義放在母音右邊的練字格（有 aside 時，拼讀表和例字排成同一列，見 .vcard.has-aside）
-export function VowelCard({ v, showZh, onOpen, aside }: { v: Lesson['vowels'][number]; showZh: boolean; onOpen: (x: { char: string; ipa: string }) => void; aside?: ReactNode }) {
+// onCloseStroke：投影片打開筆順時，大字原位換成筆畫
+export function VowelCard({ v, showZh, onOpen, aside, onCloseStroke }: { v: Lesson['vowels'][number]; showZh: boolean; onOpen: (x: { char: string; ipa: string }) => void; aside?: ReactNode; onCloseStroke?: () => void }) {
   return (
     <article className={aside ? 'vcard has-aside' : 'vcard'}>
       <div className="vhead">
@@ -42,10 +44,10 @@ export function VowelCard({ v, showZh, onOpen, aside }: { v: Lesson['vowels'][nu
         <div className="vforms">
           {[[v.short, '短音'], [v.long, v.short ? '長音' : '']].map(([f, label], i) => f ? (
             <div key={i} className="vform-wrap">
-              <button className="vform th" onClick={() => onOpen({ char: vowelForm(f), ipa: v.ipa })} aria-label={`查看 ${vowelForm(f)} 的筆順`}>
+              {onCloseStroke && getStrokes(vowelForm(f)) ? <div className="pt-vstroke"><StrokePlayer char={vowelForm(f)} data={getStrokes(vowelForm(f))!} onClose={onCloseStroke} />{label && <span className="vlabel">{label}</span>}</div> : <button className="vform th" onClick={() => onOpen({ char: vowelForm(f), ipa: v.ipa })} aria-label={`查看 ${vowelForm(f)} 的筆順`}>
                 <span className="vglyph"><VowelText form={f} /></span>
                 {label && <span className="vlabel">{label}</span>}
-              </button>
+              </button>}
               <SpeakButton text={vowelSpeech(f)} />
             </div>
           ) : null)}

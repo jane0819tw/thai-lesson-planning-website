@@ -7,6 +7,8 @@ import { nameText } from '../audio/speak'
 import WordIcon from './WordIcon'
 import ToneTableView from './ToneTableView'
 import LetterDialog from './LetterDialog'
+import StrokePlayer from './StrokePlayer'
+import { getStrokes } from '../strokes'
 import DiagramView from './DiagramView'
 import ZoomImage from './ZoomImage'
 import RuleExtras from './RuleExtras'
@@ -23,7 +25,8 @@ import { ReviewSlide, RuleFillSlide, hasRulesBefore } from './ReviewFill'
 const GROUP_ZH = { mid: '中子音 MC', high: '高子音 HC', lcp: '低子音 LCp', lcs: '低子音 LCs' } as const
 interface Slide { section: string; body: ReactNode; letter?: number; chapter?: number; uniform?: string; final?: number }  // final：尾音頁是第幾個尾音（上方圓圈用）； uniform：同一組的頁用同一個縮放比例（L2 母音頁寬度一致：以這組最高的那頁來縮）  // letter：子音頁是第幾個子音（上方的子音進度圓圈用）；chapter：屬於第幾章（上方章節列用，封面沒有）
 const PEN_COLORS = ['#e11d48', '#2563eb', '#16a34a']
-interface View { showZh: boolean; showRoman: boolean; openLetter: (c: Consonant) => void; openVowel: (x: { char: string; ipa: string }) => void }
+// showStroke：筆順直接放在子音頁、母音頁裡（大字原位換成筆畫）；toggleStroke 開關
+interface View { showZh: boolean; showRoman: boolean; showStroke: boolean; toggleStroke: () => void; openLetter: (c: Consonant) => void; openVowel: (x: { char: string; ipa: string }) => void }
 
 // 投影時說明文字分點：遇到「。」「；」就換一點（括號、引號裡的不算），句尾標點拿掉；原本用 \n 分行的照舊
 const points = (body: string) => {
@@ -95,7 +98,9 @@ function buildSlides(l: Lesson, v: View): Slide[] {
       const hasWords = l.consonants.some(c => c.words.length)
       l.consonants.forEach((c, i) => { s.push({ section: `${label} ${i + 1}/${l.consonants.length}`, letter: i, uniform: hasWords ? 'letter' : undefined, body: (
         <article className="pt-letter">
-          <button className="pt-char th" onClick={() => v.openLetter(c)} aria-label={`查看 ${c.char} 的筆順`}>{c.char}</button>
+          {v.showStroke && getStrokes(c.char)
+            ? <div className="pt-char-stroke"><StrokePlayer char={c.char} data={getStrokes(c.char)!} onClose={v.toggleStroke} /></div>
+            : <button className="pt-char th" onClick={() => getStrokes(c.char) ? v.toggleStroke() : v.openLetter(c)} aria-label={`查看 ${c.char} 的筆順`}>{c.char}</button>}
           <div className="pt-letter-info">
             <WordIcon char={c.char} label={c.zh} size={96} />
             <div className="th pt-name">{c.name} <SpeakButton text={nameText(c.name)} audioUrl={c.audioUrl} /></div>
@@ -132,7 +137,7 @@ function buildSlides(l: Lesson, v: View): Slide[] {
       for (const vw of vowelsOf(l, k)) {
         if (vw.heading && vowelSections(l).length === 1) s.push({ section: label, body: <div className="pt-title"><h1>{vw.heading}</h1></div> })
         for (const r of vw.preface ?? []) s.push(ruleSlide(r, label))
-        s.push({ section: `${label} ${vw.ipa}`, uniform: 'vowel', body: <VowelCard v={vw} showZh={v.showZh} onOpen={v.openVowel} /> })
+        s.push({ section: `${label} ${vw.ipa}`, uniform: 'vowel', body: <VowelCard v={vw} showZh={v.showZh} onOpen={x => getStrokes(x.char) ? v.toggleStroke() : v.openVowel(x)} onCloseStroke={v.showStroke ? v.toggleStroke : undefined} /> })
         for (const r of vw.after ?? []) s.push(ruleSlide(r, label))
         if (l.vocabAfterVowel === vw.id) vocabSlides(label)
       }
@@ -210,6 +215,8 @@ export default function PresentPage() {
   const [showZh, setShowZh] = useState(false)  // 投影片預設不顯示中文（L1 老師），按 Z 或「中文」打開
   const [showRoman, setShowRoman] = useState(true)
   const [showSpeak, setShowSpeak] = useState(false)  // 喇叭（播放鈕），預設關（L7 老師 2026-11-17），按 S 或「喇叭」打開
+  const [showStroke, setShowStroke] = useState(true)  // 筆順放在頁面裡，預設打開（老師 2026-11-30）；按 ✕、B 或「筆順」收起，點字母再打開；換頁後維持
+  const toggleStroke = useCallback(() => setShowStroke(x => !x), [])
   const [letter, setLetter] = useState<Consonant | null>(null)
   const [vowel, setVowel] = useState<{ char: string; ipa: string } | null>(null)  // 母音筆順視窗
   const [side, setSide] = useState(false)  // 左側縮圖列：滑到畫面最左邊或按 ☰ 打開
@@ -234,7 +241,7 @@ export default function PresentPage() {
   const saveNotes = (t: string) => { setNotes(t); localStorage.setItem(notesKey, t) }
 
   useEffect(() => { getRepository().getLesson(id ?? '').then(l => setLesson(l ?? null)) }, [id])
-  const slides = lesson ? buildSlides(lesson, { showZh, showRoman, openLetter: setLetter, openVowel: setVowel }) : []
+  const slides = lesson ? buildSlides(lesson, { showZh, showRoman, showStroke, toggleStroke, openLetter: setLetter, openVowel: setVowel }) : []
   const n = slides.length
   const go = useCallback((d: number) => setI(k => Math.min(Math.max(k + d, 0), Math.max(n - 1, 0))), [n])
   const exit = useCallback(() => { if (document.fullscreenElement) document.exitFullscreen(); nav(`/reading/lesson/${id}`) }, [id, nav])
@@ -252,6 +259,7 @@ export default function PresentPage() {
       else if (e.key === 'z' || e.key === 'Z') setShowZh(x => !x)
       else if (e.key === 'r' || e.key === 'R') setShowRoman(x => !x)
       else if (e.key === 's' || e.key === 'S') setShowSpeak(x => !x)
+      else if (e.key === 'b' || e.key === 'B') toggleStroke()
       else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.() }
       else if (e.key === 'p' || e.key === 'P') setPen(x => !x)
       else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); setNotesOpen(x => !x) }
@@ -260,7 +268,7 @@ export default function PresentPage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [go, n, exit, letter, vowel, pen])
+  }, [go, n, exit, letter, vowel, pen, toggleStroke])
 
   // 放大到填滿畫面（最多放大 2.6 倍，避免字少的頁面大得誇張）
   const measure = useRef<HTMLDivElement>(null)  // 看不見的量尺寸區：放同一組（uniform）的所有頁，找出最大的寬高
@@ -271,7 +279,7 @@ export default function PresentPage() {
     const minW = Math.max(0, ...kids.map(k => Math.max(k.offsetWidth, k.scrollWidth)))
     fitInto(stage.current, inner.current, 2.6, minH, minW)
   }, [])
-  useLayoutEffect(fit, [fit, i, lesson, showZh, showRoman, showSpeak])
+  useLayoutEffect(fit, [fit, i, lesson, showZh, showRoman, showSpeak, showStroke])
   useEffect(() => {
     let raf = 0
     const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit) })  // 下一個 frame 再縮放，避免 ResizeObserver loop 警告
@@ -303,6 +311,7 @@ export default function PresentPage() {
           {pen && PEN_COLORS.map(c => <button key={c} className={`pt-color${c === penColor ? ' on' : ''}`} style={{ background: c }} onClick={() => setPenColor(c)} aria-label="筆的顏色" />)}
           {strokes.length > 0 && <button onClick={() => setInk(m => ({ ...m, [i]: [] }))}>清除筆跡</button>}
           <button className={notesOpen ? 'on' : undefined} onClick={() => setNotesOpen(x => !x)} title="N">補充</button>
+          <button className={showStroke ? 'on' : undefined} onClick={toggleStroke} title="B">筆順</button>
           <button className={showZh ? 'on' : undefined} onClick={() => setShowZh(x => !x)} title="Z">中文</button>
           <button className={showRoman ? 'on' : undefined} onClick={() => setShowRoman(x => !x)} title="R">拼音</button>
           <button className={showSpeak ? 'on' : undefined} onClick={() => setShowSpeak(x => !x)} title="S">喇叭</button>

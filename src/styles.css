@@ -1039,3 +1039,12 @@ table.tone td.tcover button:hover { background: #3a342b; }
   .handout .picgrid.third .picword img { aspect-ratio: 3 / 2; }
   .h-lesson .sec-practice:has(.picgrid.third) ~ .sec-memes img { max-height: 38mm; }  /* 補充圖縮小，和料理圖、小結放同一頁 */
 }
+
+/* 投影片：筆順放在頁面裡（大字原位換成筆畫） */
+.stroke.inpage svg { cursor: pointer; }
+.stroke.inpage .strokebar { flex-wrap: nowrap; justify-content: center; gap: 5px; margin-top: 6px; }
+.stroke.inpage .strokebar button { white-space: nowrap; padding: 2px 9px; font-size: 14px; line-height: 1.5; }
+.pt-char-stroke { width: 340px; flex: none; }
+.pt-char-stroke .stroke svg { width: 100%; }
+.pt-vstroke { width: 250px; display: flex; flex-direction: column; align-items: center; }
+.pt-vstroke .stroke, .pt-vstroke .stroke svg { width: 100%; }
