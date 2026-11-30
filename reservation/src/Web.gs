@@ -431,7 +431,7 @@ function adminGetState() {
   const since = Date.now() - 86400000;
   const bookings = readBookings_().filter(function (b) { return b['開始'] && new Date(b['實際結束'] || b['開始']).getTime() >= since; })
     .sort(function (a, b) { return new Date(a['開始']) - new Date(b['開始']); })
-    .map(function (b) { return { id: b['編號'], source: b['來源'], name: b['學生'], start: toLocalStr_(b['開始']), length: b['課長'], status: b['狀態'], zoom: b['Zoom連結'] || '' }; }); // zoom：老師頁「即將上課」直接進教室
+    .map(function (b) { return { id: b['編號'], source: b['來源'], name: b['學生'], start: toLocalStr_(b['開始']), length: b['課長'], status: b['狀態'], zoom: b['Zoom連結'] || '' }; }); // zoom：老師頁「上課與預約」直接進教室
   // 備註裡還沒按 × 的錯誤（Zoom、記錄表失敗等），新的在前
   const issues = readBookings_().map(function (b) { return { b: b, items: noteIssues_(b['備註'], b['備註已讀']) }; })
     .filter(function (x) { return x.items.length; })
@@ -674,7 +674,7 @@ function adminSetVideoLink(name, start, url) {
 /**
  * 各學生記錄表中「還沒上完」的課，扣掉已在預約表（待確認／已確認）的。
  * 用途：新綁定記錄表時，老師之前手寫在裡面的課也能在老師頁看到、取消。
- * 每位學生要開一次記錄表，所以只在老師頁進入「所有預約」時才讀取。
+ * 每位學生要開一次記錄表，所以只在老師頁進入「上課與預約」時才讀取。
  */
 function adminGetRecordSessions() {
   return recordOnlySessions_(toLocalStr_(new Date()));

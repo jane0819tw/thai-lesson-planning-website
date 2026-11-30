@@ -14,10 +14,10 @@ import type { AdminState, HomeworkRow, Month, PendingVideo, PendingVideos, RecSe
 import { diffOn, fromBase, msIn, useViewTz, wdName } from './tz'
 import TzBar from './TzBar'
 import ClassWorkAdmin from './ClassWorkAdmin'
-import UpcomingAdmin, { linkOf, upcomingSessions, useNow } from './UpcomingAdmin'
+import UpcomingAdmin, { isActive, linkOf, upcomingSessions, useNow } from './UpcomingAdmin'
 import './booking.css'
 
-const SECS = [['upcoming', '即將上課'], ['sched', '開放時段'], ['pending', '待確認'], ['issues', '錯誤訊息'], ['videos', '待補錄影'], ['bookings', '所有預約'], ['students', '學生'], ['homework', '學生互動練習紀錄'], ['classwork', '班級作業'], ['links', '課程入口'], ['backend', '後台設定']] as const
+const SECS = [['upcoming', '上課與預約'], ['sched', '開放時段'], ['pending', '待確認'], ['issues', '錯誤訊息'], ['videos', '待補錄影'], ['students', '學生'], ['homework', '學生互動練習紀錄'], ['classwork', '班級作業'], ['links', '課程入口'], ['backend', '後台設定']] as const
 type Sec = (typeof SECS)[number][0]
 const SEC_KEY = 'thaiskr_admin_sec'
 const secGet = (): Sec => { try { const v = localStorage.getItem(SEC_KEY); return SECS.find(x => x[0] === v)?.[0] ?? 'upcoming' } catch { return 'upcoming' } }
@@ -28,7 +28,6 @@ const calGet = (): 'week' | 'month' => { try { return localStorage.getItem(CAL_K
 const BACKEND_KEY = 'thaiskr_admin_backend'
 type BackendLinks = { sheet: string; script: string }
 const backendGet = (): BackendLinks => { try { const v = JSON.parse(localStorage.getItem(BACKEND_KEY) || '{}'); return { sheet: v.sheet || '', script: v.script || '' } } catch { return { sheet: '', script: '' } } }
-const STATUSES = ['待確認', '已確認', '已拒絕', '已過期', '已取消']
 const BASE_TITLE = typeof document === 'undefined' ? '' : document.title
 const todayStr = () => new Date().toISOString().slice(0, 10)
 
@@ -58,7 +57,6 @@ export default function AdminPage() {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [rec, setRec] = useState<RecSession[] | null>(null)
   const [hw, setHw] = useState<HomeworkRow[] | null>(null)
-  const [onlyActive, setOnlyActive] = useState(false)
   const [who, setWho] = useState<'all' | 'private' | 'at' | 'rec'>('all')
   const [pv, setPv] = useState<PendingVideos | null>(null)
   // 班級作業還沒回饋的份數（左側小數字）：課表讀完後在背景讀，進「班級作業」後由那頁更新
@@ -159,9 +157,9 @@ export default function AdminPage() {
     api.adminGetPendingVideos().then(setPv).catch(e => { if (sec === 'videos') flash(false, (e as Error).message) }).finally(() => { pvLoading.current = false })
   }, [st, wk, pv, api]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // 進入「所有預約」「即將上課」時才讀各學生的記錄表（每位要開一次檔，比較慢）
+  // 進入「上課與預約」時才讀各學生的記錄表（每位要開一次檔，比較慢）
   useEffect(() => {
-    if ((sec !== 'bookings' && sec !== 'upcoming') || rec || !st) return
+    if (sec !== 'upcoming' || rec || !st) return
     run('讀取學生記錄表中…', () => api.adminGetRecordSessions()).then(setRec).catch(e => flash(false, e.message))
   }, [sec, rec, st, api, run])
 
@@ -258,7 +256,7 @@ export default function AdminPage() {
       <div className="mgr-shell">
         <nav className="mgr-side">
           {SECS.map(([k, n]) => (
-            <button key={k} className={sec === k ? 'sel' : ''} onClick={() => goSec(k)}>{n}{k === 'upcoming' && (() => { const n = upcoming.filter(u => fromBase(u.start, tz).slice(0, 10) === msIn(now, tz).slice(0, 10)).length; return n > 0 && <span className="mgr-badge" title="今天的課">{n}</span> })()}{k === 'pending' && st.pending.length > 0 && <span className="mgr-badge">{st.pending.length}</span>}{k === 'issues' && !!st.issues?.length && <span className="mgr-badge">{st.issues.length}</span>}{k === 'videos' && !!pv?.items.length && <span className="mgr-badge">{pv.items.length}</span>}{k === 'classwork' && !!cwTodo && <span className="mgr-badge">{cwTodo}</span>}</button>
+            <button key={k} className={sec === k ? 'sel' : ''} onClick={() => goSec(k)}>{n}{k === 'upcoming' && (() => { const n = upcoming.filter(u => isActive(u.status) && fromBase(u.start, tz).slice(0, 10) === msIn(now, tz).slice(0, 10)).length; return n > 0 && <span className="mgr-badge" title="今天的課">{n}</span> })()}{k === 'pending' && st.pending.length > 0 && <span className="mgr-badge">{st.pending.length}</span>}{k === 'issues' && !!st.issues?.length && <span className="mgr-badge">{st.issues.length}</span>}{k === 'videos' && !!pv?.items.length && <span className="mgr-badge">{pv.items.length}</span>}{k === 'classwork' && !!cwTodo && <span className="mgr-badge">{cwTodo}</span>}</button>
           ))}
           {/* 其他工具：另開分頁，不影響這頁尚未儲存的開放時段 */}
           <a className="mgr-tool" href="#/reading/stroke-editor" target="_blank" rel="noopener noreferrer">✏️ 筆順錄製工具</a>
@@ -267,7 +265,9 @@ export default function AdminPage() {
         </nav>
         <div className="mgr-content">
           {sec === 'upcoming' && (
-            <UpcomingAdmin sessions={upcoming} recLoading={!rec} students={st.students} tz={tz} now={now}
+            <UpcomingAdmin bookings={st.bookings} rec={rec} students={st.students} tz={tz} now={now}
+              onStatus={(id, v) => act('處理中…', () => api.adminSetStatus(id, v), v === '已取消' ? '已取消這堂課' : `已更新為${v}`)}
+              onCancelRec={(name, start) => act('清除記錄表中…', () => api.adminCancelRecordLesson(name, start), '已從記錄表取消這堂課')}
               onRefresh={async () => {
                 try { const s = await run('重新載入中…', () => api.adminGetState()); setSt(s); if (!dirty) setDraft(buildDraft(s.rules)); setRec(null) } catch (e) { flash(false, (e as Error).message) }
               }} />
@@ -369,42 +369,6 @@ export default function AdminPage() {
                   {pv.problems.map(p => <div key={p.name}>・{p.name}：{p.reason}</div>)}
                 </div>
               )}
-            </div>
-          )}
-
-          {sec === 'bookings' && (
-            <div className="bk-card">
-              <h2>所有預約（可直接改狀態）</h2>
-              <label className="mgr-check"><input type="checkbox" checked={onlyActive} onChange={e => setOnlyActive(e.target.checked)} />只看有效預約（待確認／已確認）</label>
-              {(() => {
-                const list = st.bookings.filter(b => !onlyActive || ['待確認', '已確認'].includes(b.status))
-                return list.length ? list.map(b => (
-                  <div className="bk-item" key={b.id}>
-                    <div>{T(b.start)}・{b.length} 分<div className="bk-muted">{b.name}　{b.source}</div></div>
-                    <div className="bk-row">
-                      {['待確認', '已確認'].includes(b.status) && (
-                        <button className="danger" onClick={() => { if (confirm('確定取消這堂課？時段會釋放，也請記得到 AmazingTalker 取消。')) act('處理中…', () => api.adminSetStatus(b.id, '已取消'), '已取消這堂課') }}>取消這堂課</button>
-                      )}
-                      <select value={b.status} onChange={e => { const v = e.target.value; if (v !== b.status && confirm(`把這筆預約改成「${v}」？`)) act('處理中…', () => api.adminSetStatus(b.id, v), `已更新為${v}`) }}>
-                        {[...STATUSES, ...(STATUSES.includes(b.status) ? [] : [b.status])].map(x => <option key={x}>{x}</option>)}
-                      </select>
-                    </div>
-                  </div>
-                )) : <p className="bk-muted">沒有預約。</p>
-              })()}
-              {rec && rec.length > 0 && (
-                <>
-                  <h2 style={{ marginTop: 20 }}>記錄表中已排的課</h2>
-                  <p className="bk-muted">這些課寫在學生的課程記錄表裡（例如之前手寫的），不在預約表。取消會清掉記錄表那一堂的上課日期與會議連結，並刪除行事曆上同一時間、標題含學生名字的事件；Zoom 會議本身不會被刪除。</p>
-                  {rec.map(r => (
-                    <div className="bk-item" key={r.name + r.start}>
-                      <div>{T(r.start)}–{fromBase(r.end, tz).slice(11, 16)}<div className="bk-muted">{r.name}　記錄表</div></div>
-                      <button className="danger" onClick={() => { if (confirm(`取消 ${r.name} ${T(r.start)} 這堂課？會清掉記錄表那一堂的日期與連結，並刪除行事曆上同一時間、標題含學生名字的事件。`)) act('清除記錄表中…', () => api.adminCancelRecordLesson(r.name, r.start), '已從記錄表取消這堂課') }}>取消這堂課</button>
-                    </div>
-                  ))}
-                </>
-              )}
-              <p className="bk-muted">改成「已確認／待確認」會把時段放回行事曆；改成其他狀態會移除行事曆事件。私下預約改成已確認時會建立 Zoom 並寫入記錄表。</p>
             </div>
           )}
 

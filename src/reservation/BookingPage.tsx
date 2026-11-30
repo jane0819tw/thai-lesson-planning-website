@@ -20,8 +20,10 @@ const dayLabel = (d: string) => { const [, m, dd] = d.split('-').map(Number); re
 const addBase = (k: string, n: number) => msIn(baseMs(k) + n * 60000, BASE_TZ)
 /** 換算成所在地時間後的一個時段；key 是台北時間（送出預約用） */
 interface LSlot { key: string; time: string; can25: boolean; can50: boolean }
-// 進入教室：上課前 10 分鐘才出現按鈕，結束後 15 分鐘消失
-const canJoin = (now: number, start: string, end: string) => now >= toMs(start) - 10 * 60000 && now <= toMs(end) + 15 * 60000
+// 進入教室：確認後就出現按鈕但不能按，上課前 10 分鐘才能按，結束後 15 分鐘消失
+const JOIN_MIN = 10
+const joinOpen = (now: number, start: string) => now >= toMs(start) - JOIN_MIN * 60000
+const joinOver = (now: number, end: string) => now > toMs(end) + 15 * 60000
 // 只開放 24 小時之後的時段（後端 Config.gs 的 MIN_NOTICE_HOURS 也是 24；前端再濾一次，頁面開著放久了也不會露出 24 小時內的格子）
 const NOTICE_HOURS = 24
 // 上課前 12 小時內不能自己取消，要私訊老師（後端 Config.gs 的 CANCEL_NOTICE_HOURS 也是 12）
@@ -288,7 +290,12 @@ export default function BookingPage() {
                   <div className="bk-muted">{u.status === '已確認' ? '已確認' : '等待老師確認'}</div>
                 </div>
                 {u.status !== '已確認' ? null : u.zoom
-                  ? (canJoin(now, u.start, u.end) && <button className="primary" onClick={() => window.open(u.zoom, '_blank', 'noopener')}>進入教室</button>)
+                  ? (!joinOver(now, u.end) && (
+                    <div className="bk-join">
+                      <button className="primary" disabled={!joinOpen(now, u.start)} onClick={() => window.open(u.zoom, '_blank', 'noopener')}>進入教室</button>
+                      {!joinOpen(now, u.start) && <span className="bk-muted">上課前 {JOIN_MIN} 分鐘可以進入教室</span>}
+                    </div>
+                  ))
                   : <span className="bk-muted">教室連結老師會另外提供</span>}
                 <div className="bk-cancel">
                   {!canCancel
