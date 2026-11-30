@@ -6,7 +6,9 @@ import SpeakButton from './SpeakButton'
 // 每句的分數＝斷句對 1 分＋每個音節全對各 1 分＋中文選對 1 分
 
 const MARKS = ['', '่', '้', '๊', '๋']
-const markLabel = (m: string) => (m ? `-${m}` : '無')
+// 「-」後面直接接上下標會變方框，顯示時換成 ◌（值不變）
+const dotted = (s: string) => s.replace(/-(?=[ัิ-ฺ็-๎])/g, '◌')
+const markLabel = (m: string) => (m ? `◌${m}` : '無')
 // 上下標的母音、聲調符號、ำ 要跟前一個字黏在一起，不能從中間切開
 const isMark = (ch: string) => /[ัำ-ฺ็-๎]/.test(ch)
 function clusters(s: string) {
@@ -20,9 +22,10 @@ const pieces = (cs: string[], cuts: Set<number>) => {
   return out
 }
 
-type Pick = { c: string; v: string; m: string; t: number }
-const blank = (): Pick => ({ c: '', v: '', m: '', t: 0 })
-const fields = (p: Pick, a: Syllable) => ({ c: p.c === a.c, v: p.v === a.v, m: p.m === (a.m ?? ''), t: p.t === a.t })
+type Pick = { c: string; v: string; m: string; f: string; t: number }  // f：尾音；'' 還沒選、NO_FINAL＝沒有尾音（L10）
+const NO_FINAL = '無'
+const blank = (): Pick => ({ c: '', v: '', m: '', f: '', t: 0 })
+const fields = (p: Pick, a: Syllable) => ({ c: p.c === a.c, v: p.v === a.v, m: p.m === (a.m ?? ''), f: !p.f || p.f === (a.f ?? NO_FINAL), t: p.t === a.t })
 const allOk = (f: Record<string, boolean>) => Object.values(f).every(Boolean)
 const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b }
 
@@ -32,6 +35,7 @@ export default function ParseQuiz({ items, onDone }: { items: PracticeItem[]; on
   const opts = {
     c: [...new Set(items.flatMap(i => i.parts!.map(p => p.c)))].sort(),
     v: [...new Set(items.flatMap(i => i.parts!.map(p => p.v)))].sort((a, b) => a.replace(/[-เแโใไ]/g, '').localeCompare(b.replace(/[-เแโใไ]/g, '')) || a.localeCompare(b)),
+    f: items.some(i => i.parts!.some(p => p.f)) ? [NO_FINAL, ...new Set(items.flatMap(i => i.parts!.flatMap(p => p.f ?? [])))] : [],
     zh: [...new Set(items.flatMap(i => (i.zh ? [i.zh] : [])))],
   }
   const [scores, setScores] = useState<([number, number] | null)[]>(() => qs.map(() => null))
@@ -50,7 +54,7 @@ export default function ParseQuiz({ items, onDone }: { items: PracticeItem[]; on
   )
 }
 
-function Card({ item, n, opts, onCheck }: { item: PracticeItem; n: number; opts: { c: string[]; v: string[]; zh: string[] }; onCheck?: (r: [number, number] | null) => void }) {
+function Card({ item, n, opts, onCheck }: { item: PracticeItem; n: number; opts: { c: string[]; v: string[]; f: string[]; zh: string[] }; onCheck?: (r: [number, number] | null) => void }) {
   const ans = item.parts!
   const demo = !onCheck
   const cs = clusters(item.thai)
@@ -59,14 +63,14 @@ function Card({ item, n, opts, onCheck }: { item: PracticeItem; n: number; opts:
   { let k = 0; ans.slice(0, -1).forEach(p => { k += clusters(p.syl).length; right.add(k - 1) }) }
   const [cuts, setCuts] = useState<Set<number>>(() => (demo ? right : new Set()))
   const [split, setSplit] = useState(demo) // 斷句按了「斷好了」
-  const [picks, setPicks] = useState<Pick[]>(() => ans.map(a => (demo ? { c: a.c, v: a.v, m: a.m ?? '', t: a.t } : blank())))
+  const [picks, setPicks] = useState<Pick[]>(() => ans.map(a => (demo ? { c: a.c, v: a.v, m: a.m ?? '', f: a.f ?? NO_FINAL, t: a.t } : blank())))
   const [zh, setZh] = useState(demo ? item.zh ?? '' : '')
   const [zhChoices] = useState(() => (item.zh ? shuffle([item.zh, ...shuffle(opts.zh.filter(x => x !== item.zh)).slice(0, 3)]) : []))
   const total = ans.length + 1 + (item.zh ? 1 : 0)
   const [checked, setChecked] = useState(demo)
   const splitOk = pieces(cs, cuts).join('|') === ans.map(a => a.syl).join('|')
   const edit = (i: number, k: keyof Pick, v: string | number) => setPicks(ps => ps.map((p, j) => (j === i ? { ...p, [k]: v } : p)))
-  const filled = picks.every(p => p.c && p.v && p.t) && (!item.zh || zh)
+  const filled = picks.every(p => p.c && p.v && p.t && (!opts.f.length || p.f)) && (!item.zh || zh)
   const score = (splitOk ? 1 : 0) + picks.filter((p, i) => allOk(fields(p, ans[i]))).length + (item.zh && zh === item.zh ? 1 : 0)
   const redo = () => { setCuts(new Set()); setSplit(false); setPicks(ans.map(blank)); setZh(''); setChecked(false); onCheck!(null) }
 
@@ -99,17 +103,18 @@ function Card({ item, n, opts, onCheck }: { item: PracticeItem; n: number; opts:
 
       {split && (
         <div className="pq-step">
-          <b>② 拆子音＋母音＋聲調符號，念第幾聲</b>
+          <b>② 拆子音＋母音{opts.f.length > 0 && '＋尾音'}＋聲調符號，念第幾聲</b>
           {ans.map((a, i) => {
             const p = picks[i], f = fields(p, a), bad = (k: keyof typeof f) => (checked && !demo && !f[k] ? ' wrong' : '')
             return (
               <div className="pq-row" key={i}>
                 <span className="th pq-syl">{a.syl}</span>
                 <label>子音 <select className={`th${bad('c')}`} disabled={checked} value={p.c} onChange={e => edit(i, 'c', e.target.value)}><option value="" />{opts.c.map(x => <option key={x}>{x}</option>)}</select></label>
-                <label>母音 <select className={`th${bad('v')}`} disabled={checked} value={p.v} onChange={e => edit(i, 'v', e.target.value)}><option value="" />{opts.v.map(x => <option key={x}>{x}</option>)}</select></label>
+                <label>母音 <select className={`th${bad('v')}`} disabled={checked} value={p.v} onChange={e => edit(i, 'v', e.target.value)}><option value="" />{opts.v.map(x => <option key={x} value={x}>{dotted(x)}</option>)}</select></label>
+                {opts.f.length > 0 && <label>尾音 <select className={`th${bad('f')}`} disabled={checked} value={p.f} onChange={e => edit(i, 'f', e.target.value)}><option value="" />{opts.f.map(x => <option key={x}>{x}</option>)}</select></label>}
                 <label>符號 <select className={`th${bad('m')}`} disabled={checked} value={p.m} onChange={e => edit(i, 'm', e.target.value)}>{MARKS.map(x => <option key={x} value={x}>{markLabel(x)}</option>)}</select></label>
                 <span className={`pq-tones${bad('t')}`}>第{[1, 2, 3, 4, 5].map(t => <button type="button" key={t} disabled={checked} className={p.t === t ? 'on' : ''} onClick={() => edit(i, 't', t)}>{t}</button>)}聲</span>
-                {checked && !demo && !allOk(f) && <span className="pq-no small">→ <span className="th">{a.c} ＋ {a.v}{a.m ? ` ＋ -${a.m}` : ''}</span>／第 {a.t} 聲</span>}
+                {checked && !demo && !allOk(f) && <span className="pq-no small">→ <span className="th">{a.c} ＋ {dotted(a.v)}{a.f ? ` ＋ ${a.f}` : ''}{a.m ? ` ＋ ◌${a.m}` : ''}</span>／第 {a.t} 聲</span>}
               </div>
             )
           })}

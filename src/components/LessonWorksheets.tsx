@@ -1,5 +1,6 @@
 import type { Lesson, Worksheet } from '../types'
 import { ghostText, vowelForm } from '../strokes'
+import { AllRulesSheet } from './ReviewFill'
 import MarkGlyph from './MarkGlyph'
 import TraceRow, { LetterCell } from './TraceRow'
 
@@ -117,7 +118,7 @@ function Copy({ words }: { words: { thai: string; zh?: string }[] }) {
   )
 }
 
-const TITLE: Record<Worksheet['kind'], string> = { spell: '拼字表', toneFill: '聲調填空', toneJudge: '判斷聲調', split: '拆字', copy: '抄寫單字' }
+const TITLE: Record<Worksheet['kind'], string> = { spell: '拼字表', toneFill: '聲調填空', toneJudge: '判斷聲調', split: '拆字', copy: '抄寫單字', allRules: '' }
 
 // L5 之後每一課都要有習字帖（L5 老師 2026-11-25）：課程資料沒寫 copy 就自動加一份，字用這課的作業字（中文從單字、練習找）
 function withCopy(l: Lesson): Worksheet[] {
@@ -131,7 +132,7 @@ function withCopy(l: Lesson): Worksheet[] {
 }
 
 export default function LessonWorksheets({ l }: { l: Lesson }) {
-  return <>{withCopy(l).map((w, i) => (
+  return <>{withCopy(l).map((w, i) => w.kind === 'allRules' ? <AllRulesSheet key={i} l={l} /> : (
     <section className={w.join ? 'ws ws-join' : 'h-sheet ws'} key={i}>
       {!w.join && <Name />}
       <h2>L{l.number} 作業　{(w.kind === 'copy' && w.title) || TITLE[w.kind]}</h2>

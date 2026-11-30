@@ -3,7 +3,7 @@ import { useThaiFont } from './thaiFont'
 import { SECTIONS, KED, fourRows, label as keyLabel } from './KeyboardPage'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { getRepository } from '../data/repository'
-import type { Lesson, PracticeItem } from '../types'
+import type { Final, Lesson, PracticeGroup, PracticeItem } from '../types'
 import { ListenQuiz, VowelListenQuiz, WordListenQuiz, vowelSyllables } from './Games'
 import SpeakButton from './SpeakButton'
 import WordList from './WordList'
@@ -44,6 +44,7 @@ export default function HomeworkPage() {
   const [last, setLast] = useState<HomeworkRecord | null>(null) // 這課上一次送出的成績
   const [round, setRound] = useState(0) // 「再做一次」：換 key 讓題目全部重來
   const [lp, setLp] = useState<{ c?: [number, number]; v?: [number, number] }>({}) // 複習：字母、母音兩段聽音選字的成績
+  const [ex, setEx] = useState<Record<string, number>>({}) // 尾音題與斷句題各自的得分
   useEffect(() => {
     if (reviewUnit) {
       const { from, to } = reviewRange(reviewUnit)
@@ -73,6 +74,8 @@ export default function HomeworkPage() {
   const hasL = hasC || hasV || hasW
   const listenCount = Math.min(10, hasW ? nW : hasV && !hasC ? nV : lesson.consonants.length)
   // 有答案（parts）的作業練習＝短句斷句題，計分並跟著作業送出
+  // 尾音選填、尾音分類（L10）：和斷句題一起算分，加總記在「斷句」那一欄送出（後端不用改）
+  const quizGroups = lesson.practice.filter(g => g.homework && g.quiz)
   const parseGroup = lesson.practice.find(g => g.homework && g.items.some(i => i.parts?.length))
 
   // 複習的聽音選字分兩段（字母、母音），成績加總成一個「聽音選字」送出
@@ -82,6 +85,16 @@ export default function HomeworkPage() {
     const a = n.c ?? [0, 0], b = n.v ?? [0, 0]
     setRes(r => ({ ...r, listen: [a[0] + b[0], a[1] + b[1]] }))
   }
+
+  const quizTotal = (g: PracticeGroup) => g.items.length
+  const parseTotal = parseGroup ? parseGroup.items.filter(i => i.parts?.length && !i.demo).reduce((a, i) => a + i.parts!.length + 1 + (i.zh ? 1 : 0), 0) : 0
+  const onExtra = (k: string, score: number) => {
+    const n = { ...ex, [k]: score }
+    setEx(n)
+    setRes(r => ({ ...r, parse: [Object.values(n).reduce((a, x) => a + x, 0), parseTotal + quizGroups.reduce((a, g) => a + quizTotal(g), 0)] }))
+  }
+  const nBase = (reviewUnit ? 2 : hasL ? 1 : 0) + (words.length ? 1 : 0)
+  const exLabel = quizGroups.length ? '尾音・拆字' : '斷句'
 
   const submit = async () => {
     setState('sending'); setErr('')
@@ -101,7 +114,7 @@ export default function HomeworkPage() {
       {!reviewUnit && <p className="muted">{lesson.title}</p>}
       {name && <p className="hw-name">👤 {name}</p>}
       {last && state !== 'sent' && (
-        <p className="hw-last">✅ 已完成過：聽音 {last.listen}・聽寫 {last.typing}{last.parse && `・斷句 ${last.parse}`}{last.time && `（${last.time.slice(0, 10).replace(/-/g, '/')}）`}。可以再做一次，老師會看到最近一次的成績。</p>
+        <p className="hw-last">✅ 已完成過：聽音 {last.listen}・聽寫 {last.typing}{last.parse && `・${exLabel} ${last.parse}`}{last.time && `（${last.time.slice(0, 10).replace(/-/g, '/')}）`}。可以再做一次，老師會看到最近一次的成績。</p>
       )}
 
       <div className="hw-steps" key={round}>
@@ -139,17 +152,25 @@ export default function HomeworkPage() {
           </section>
         )}
 
+        {quizGroups.map((g, i) => (
+          <section className="hw-sec" key={g.title}>
+            <h2><span className="hw-n">{nBase + i + 1}</span> {g.title}{ex[g.title] !== undefined && <em className="hw-done">已完成 {ex[g.title]}/{quizTotal(g)}</em>}</h2>
+            <p className="muted small">{g.quiz === 'final' ? '看中文、聽發音，選出空格裡的尾音字母。น ณ ล ฬ ร ญ 當尾音都念 /n/，要記住每個字用的是哪一個。' : '看每個字的尾音字母，選出它念哪一個音。'}</p>
+            <FinalQuiz g={g} finals={lesson.finals ?? []} onDone={s => onExtra(g.title, s)} />
+          </section>
+        ))}
+
         {parseGroup && (
           <section className="hw-sec">
-            <h2><span className="hw-n">{(reviewUnit ? 2 : hasL ? 1 : 0) + (words.length ? 1 : 0) + 1}</span> {parseGroup.title}{res.parse && <em className="hw-done">已完成 {res.parse[0]}/{res.parse[1]}</em>}</h2>
-            <p className="muted small">每句先斷句，再拆出子音＋母音＋聲調符號、選念第幾聲，最後選中文意思。第一句是示範。</p>
-            <ParseQuiz items={parseGroup.items} onDone={(s, t) => setRes(r => ({ ...r, parse: [s, t] }))} />
+            <h2><span className="hw-n">{nBase + quizGroups.length + 1}</span> {parseGroup.title}{ex.parse !== undefined && <em className="hw-done">已完成 {ex.parse}/{parseTotal}</em>}</h2>
+            <p className="muted small">每句先斷句，再拆出子音＋母音{quizGroups.length > 0 && '＋尾音'}＋聲調符號、選念第幾聲，最後選中文意思。第一句是示範。</p>
+            <ParseQuiz items={parseGroup.items} onDone={s => onExtra('parse', s)} />
           </section>
         )}
       </div>
 
       {/* 課程資料裡標 homework、但沒有答案（parts）的練習：每個字都有中文就做成聽音選中文，否則只列出來；都不計分 */}
-      {lesson.practice.filter(g => g.homework && g !== parseGroup).map(g => (
+      {lesson.practice.filter(g => g.homework && g !== parseGroup && !g.quiz).map(g => (
         <section className="hw-sec hw-extra" key={g.title}>
           <h2>{g.title}</h2>
           {g.items.length >= 2 && g.items.every(i => i.zh)
@@ -164,8 +185,8 @@ export default function HomeworkPage() {
           ? <p className="muted small">請從預約頁的「我的課程與作業」進入作業頁，才能送出作業。</p>
           : state === 'sent'
             ? <>
-              <p className="hw-sent">✅ 已完成！聽音選字 {last?.listen}・聽寫 {last?.typing}{last?.parse && `・斷句 ${last.parse}`}，老師會收到你的成績。</p>
-              <button className="gbtn" onClick={() => { setRes({}); setLp({}); setState('idle'); setRound(r => r + 1); window.scrollTo({ top: 0 }) }}>再做一次</button>
+              <p className="hw-sent">✅ 已完成！聽音選字 {last?.listen}・聽寫 {last?.typing}{last?.parse && `・${exLabel} ${last.parse}`}，老師會收到你的成績。</p>
+              <button className="gbtn" onClick={() => { setRes({}); setLp({}); setEx({}); setState('idle'); setRound(r => r + 1); window.scrollTo({ top: 0 }) }}>再做一次</button>
             </>
             : <>
               <p className="muted small">做完以上題目後，按「送出作業」，成績會直接傳給老師。</p>
@@ -174,6 +195,43 @@ export default function HomeworkPage() {
             </>}
       </section>
     </>
+  )
+}
+
+// 尾音題（L10）：final＝選填（字裡的尾音挖空，同音的 /n/ 六個字母一起當選項），sort＝分類（選這個字的尾音念哪個音）；選了馬上對答案
+function FinalQuiz({ g, finals, onDone }: { g: PracticeGroup; finals: Final[]; onDone: (score: number) => void }) {
+  const items = g.items.filter(i => i.final)
+  const soundOf = (f: string) => finals.find(x => x.letters.includes(f))
+  const answer = (it: PracticeItem) => g.quiz === 'final' ? it.final! : soundOf(it.final!)?.sound ?? ''
+  // 選填的選項：同音的字母全放；只有一個字母的音，就放每個音的第一個字母
+  const choices = (it: PracticeItem) => {
+    if (g.quiz === 'sort') return finals.map(f => f.sound)
+    const same = soundOf(it.final!)?.letters ?? []
+    return same.length > 1 ? same : finals.map(f => f.letters[0])
+  }
+  const [picks, setPicks] = useState<string[]>(() => items.map(() => ''))
+  const pick = (i: number, x: string) => {
+    const n = picks.map((y, j) => (j === i ? x : y))
+    setPicks(n)
+    if (n.every(Boolean)) onDone(items.filter((it, j) => n[j] === answer(it)).length)
+  }
+  return (
+    <div className="mq">
+      {items.map((it, i) => {
+        const at = it.thai.lastIndexOf(it.final!), done = !!picks[i], right = answer(it)
+        return (
+          <div className="mq-row" key={it.thai}>
+            <span className="th mq-th fq-th">{g.quiz === 'final' && !done ? <>{it.thai.slice(0, at)}<span className="fq-gap" aria-label="空格" />{it.thai.slice(at + 1)}</> : it.thai}</span>
+            <SpeakButton text={it.thai} />
+            <span className="fq-zh">{it.zh}</span>
+            <div className="pq-zhs">
+              {choices(it).map(x => <button key={x} disabled={done} onClick={() => pick(i, x)} className={`${g.quiz === 'final' ? 'th fq-opt' : ''}${done ? (x === right ? ' right' : picks[i] === x ? ' wrong' : '') : ''}`}>{x}</button>)}
+            </div>
+          </div>
+        )
+      })}
+      {picks.every(Boolean) && <p className="muted small">答對 {items.filter((it, i) => picks[i] === answer(it)).length} / {items.length}</p>}
+    </div>
   )
 }
 

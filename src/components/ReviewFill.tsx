@@ -13,7 +13,7 @@ import MarkGlyph from './MarkGlyph'
 // 資料：子音、母音讀各課 JSON；拼讀規則、提早學到的母音在 data/reading-chart.json（認字總表）
 
 type Cat = 'mid' | 'high' | 'lcp' | 'lcs' | 'long' | 'short' | 'compound' | 'special'
-const CATS: [Cat, string][] = [['mid', '中子音'], ['high', '高子音'], ['lcp', '低子音 LCp'], ['lcs', '低子音 LCs'], ['long', '長母音'], ['short', '短母音'], ['compound', '複合母音'], ['special', '特殊母音']]
+const CATS: [Cat, string][] = [['mid', '中子音 MC'], ['high', '高子音 HC'], ['lcp', '低子音 LCp'], ['lcs', '低子音 LCs'], ['long', '長母音'], ['short', '短母音'], ['compound', '複合母音'], ['special', '特殊母音']]
 interface Item { id: string; text: string; keys: string[]; vowel: boolean; cat: Cat; lesson: number }
 interface ChartRule { id: string; lesson: number; title: string; body: string; toneTable?: ToneTable; replaces?: string; mergedTitle?: string }
 export const RULES = chart.rules as ChartRule[]
@@ -89,6 +89,53 @@ function FillText({ body, mode }: { body: string; mode: 'slide' | 'print' }) {
 }
 
 // 講義的聲調表填空：表頭、每列的標題照印，格子空白
+// 總填空的聲調表（L9）：每組列出例字的子音，每列是母音，五個聲調都空白；沒有的聲調也讓學生自己判斷
+function BlankGroupTable({ t }: { t: ToneTable }) {
+  return (
+    <table className="h-tones fb-tones fb-all">
+      <thead><tr><th colSpan={2} />{['第一聲', '第二聲', '第三聲', '第四聲', '第五聲'].map(c => <th key={c}>{c}</th>)}</tr></thead>
+      <tbody>{t.rows.map((r, i) => {
+        const first = i === 0 || t.rows[i - 1].group !== r.group
+        const eg = r.cells.map(c => /^[ก-ฮ]+/.exec(c)?.[0]).find(Boolean)
+        return (
+          <tr key={i}>
+            {first && <th rowSpan={t.rows.filter(x => x.group === r.group).length}>{r.group}<div className="th fb-eg">{eg}</div></th>}
+            <th className="fb-len">{r.label}</th>
+            {r.cells.map((_, k) => <td key={k} />)}
+          </tr>
+        )
+      })}</tbody>
+    </table>
+  )
+}
+
+// 講義作業 allRules（L9 老師）：到這課為止的子音、母音一頁（一列 9 格），聲調總表一頁（只有表格，不放列點填空）
+export function AllRulesSheet({ l }: { l: Lesson }) {
+  const lessons = useLessons()
+  const items = reviewItems(lessons).filter(x => x.lesson <= l.number)
+  const table = l.extras.flatMap(x => x.toneTables ?? [])[0]
+  const name = <div className="h-name">姓名＿＿＿＿＿＿＿＿　日期＿＿＿＿＿＿</div>
+  return (
+    <>
+      <section className="h-sheet fb-sheet fb-all-letters">
+        {name}
+        <h2>L{l.number} 作業　子音、母音總填空</h2>
+        <p className="small">寫出學過的所有子音和母音，一格一個（母音用 อ 代表子音的位置）。</p>
+        {CATS.map(([c, n]) => {
+          const k = items.filter(x => x.cat === c).length
+          return k > 0 && <div key={c} className="fb-row"><span className="fb-cat">{n}<small>（{k}）</small></span><div className="fb-cells">{Array.from({ length: k }, (_, i) => <span key={i} className="fb-cell" />)}</div></div>
+        })}
+      </section>
+      <section className="h-sheet fb-sheet">
+        {name}
+        <h2>L{l.number} 作業　拼讀規則總填空</h2>
+        <p className="small">用左邊的子音拼短母音 อะ、長母音 อา，寫出每一個聲調。沒有這個聲調寫 x，不發音寫「不發音」，要用 ห 補的寫「ห」。</p>
+        {table && <BlankGroupTable t={table} />}
+      </section>
+    </>
+  )
+}
+
 function BlankToneTable({ t }: { t: ToneTable }) {
   return (
     <table className="h-tones fb-tones">

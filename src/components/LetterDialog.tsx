@@ -10,7 +10,7 @@ import { nameText } from '../audio/speak'
 import StrokePlayer from './StrokePlayer'
 import WordIcon from './WordIcon'
 
-const GROUP_ZH = { mid: '中子音', high: '高子音', lcp: '低子音 LCp', lcs: '低子音 LCs' } as const
+const GROUP_ZH = { mid: '中子音 MC', high: '高子音 HC', lcp: '低子音 LCp', lcs: '低子音 LCs' } as const
 
 export default function LetterDialog({ char, info, caption, onClose }: { char: string; info?: Consonant; caption?: string; onClose: () => void }) {
   useEffect(() => {

@@ -54,9 +54,10 @@ description: 把認字課的一課做成投影片模式（/reading/lesson/lesson
 | `recap` | 小結一頁 | L1 已做；L3–L20 的小結第一版 2026-11-09 補上（reading-lesson） |
 | `extras` | 一張補充卡一頁 | L1 已做 |
 | `review`（複習） | **L2 起每課自動有**（只在投影片，課程頁沒有）：① 左邊兩個鍵盤（一般、Shift）、右邊這課之前學過的子母音填空（中子音、高子音、低子音 LCp、LCs、長母音、短母音、複合母音、特殊母音，一個字一個黑圈）。點黑圈翻開、鍵盤上亮出位置；點鍵盤上的字直接填進空格（是某個母音的一部分→綠、沒學過→紅）；點類別名稱翻開整列。② 拼讀規則填空：說明裡的 `[[答案]]` 蓋黑、聲調表格子蓋黑，點了翻開。標題不寫課號（L7 老師）；規則重複時合成一條：`reading-chart.json` 的規則設 `replaces`＋`mergedTitle`，兩條都學過時只留後面那條、標題改 `mergedTitle`、不放說明只留表（L1＋L2 → 「中子音＋母音」）。規則名稱寫「低子音 LC」，不寫 LCp（LCp、LCs 規則一樣，L7 老師）。講義的單元複習用同一套。 **只考一部分**（L8、L9 老師 2026-11-30）：課程資料設 `reviewSlide`：`cover`＝要蓋黑的類別（L8 `lcp`、L9 `lcs`，其他直接顯示，鍵盤只亮這幾類）；`rules`＝規則頁只列這幾條，聲調表直接顯示、說明的填空照樣蓋住；`toneTable`＝換掉規則頁的表（L9 換成 มา，發不出來的聲調寫「不發音」）；`ask`＝表格下面的提問，答案就是下一頁的說明（L9「LCs 不發音的部分怎麼辦呢？」，不另做答案頁）。沒設的課維持全部蓋黑。資料：各課 JSON＋`data/reading-chart.json`（`ReviewFill`）。課程資料原本的 `review` 卡接在後面、一張一頁 | L2 已做（L2 老師 2026-11-09） |
-| `finals`、`unit-N` | 原則是一張卡一頁（一個母音、一個尾音、一組練習、一張梗圖） | 還沒做，先提給老師看 |
+| `finals`（L10） | `finalsIntro` 總表一頁（在 `rules`）；一個尾音一頁（字母、音標、口型、嘴形動畫｜例字兩欄），整組 `uniform: 'final'`；上方一排圓圈列出尾音（同子音），順序 ม น ย ว ง。字母多的尾音設 `splitMain: true` 分兩頁：第一頁主要字母和用它收尾的字，其他字母、其他字第二頁（น）；課程頁維持一張 | L10 已做 |
+| `unit-N` | 原則是一張卡一頁 | 還沒做，先提給老師看 |
 
-課程頁的卡片寫在 `LessonPage.tsx` 元件裡面（例 `finalCard`）。投影片要用同一張卡時，先把它抽成獨立元件、兩邊共用，不要複製一份：L2 已抽出 `src/components/LessonCards.tsx`（`VowelCard`、`VowelWords`、`PracticeItems`、`MemeCard`），新的共用卡也放這裡。
+課程頁的卡片寫在 `LessonPage.tsx` 元件裡面。投影片要用同一張卡時，先把它抽成獨立元件、兩邊共用，不要複製一份：L2 已抽出 `src/components/LessonCards.tsx`（`VowelCard`、`VowelWords`、`PracticeItems`、`MemeCard`，L10 抽出 `FinalCard`），新的共用卡也放這裡。
 
 ## 調整順序（課程頁和投影片一起變）
 
@@ -68,7 +69,15 @@ description: 把認字課的一課做成投影片模式（/reading/lesson/lesson
 - 母音組的規則卡要排在第一個母音**後面**：`preface` 改成那個母音的 `after`（L5 老師：複合母音第一組放在規則前面）。
 - `tonesAfterConsonants: true`：「說明」區塊（聲調總覽、聲調表）排到子音後面、改叫「聲調」。
 
+- `reviewSlide.off: true`（L10）：不放自動的兩頁複習，只放課程資料 `review` 的卡。L10 的複習＝L9 補充的「子母音聲調規則總表」（**複製**一份，L9 的補充保留）。
+- **嘴形動畫**（`finals[].mouthFig`，`MouthFigure.tsx`）：只放正面，由開到合循環；列印與減少動態效果時顯示最後嘴形。**不要口腔側面圖**：L10 試過靜態、動畫兩版，老師覺得很難理解，拿掉了。
+- **一個詞一頁的大字不換行**（L10 老師）：太長就整頁縮小。
+
 需要其他排法時，照這個做法在 `lessonTabs()` 加欄位，並把欄位補進這裡和 reading-lesson skill 的「分頁」段。
+
+## Chrome 擴充功能連不上時
+
+用本機 headless Chrome＋CDP（node 內建 WebSocket）逐頁換頁、跑出界檢查、截圖，中文開、關各跑一次。放在看不見的量尺寸區的 lazy 圖片不會載入，量圖片載入時只看 `.pt-inner`。
 
 ## 出界檢查
 

@@ -10,7 +10,7 @@ import ToneTableView from './ToneTableView'
 import WordList from './WordList'
 import LetterDialog from './LetterDialog'
 import DiagramView from './DiagramView'
-import { MemeCard, PracticeItems, VowelCard, VowelWords } from './LessonCards'
+import { FinalCard, MemeCard, PracticeItems, VowelCard } from './LessonCards'
 import ZoomImage from './ZoomImage'
 import ChoiceTable from './ChoiceTable'
 import Games, { vowelSyllables } from './Games'
@@ -29,7 +29,7 @@ import ReadingCases from './ReadingCases'
 import TraceRow from './TraceRow'
 import { vowelForm } from '../strokes'
 
-const GROUP_ZH = { mid: '中子音', high: '高子音', lcp: '低子音 LCp', lcs: '低子音 LCs' } as const
+const GROUP_ZH = { mid: '中子音 MC', high: '高子音 HC', lcp: '低子音 LCp', lcs: '低子音 LCs' } as const
 export type Tab = 'recap' | 'review' | 'finals' | 'rules' | 'games' | 'extras' | 'diagram' | 'consonants' | 'vowels' | 'vocab' | 'practice' | 'memes' | 'numerals' | `unit-${number}` | `vowels-${number}`
 
 // 沒有句型、只有一組練習時，區塊直接用那組練習的名稱（例如「多音節練習」）
@@ -161,33 +161,6 @@ export default function LessonPage({ printLesson }: { printLesson?: Lesson } = {
   // 列印講義：練字格放在母音右邊（短音、長音各一列，一列 10 格）
   const vowelCard = (v: Lesson['vowels'][number]) => <VowelCard key={v.id} v={v} showZh={showZh} onOpen={setOpenVowel}
     aside={printLesson ? <div className="h-wtrace">{[v.short, v.long].filter(Boolean).map(f => <TraceRow key={f} text={vowelForm(f)} />)}</div> : undefined} />
-  // 尾音卡：左邊是字母（尾音不用看筆順，不能點）、右邊接音標，下面口型，右邊同一列排這個尾音的單字
-  const finalCard = (f: NonNullable<Lesson['finals']>[number]) => (
-    <article className={f.lines ? 'vcard final rows' : 'vcard final'} key={f.id}>
-      <div className="vhead">
-        <div className="fletters">
-          {f.lines ? (
-            <div className="vforms rows">
-              {f.lines.map(line => (
-                <div key={line} className="vrow">
-                  {line.split(/\s+/).map(ch => <span key={ch} className="vform th static"><span className="vglyph">{ch}</span></span>)}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className={f.letters.length > 3 ? 'vforms many' : 'vforms'}>
-              {f.letters.map(ch => (
-                <span key={ch} className="vform th static"><span className="vglyph">{ch}</span></span>
-              ))}
-            </div>
-          )}
-          <span className="vipa">{f.sound}</span>
-        </div>
-        {f.mouth && <p className="fmouth"><strong>口型：</strong>{f.mouth}</p>}
-      </div>
-      <VowelWords words={lesson.vocab.filter(w => w.group === f.group)} showZh={showZh} />
-    </article>
-  )
 
   const ruleCard = (r: Rule) => (
     <article className="card" key={r.id}>{r.title && <h3>{r.title}</h3>}{r.body && <RuleBody body={r.body} />}<RuleExtras r={r} Body={RuleBody} /></article>
@@ -358,7 +331,7 @@ export default function LessonPage({ printLesson }: { printLesson?: Lesson } = {
 
       {cur === 'finals' && lesson.finals && (
         <section className="vstack">
-          {lesson.finals.map(finalCard)}
+          {lesson.finals.map(f => <FinalCard key={f.id} f={f} words={lesson.vocab.filter(w => w.group === f.group)} showZh={showZh} />)}
         </section>
       )}
 

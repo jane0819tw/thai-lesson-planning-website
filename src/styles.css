@@ -869,8 +869,24 @@ table.rc-table .rc-img { display: block; width: 100%; max-width: 150px; margin: 
 /* 投影片：單字頁的圖（L2 จู๋、ป้า）、補充卡一頁一張（圖不要撐太高） */
 .pt-word-text { display: grid; justify-items: center; gap: 8px; }
 .pt-word.has-img { display: flex; align-items: center; justify-content: center; gap: 56px; }
+/* 一個詞一頁的大字不換行：太長就把內容區撐開、整頁一起縮小（L10 老師） */
+.pt-word-th { white-space: nowrap; }
+.pt-inner:has(> .pt-word) { width: max-content; min-width: 900px; }
 .pt-word-img { max-height: 260px; max-width: 320px; border-radius: 12px; }
 .present .pt-meme { max-width: 760px; margin: 0 auto; }
+/* 尾音卡的嘴形動畫：只有正面；列印、減少動態效果時顯示不動的那張（L10 老師） */
+.mouthfig { width: 100%; max-width: 220px; break-inside: avoid; }
+.mouthfig svg { display: block; width: 100%; background: #fff; border-radius: 12px; }
+.mouthfig .mouth-still { display: none; }
+@media print, (prefers-reduced-motion: reduce) { .mouthfig .mouth-moving { display: none; } .mouthfig .mouth-still { display: block; } }
+.present .vcard.final:has(.mouthfig) { grid-template-columns: 340px 1fr; }
+.present .mouthfig { max-width: none; }
+/* 投影片的尾音頁：字放大、例字兩欄，最多 10 個例字（/n/）也放得下；課程頁不變（L10） */
+.present .vcard.final .vhead { justify-content: center; gap: 16px; }
+.present .vcard.final .fmouth { font-size: 1.15rem; }
+.present .vcard.final .vwords { grid-template-columns: 1fr 1fr; align-content: center; }
+.present .vcard.final .vword-th { font-size: 2.6rem; }
+.present .vcard.final .vword-meta { font-size: 1.25rem; }
 .present .pt-meme img { max-height: 440px; width: auto; display: block; margin: 8px auto 0; }
 /* 投影片：量同一組頁面（uniform）尺寸用，看不見 */
 .pt-measure { position: absolute; left: -10000px; top: 0; visibility: hidden; pointer-events: none; }
@@ -924,7 +940,7 @@ table.tone td.tcover button:hover { background: #3a342b; }
 .fb-kbs .rk-key { width: 24px; height: 30px; font-size: .95rem; border-radius: 5px; border-bottom-width: 2px; }
 .fb-kbs .rk-key.other { font-size: .65rem; }
 .fb-kbs .rk-row { gap: 2px; } .fb-kbs .rk { gap: 2px; }
-.fb-row { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: start; break-inside: avoid; }
+.fb-row { display: grid; grid-template-columns: 124px 1fr; gap: 8px; align-items: start; break-inside: avoid; }
 .fb-row + .fb-row { margin-top: 8px; }
 .fb-cat { font-weight: 700; padding-top: 10px; } .fb-cat small { font-weight: 400; color: var(--muted); }
 .fb-cells { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
@@ -994,3 +1010,32 @@ table.tone td.tcover button:hover { background: #3a342b; }
 .ws-copy-word { display: flex; flex-direction: column; }
 .ws-copy-word .th { font-size: 1.7rem; line-height: 1.3; }
 .ws-copy-word small { font-size: .8rem; }
+
+/* L9 作業：子母音、拼讀規則總填空（各一頁） */
+.fb-all-letters .fb-cells { grid-template-columns: repeat(9, 1fr); gap: 6px; }
+.fb-all-letters .fb-cell { height: 52px; }
+.h-tones.fb-all td { height: 62px; }
+.h-tones.fb-all tbody th { font-size: .95rem; width: auto; }
+.fb-eg { font-size: 1.5rem; color: var(--accent); }
+/* 列印：尾音卡維持左右兩欄、整張不切開（L10 嘴形圖） */
+@media print {
+  .handout .vcard.final { grid-template-columns: 220px 1fr; break-inside: avoid; }
+  .handout .vcard.final .vwords { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .handout .mouthfig { max-width: 130px; }
+}
+
+/* 作業頁：尾音選填、尾音分類（L10） */
+.fq-th { min-width: 4.2em; }
+.fq-gap { display: inline-block; width: 1em; height: 1.1em; margin: 0 2px; vertical-align: middle; border: 2px dashed var(--accent); border-radius: 6px; }
+.fq-zh { min-width: 4.5em; }
+.fq-opt { font-size: 1.3rem !important; }
+/* 下拉選單的泰文要明確指定 Sarabun，不然◌ 會從中文字體拿、上標接不上變方框 */
+.pq-row select.th { font-family: 'Sarabun', 'Noto Sans Thai', sans-serif; }
+/* 列印：圖卡一列三個（L10 泰式料理，兩列約佔半頁），整張不切開 */
+@media print {
+  .handout .picgrid.third { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .handout .card:has(> .picgrid) { break-inside: avoid; }
+  .handout .picword figcaption { padding: 6px 10px; }
+  .handout .picgrid.third .picword img { aspect-ratio: 3 / 2; }
+  .h-lesson .sec-practice:has(.picgrid.third) ~ .sec-memes img { max-height: 38mm; }  /* 補充圖縮小，和料理圖、小結放同一頁 */
+}

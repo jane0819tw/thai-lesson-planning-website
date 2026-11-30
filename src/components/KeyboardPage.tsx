@@ -11,8 +11,8 @@ type Section = { title: string; keys: string; cls: string }
 
 // 學習版：依講義的分類排列，顏色 = 子音類別
 const SECTIONS: Section[] = [
-  { title: '中子音（9）', keys: 'ก จ อ ป บ ต ด ฏ ฎ', cls: 'mid' },
-  { title: '高子音（11）', keys: 'ผ ฝ ถ ฐ ห ข ฃ ฉ ส ษ ศ', cls: 'high' },
+  { title: '中子音 MC（9）', keys: 'ก จ อ ป บ ต ด ฏ ฎ', cls: 'mid' },
+  { title: '高子音 HC（11）', keys: 'ผ ฝ ถ ฐ ห ข ฃ ฉ ส ษ ศ', cls: 'high' },
   { title: '低子音 LCp（14）', keys: 'พ ภ ฟ ท ฑ ธ ฒ ค ฆ ฅ ฮ ช ฌ ซ', cls: 'lcp' },
   { title: '低子音 LCs（10）', keys: 'ม น ย ว ง ล ร ณ ญ ฬ', cls: 'lcs' },
   { title: '母音', keys: 'ะ า ำ ิ ี ึ ื ุ ู ั ็ เ แ โ ไ ใ ฤ ฦ ฯ', cls: 'vowel' },

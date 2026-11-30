@@ -43,7 +43,7 @@
           "title": "拼讀規則",
           "body": "",
           "toneTable": {
-            "title": "中子音＋母音",
+            "title": "中子音 MC＋母音",
             "rows": [
               {
                 "label": "＋短母音",

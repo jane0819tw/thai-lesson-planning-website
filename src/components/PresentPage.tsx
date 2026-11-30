@@ -15,12 +15,13 @@ import { soundLabel } from '../consonant'
 import ToneIntro from './ToneIntro'
 import { Recap, RuleBody, conceptItems, lessonPractice, lessonTabs, practiceLabel, vowelSections, vowelsOf, type Tab } from './LessonPage'
 import VowelIntro from './VowelIntro'
-import { MemeCard, VowelCard } from './LessonCards'
+import FinalsIntro from './FinalsIntro'
+import { FinalCard, MemeCard, VowelCard } from './LessonCards'
 import { ReviewSlide, RuleFillSlide, hasRulesBefore } from './ReviewFill'
 
 // 投影片模式（試做，先支援 L1 用到的區塊）：同一份課程資料，一張卡一頁，內容自動縮放到填滿螢幕
-const GROUP_ZH = { mid: '中子音', high: '高子音', lcp: '低子音 LCp', lcs: '低子音 LCs' } as const
-interface Slide { section: string; body: ReactNode; letter?: number; chapter?: number; uniform?: string }  // uniform：同一組的頁用同一個縮放比例（L2 母音頁寬度一致：以這組最高的那頁來縮）  // letter：子音頁是第幾個子音（上方的子音進度圓圈用）；chapter：屬於第幾章（上方章節列用，封面沒有）
+const GROUP_ZH = { mid: '中子音 MC', high: '高子音 HC', lcp: '低子音 LCp', lcs: '低子音 LCs' } as const
+interface Slide { section: string; body: ReactNode; letter?: number; chapter?: number; uniform?: string; final?: number }  // final：尾音頁是第幾個尾音（上方圓圈用）； uniform：同一組的頁用同一個縮放比例（L2 母音頁寬度一致：以這組最高的那頁來縮）  // letter：子音頁是第幾個子音（上方的子音進度圓圈用）；chapter：屬於第幾章（上方章節列用，封面沒有）
 const PEN_COLORS = ['#e11d48', '#2563eb', '#16a34a']
 interface View { showZh: boolean; showRoman: boolean; openLetter: (c: Consonant) => void; openVowel: (x: { char: string; ipa: string }) => void }
 
@@ -41,7 +42,7 @@ const points = (body: string) => {
 const SlideBody = ({ body }: { body: string }) => { const p = points(body); return p.length > 1 ? <RuleBody body={p.join('\n')} /> : <RuleBody body={p[0] ?? ''} /> }
 
 // 已經做成投影片的區塊；games（互動練習）刻意不放。其他區塊先顯示一頁「還沒做成投影片」，不會默默漏掉
-const SUPPORTED: Tab[] = ['review', 'diagram', 'rules', 'vowels', 'consonants', 'vocab', 'practice', 'recap', 'memes', 'extras', 'games']
+const SUPPORTED: Tab[] = ['review', 'diagram', 'rules', 'finals', 'vowels', 'consonants', 'vocab', 'practice', 'recap', 'memes', 'extras', 'games']
 
 // 投影片的區塊＝課程頁的區塊；L2 起最前面多一個「複習」（只在投影片，課程頁沒有）
 const slideTabs = (l: Lesson): [Tab, string][] => { const t = lessonTabs(l); return l.number >= 2 && !t.some(([k]) => k === 'review') ? [['review', '複習'], ...t] : t }
@@ -80,7 +81,9 @@ function buildSlides(l: Lesson, v: View): Slide[] {
       else s.push({ section: label, body: <DiagramView d={l.diagram} /> })
     }
     if (k === 'rules') {
-      if (l.finalsIntro || l.vowelShifts?.length || (l.clusters && !l.clusters.unit) || l.readingCases?.some(t => !t.unit)) s.push({ section: label, body: <div className="pt-todo">「{label}」裡的總表（尾音總表、母音變形表、組合表）還沒做成投影片</div> })
+      // 尾音總表一頁（L10）
+      if (l.finalsIntro) s.push({ section: label, body: <FinalsIntro config={l.finalsIntro === true ? undefined : l.finalsIntro} /> })
+      if (l.vowelShifts?.length || (l.clusters && !l.clusters.unit) || l.readingCases?.some(t => !t.unit)) s.push({ section: label, body: <div className="pt-todo">「{label}」裡的總表（母音變形表、組合表）還沒做成投影片</div> })
       for (const r of l.rules.filter(r => !r.unit && !r.at && !r.noSlide)) s.push(ruleSlide(r, label))
       if (l.toneIntro) s.push({ section: label, body: <ToneIntro /> })  // 聲調符號與漢語對照放同一頁、上下排（L1 老師）
       for (const t of l.toneTables) s.push({ section: `${label}・規則`, body: <ToneTableView table={t} /> })
@@ -134,6 +137,15 @@ function buildSlides(l: Lesson, v: View): Slide[] {
         if (l.vocabAfterVowel === vw.id) vocabSlides(label)
       }
     }
+    // 尾音：一個尾音一頁，同課程頁的尾音卡（字母、音標、口型＋例字），整組同一個縮放比例（L10）
+    // splitMain：同音字母多的尾音分兩頁，第一頁是主要字母和用它收尾的字，其他字母、其他字放第二頁（L10 น，老師）
+    if (k === 'finals') (l.finals ?? []).forEach((f, n) => {
+      const words = l.vocab.filter(w => w.group === f.group), main = f.letters[0]
+      const pages = f.splitMain
+        ? [{ f: { ...f, letters: [main] }, words: words.filter(w => w.thai.endsWith(main)) }, { f: { ...f, letters: f.letters.slice(1) }, words: words.filter(w => !w.thai.endsWith(main)) }]
+        : [{ f, words }]
+      pages.forEach((p, m) => s.push({ section: `${label} ${f.sound}${pages.length > 1 ? ` ${m + 1}/${pages.length}` : ''}`, uniform: 'final', final: n, body: <FinalCard f={p.f} words={p.words} showZh={v.showZh} /> }))
+    })
     // 練習：一個詞一頁（中文跟著 Z 開關）
     if (k === 'practice') {
       // 一個詞一頁（L2 老師：多音節練習也要一頁一頁顯示）；有好幾組時頁首標上組名
@@ -147,7 +159,7 @@ function buildSlides(l: Lesson, v: View): Slide[] {
     if (k === 'vocab') vocabSlides(label)
     if (k === 'recap' && l.recap?.length) s.push({ section: label, body: <Recap points={l.recap} /> })
     // 複習（L2 起）：鍵盤＋子母音填空一頁、拼讀規則填空一頁；課程資料原本的複習卡接在後面、一張一頁
-    if (k === 'review' && l.number >= 2) {
+    if (k === 'review' && l.number >= 2 && !l.reviewSlide?.off) {
       s.push({ section: `${label}・子母音`, body: <ReviewSlide upTo={l.number} cover={l.reviewSlide?.cover} /> })
       if (hasRulesBefore(l.number)) s.push({ section: `${label}・拼讀規則`, body: <RuleFillSlide upTo={l.number} only={l.reviewSlide?.rules} table={l.reviewSlide?.toneTable} ask={l.reviewSlide?.ask} /> })
     }
@@ -302,6 +314,10 @@ export default function PresentPage() {
       <div className="pt-rail">
         {cur.letter !== undefined && lesson.consonants.map((c, k) => (
           <button key={c.id} className={`th${k === cur.letter ? ' on' : k < cur.letter! ? ' done' : ''}`} onClick={() => setI(slides.findIndex(x => x.letter === k))} aria-label={`跳到 ${c.char}`}>{c.char}</button>
+        ))}
+        {/* 尾音頁：一個尾音一個圓圈，用第一個字母代表（L10 老師：ม น ย ว ง） */}
+        {cur.final !== undefined && lesson.finals?.map((f, k) => (
+          <button key={f.id} className={`th${k === cur.final ? ' on' : k < cur.final! ? ' done' : ''}`} onClick={() => setI(slides.findIndex(x => x.final === k))} aria-label={`跳到尾音 ${f.letters[0]}`}>{f.letters[0]}</button>
         ))}
       </div>
       <div className="pt-stage" ref={stage}>

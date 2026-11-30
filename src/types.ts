@@ -29,7 +29,7 @@ export interface Vowel {
   inRow?: boolean
 }
 /** 尾音卡：一個尾音一張卡；group 對應 vocab 的 group，那幾個單字就排在這張卡裡 */
-export interface Final { id: string; sound: string; letters: string[]; group: string; mouth: string; lines?: string[] }  // lines：字母分組、一組一列顯示（每列用空白分隔，例：["ก", "ค ฆ ข"]），有填就取代 letters 的排法
+export interface Final { id: string; sound: string; letters: string[]; group: string; mouth: string; splitMain?: boolean; mouthFig?: 'm' | 'n' | 'y' | 'w' | 'ng'; lines?: string[] }  // lines：字母分組、一組一列顯示（每列用空白分隔，例：["ก", "ค ฆ ข"]），有填就取代 letters 的排法
 /** 母音加尾音後的寫法（L11 母音變形）：finals＝加尾音的寫法（x＝尾音位置，可有兩種，例：เ-ย、เ-ิx），沒填＝講義的「/」；words 的字要在 vocab 裡才有中文；changed＝寫法會變（講義橘底） */
 export interface VowelShift { vowel: string; finals?: string[]; words: string[]; changed?: boolean; note?: string }
 /** heads：左右兩組的標題（例如短母音、長母音）；rows：同一列左右對照。一種母音有兩種變形時分兩列：下一列那一邊填 null＝和上一列合併；vowel 填空字串＝只合併母音那一格 */
@@ -37,10 +37,10 @@ export interface VowelShiftTable { title?: string; heads: [string, string]; rows
 export interface ToneRow { label: string; cells: string[]; fill?: boolean; group?: string; mark?: boolean }  // fill：ห 補齊的那一列（黃底、藍字），空字串＝空白格；group：最左側多一欄子音類型，相鄰同 group 的列合併成一格；mark：講義整列橘底標示的重點列（例如濁尾音裡的低子音＋長母音）
 export interface ToneTable { title: string; note?: string; rows: ToneRow[]; corner?: boolean; tint?: boolean | 'long' | 'short' }  // corner：標題放在表格左上角那一格（同講義排版）；tint：短母音列淺藍底、長母音列淺黃底；'long'＝全部淺黃底（例如有清尾音時一律依長母音的規則）；'short'＝全部淺藍底（有濁尾音時一律依短母音的規則）
 /** 短句斷句作業的一個音節：c 子音、v 母音（用 - 標子音位置，例如 เ-า）、m 聲調符號（沒有就省略）、t 念第幾聲（1–5） */
-export interface Syllable { syl: string; c: string; v: string; m?: string; t: number }
-/** parts：有填就變成作業頁的斷句題；demo：示範題（答案直接顯示、不計分） */
-export interface PracticeItem { thai: string; zh?: string; note?: string; parts?: Syllable[]; demo?: boolean; image?: ExtraImage }
-export interface PracticeGroup { title: string; items: PracticeItem[]; homework?: boolean; half?: boolean; third?: boolean; images?: boolean; qa?: boolean; unit?: string }  // unit：放進這個小單元的區塊、不放「練習」；qa：問答排法，第一個 item 是問句放左邊、其他是回答排在右邊；homework：改放在作業頁、不顯示在課程頁；half：每格佔半列（一列兩個）；third：一列三個；images：每個字配一張示意圖（沒圖顯示「圖片待補」）
+export interface Syllable { syl: string; c: string; v: string; m?: string; f?: string; t: number }
+/** f：尾音（L10）；final：這個字的尾音字母（尾音選填、尾音分類）。parts：有填就變成作業頁的斷句題；demo：示範題（答案直接顯示、不計分） */
+export interface PracticeItem { thai: string; zh?: string; note?: string; parts?: Syllable[]; demo?: boolean; image?: ExtraImage; final?: string }
+export interface PracticeGroup { title: string; items: PracticeItem[]; homework?: boolean; half?: boolean; third?: boolean; images?: boolean; qa?: boolean; unit?: string; quiz?: 'final' | 'sort' }  // unit：放進這個小單元的區塊、不放「練習」；qa：問答排法，第一個 item 是問句放左邊、其他是回答排在右邊；homework：改放在作業頁、不顯示在課程頁；half：每格佔半列（一列兩個）；third：一列三個；images：每個字配一張示意圖（沒圖顯示「圖片待補」）
 export interface Pattern { thai: string; zh: string }
 export interface LinkItem { title: string; url: string }
 /** imageUrl：沒填＝顯示「圖片待補」；明確填 null＝這張卡本來就不需要圖（只有文字） */
@@ -106,6 +106,8 @@ export type Worksheet = (
   | { kind: 'split'; words: { thai: string; zh: string; parts: Syllable[]; demo?: boolean }[] }
   /** 抄寫單字／習字帖：一個字一列，左邊字＋中文，右邊練字格（描 2–3 個，其餘空白）；words 沒填＝這課的單字（L3、L5 老師） */
   | { kind: 'copy'; title?: string; words?: { thai: string; zh?: string }[] }
+  /** 子母音與拼讀規則總填空（L9 老師）：到這課為止所有子音、母音一頁，聲調總表（這課補充卡的表）填空一頁 */
+  | { kind: 'allRules' }
 ) & { join?: boolean }
 
 export interface RecapPoint { point: string; items?: string[]; toneTable?: ToneTable }
@@ -145,7 +147,7 @@ export interface Lesson {
   /** 開放投影片模式（課程頁出現「▶ 投影片模式」按鈕，見 lesson-slides skill） */
   slides?: boolean
   /** 投影片「複習」只考一部分（L8、L9 老師）。cover：要蓋黑遮罩的類別，其他類別直接顯示；rules：拼讀規則頁只列這些（reading-chart.json 的 id），聲調表直接顯示、說明的填空照樣蓋住；toneTable：換掉規則頁的聲調表（L9 改成 มา）；ask：規則頁最下面的提問，答案在下一頁的說明（L9）。沒設＝全部列、全部蓋 */
-  reviewSlide?: { cover: ('mid' | 'high' | 'lcp' | 'lcs' | 'long' | 'short' | 'compound' | 'special')[]; rules: string[]; toneTable?: ToneTable; ask?: string }
+  reviewSlide?: { /** 不放自動的複習頁，只放 review 卡（L10） */ off?: boolean; cover?: ('mid' | 'high' | 'lcp' | 'lcs' | 'long' | 'short' | 'compound' | 'special')[]; rules?: string[]; toneTable?: ToneTable; ask?: string }
   /** 列印講義：這些區塊（Tab）不換頁，接在前一個區塊後面（L6：多音節練習接在子音後面） */
   printJoin?: string[]
   /** 作業頁聽寫取前幾個作業字，沒設＝8（L14 講義作業頁 10 個字都要放） */

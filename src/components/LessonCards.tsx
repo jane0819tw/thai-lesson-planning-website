@@ -4,6 +4,7 @@ import SpeakButton from './SpeakButton'
 import ZoomImage from './ZoomImage'
 import WordList from './WordList'
 import VowelText from './VowelText'
+import MouthFigure from './MouthFigure'
 import { vowelForm, vowelSpeech } from '../strokes'
 
 // 課程頁與投影片共用的卡片：母音卡、練習卡內容、補充卡（投影片一張卡一頁）
@@ -69,6 +70,37 @@ export function VowelCard({ v, showZh, onOpen, aside }: { v: Lesson['vowels'][nu
         </div>
       )}
       <VowelWords words={v.words} showZh={showZh} />
+    </article>
+  )
+}
+
+// 尾音卡：左邊是字母（尾音不用看筆順，不能點）、右邊接音標，下面口型，右邊同一列排這個尾音的單字
+export function FinalCard({ f, words, showZh }: { f: NonNullable<Lesson['finals']>[number]; words: Lesson['vocab']; showZh: boolean }) {
+  return (
+    <article className={f.lines ? 'vcard final rows' : 'vcard final'}>
+      <div className="vhead">
+        <div className="fletters">
+          {f.lines ? (
+            <div className="vforms rows">
+              {f.lines.map(line => (
+                <div key={line} className="vrow">
+                  {line.split(/\s+/).map(ch => <span key={ch} className="vform th static"><span className="vglyph">{ch}</span></span>)}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className={f.letters.length > 3 ? 'vforms many' : 'vforms'}>
+              {f.letters.map(ch => (
+                <span key={ch} className="vform th static"><span className="vglyph">{ch}</span></span>
+              ))}
+            </div>
+          )}
+          <span className="vipa">{f.sound}</span>
+        </div>
+        {f.mouth && <p className="fmouth"><strong>口型：</strong>{f.mouth}</p>}
+        {f.mouthFig && <MouthFigure shape={f.mouthFig} />}
+      </div>
+      <VowelWords words={words} showZh={showZh} />
     </article>
   )
 }
