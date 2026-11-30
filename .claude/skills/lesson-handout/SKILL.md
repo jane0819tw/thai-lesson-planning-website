@@ -5,7 +5,7 @@ description: 把認字課一個單元（L1–L5、L6–L10…）輸出成學生�
 
 # 認字課 PDF 講義
 
-**一個單元一份**（L1–L5 一份，和學生開放權限的單位相同，學生不用自己彙整各課）。程式在 `src/components/HandoutPage.tsx`；每課內容直接用課程頁的排版（`<LessonPage printLesson={l} />`：不顯示返回連結、按鈕、目錄、互動練習，區塊全部展開）。樣式在 `src/styles.css` 的 `.handout`／`.h-*`／`.hcell`。2026-11-05 和老師定的。
+**一個單元一份**（L1–L5 一份，和學生開放權限的單位相同，學生不用自己彙整各課）。程式在 `src/components/HandoutPage.tsx`；每課內容直接用課程頁的排版（`<LessonPage printLesson={l} />`：不顯示返回連結、按鈕、目錄、互動練習，區塊全部展開；「隱藏中文」「尾音字母」這類互動按鈕也不印，新增按鈕時要加 `!printLesson`，老師 2026-11-30）。樣式在 `src/styles.css` 的 `.handout`／`.h-*`／`.hcell`。2026-11-05 和老師定的。
 
 課程內容本身是 reading-lesson skill 的事；投影片是 lesson-slides。這裡只管列印版面與作業。
 

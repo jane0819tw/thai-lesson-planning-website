@@ -889,5 +889,13 @@
       ]
     }
   ],
-  "slides": true
+  "slides": true,
+  "reviewSlide": {
+    "cover": [
+      "lcp"
+    ],
+    "rules": [
+      "lcp"
+    ]
+  }
 }

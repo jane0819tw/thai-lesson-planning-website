@@ -148,8 +148,8 @@ function buildSlides(l: Lesson, v: View): Slide[] {
     if (k === 'recap' && l.recap?.length) s.push({ section: label, body: <Recap points={l.recap} /> })
     // 複習（L2 起）：鍵盤＋子母音填空一頁、拼讀規則填空一頁；課程資料原本的複習卡接在後面、一張一頁
     if (k === 'review' && l.number >= 2) {
-      s.push({ section: `${label}・子母音`, body: <ReviewSlide upTo={l.number} /> })
-      if (hasRulesBefore(l.number)) s.push({ section: `${label}・拼讀規則`, body: <RuleFillSlide upTo={l.number} /> })
+      s.push({ section: `${label}・子母音`, body: <ReviewSlide upTo={l.number} cover={l.reviewSlide?.cover} /> })
+      if (hasRulesBefore(l.number)) s.push({ section: `${label}・拼讀規則`, body: <RuleFillSlide upTo={l.number} only={l.reviewSlide?.rules} table={l.reviewSlide?.toneTable} ask={l.reviewSlide?.ask} /> })
     }
     if (k === 'extras' || k === 'review') for (const x of (k === 'review' ? l.review ?? [] : l.extras)) s.push({ section: label, body: (
       <article className="card">

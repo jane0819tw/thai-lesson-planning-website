@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import chart from '../../data/reading-chart.json'
 import { getRepository } from '../data/repository'
 import type { Lesson, ToneTable } from '../types'
@@ -100,18 +100,21 @@ function BlankToneTable({ t }: { t: ToneTable }) {
 
 // ── 投影片 ──
 // 頁 1：左邊兩個鍵盤（一般、Shift），右邊這課之前學過的子母音，一類一列、一個字一個黑圈
-export function ReviewSlide({ upTo }: { upTo: number }) {
+// cover：只有這些類別蓋黑圈，其他直接顯示；鍵盤只亮這些類別翻開的字，不然滿鍵盤都亮
+export function ReviewSlide({ upTo, cover }: { upTo: number; cover?: Cat[] }) {
   const lessons = useLessons()
   const items = useMemo(() => reviewItems(lessons).filter(x => x.lesson < upTo), [lessons, upTo])
-  const [open, setOpen] = useState<Set<string>>(new Set())
+  const [opened, setOpen] = useState<Set<string>>(new Set())
+  const covered = useCallback((c: Cat) => !cover || cover.includes(c), [cover])
+  const open = useMemo(() => new Set([...opened, ...items.filter(x => !covered(x.cat)).map(x => x.id)]), [opened, items, covered])
   const [flash, setFlash] = useState<{ ch: string; ok: boolean } | null>(null)
   const reveal = (ids: string[]) => setOpen(s => new Set([...s, ...ids]))
   // 翻開的字在鍵盤上亮起來（母音的每個鍵都亮）
   const lit = useMemo(() => {
     const m = new Map<string, Cat>()
-    for (const x of items) if (open.has(x.id)) for (const k of x.keys) if (!m.has(k)) m.set(k, x.cat)
+    for (const x of items) if (covered(x.cat) && open.has(x.id)) for (const k of x.keys) if (!m.has(k)) m.set(k, x.cat)
     return m
-  }, [items, open])
+  }, [items, open, covered])
   // 點鍵盤：一個鍵就是答案的字（子音、ะ า ไ…）直接填進去；是某個母音的一部分→綠；沒學過→紅
   const onKey = (ch: string) => {
     const exact = items.filter(x => x.keys.length === 1 && x.keys[0] === ch)
@@ -151,16 +154,19 @@ export function ReviewSlide({ upTo }: { upTo: number }) {
 export const hasRulesBefore = (upTo: number) => RULES.some(r => r.lesson < upTo)
 
 // 頁 2：這課之前學過的拼讀規則，說明裡的答案、聲調表的格子都先蓋住
-export function RuleFillSlide({ upTo }: { upTo: number }) {
+// only：只列這幾條，聲調表直接顯示、說明的填空照樣蓋住（L8 老師）
+export function RuleFillSlide({ upTo, only, table, ask }: { upTo: number; only?: string[]; table?: ToneTable; ask?: string }) {
   return (
     <article className="card rf-rules">
-      {reviewRules(RULES.filter(r => r.lesson < upTo)).map(r => (
+      {reviewRules(RULES.filter(r => r.lesson < upTo)).filter(r => !only || only.includes(r.id)).map(r => (
         <section key={r.id}>
           <h3>{r.title}</h3>
           {r.body && <FillText body={r.body} mode="slide" />}
-          {r.toneTable && <ToneTableView table={r.toneTable} cover />}
+          {r.toneTable && <ToneTableView table={table ?? r.toneTable} cover={!only} />}
         </section>
       ))}
+      {/* 提問放表格下面，答案在下一頁的說明（L9 老師：不發音的部分怎麼辦 → 用 ห 補） */}
+      {ask && <p className="rf-ask">{ask}</p>}
     </article>
   )
 }

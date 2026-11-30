@@ -34,8 +34,8 @@ export default function ToneTableView({ table, cover = false }: { table: ToneTab
               {span[ri] > 0 && <th className="group" rowSpan={span[ri]}>{r.group}</th>}
               <th className="th">
                 {r.label}
-                <button className="playall" aria-label={`依序播放 ${r.label} 第一聲到第五聲`}
-                  onClick={() => void speakSequence(r.cells.filter(c => !isNote(c) && !isBlank(c)).map(clean), 0)}>▶ 一到五聲</button>
+                <button className="playall" aria-label={`依序播放 ${r.label} 的所有聲調`}
+                  onClick={() => void speakSequence(r.cells.filter(c => !isNote(c) && !isBlank(c)).map(clean), 0)}>▶ 所有聲調</button>
               </th>
               {r.cells.map((cell, i) => cover && !isBlank(cell) && !opened.has(`${ri}-${i}`) ? (
                 <td key={i} className="tcover"><button onClick={() => flip(`${ri}-${i}`)} aria-label="翻開這一格" /></td>

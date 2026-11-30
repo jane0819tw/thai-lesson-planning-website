@@ -327,6 +327,10 @@ table.ftable { border-collapse: collapse; font-size: 1.6rem; }
 .dict-n { color: var(--muted); width: 1.4em; text-align: center; }
 .dict-row input { font-size: 1.5rem; flex: 1 1 160px; min-width: 0; }
 .dict-res { font-size: 1.1rem; }
+/* 看提示：答案排在框框下面一列，不能選取複製，要自己打 */
+.dict-peek { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 7.6em; font: inherit; font-size: .85rem; padding: 4px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--accent); cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+.dict-ans { flex: 1 0 100%; margin: 0; padding-left: calc(1.4em + 10px); font-size: .9rem; color: var(--muted); user-select: none; -webkit-user-select: none; }
+.dict-ans .th { font-size: 1.6rem; color: var(--fg); overflow-wrap: anywhere; }
 .hw-words { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
 .hw-word { display: inline-flex; align-items: center; gap: 6px; font-size: 2rem; padding: 4px 14px; background: var(--accent-soft); border-radius: 12px; }
 .hw-check { display: block; margin-top: 8px; }
@@ -909,6 +913,7 @@ button.rk-key { cursor: pointer; }
 .fb-cover { display: inline-block; height: 1.4em; vertical-align: middle; margin: 0 4px; border: 0; border-radius: 6px; background: #231f1b; cursor: pointer; }
 .fb-mark { display: inline-block; vertical-align: middle; margin: 0 2px; color: var(--accent); }
 .fb-blank { display: inline-block; height: 1.2em; vertical-align: bottom; margin: 0 4px; border-bottom: 1.5px solid #555; }
+.rf-ask { margin: 16px 0 0; font-size: 1.4rem; font-weight: 700; text-align: center; }
 table.tone td.tcover { padding: 4px; }
 table.tone td.tcover button { width: 100%; min-height: 44px; border: 0; border-radius: 8px; background: #231f1b; cursor: pointer; }
 table.tone td.tcover button:hover { background: #3a342b; }

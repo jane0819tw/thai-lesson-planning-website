@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useThaiFont } from './thaiFont'
 import { SECTIONS, KED, fourRows, label as keyLabel } from './KeyboardPage'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -134,7 +134,7 @@ export default function HomeworkPage() {
         {words.length > 0 && (
           <section className="hw-sec">
             <h2><span className="hw-n">{reviewUnit ? 3 : hasL ? 2 : 1}</span> 聽寫{res.typing && <em className="hw-done">已完成 {res.typing[0]}/{res.typing[1]}</em>}</h2>
-            <p className="muted small">按喇叭聽發音，用下方的泰文鍵盤打出來。</p>
+            <p className="muted small">按喇叭聽發音，用下方的泰文鍵盤打出來。不會的題目可以按「看提示」，照著提示打一次。</p>
             <Dictation words={words} onDone={(s, t) => setRes(r => ({ ...r, typing: [s, t] }))} />
           </section>
         )}
@@ -203,11 +203,30 @@ function MeaningQuiz({ items }: { items: PracticeItem[] }) {
 
 const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b }
 
+// 提示按鈕的圖示和文字一致：睜眼＝看提示、閉眼＝收起提示
+const EyeIcon = ({ open }: { open: boolean }) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {open
+      ? <><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>
+      : <path d="M2.5 9.5c2 3 5.4 5 9.5 5s7.5-2 9.5-5M12 14.5v3.5M6.8 13.2l-1.8 3M17.2 13.2l1.8 3" />}
+  </svg>
+)
+
 function Dictation({ words, onDone }: { words: string[]; onDone: (score: number, total: number) => void }) {
   const [ans, setAns] = useState<string[]>(() => words.map(() => ''))
   const [checked, setChecked] = useState(false)
   const [active, setActive] = useState(0)
   const [font, nextFont] = useThaiFont()
+  const [shown, setShown] = useState<Set<number>>(new Set()) // 正在顯示提示（答案）的題：照著自己打，框框不會自動填入
+  const [peeked, setPeeked] = useState<Set<number>>(new Set()) // 看過提示的題（收起來也算），對答案時標出來；成績照算
+  const inputs = useRef<(HTMLInputElement | null)[]>([])
+  const peek = (i: number) => {
+    const open = !shown.has(i)
+    setShown(s => { const n = new Set(s); if (open) n.add(i); else n.delete(i); return n })
+    if (open) setPeeked(s => new Set(s).add(i))
+    setActive(i) // 網站鍵盤也打在這一題
+    inputs.current[i]?.focus()
+  }
   const [pad, setPad] = useState(false) // 用網站鍵盤；預設關，用手機／電腦自己的泰文輸入法
   const score = words.filter((w, i) => norm(ans[i]) === norm(w)).length
   const edit = (f: (t: string) => string) => setAns(a => a.map((x, j) => (j === active ? f(x) : x)))
@@ -219,8 +238,10 @@ function Dictation({ words, onDone }: { words: string[]; onDone: (score: number,
           <div className={`dict-row${checked ? (ok ? ' ok' : ' bad') : ''}${i === active && pad && !checked ? ' act' : ''}`} key={w}>
             <span className="dict-n">{i + 1}</span>
             <SpeakButton text={w} />
-            <input className="th" value={ans[i]} disabled={checked} inputMode={pad ? 'none' : 'text'} onFocus={() => setActive(i)} onChange={e => setAns(a => a.map((x, j) => (j === i ? e.target.value : x)))} placeholder="打出泰文" aria-label={`第 ${i + 1} 題`} />
-            {checked && <span className="dict-res">{ok ? '✅' : <>❌ <span className="th">{w}</span></>}</span>}
+            <input ref={el => { inputs.current[i] = el }} className="th" value={ans[i]} disabled={checked} inputMode={pad ? 'none' : 'text'} onFocus={() => setActive(i)} onChange={e => setAns(a => a.map((x, j) => (j === i ? e.target.value : x)))} placeholder="打出泰文" aria-label={`第 ${i + 1} 題`} />
+            {!checked && <button type="button" className="dict-peek" aria-expanded={shown.has(i)} onClick={() => peek(i)}><EyeIcon open={!shown.has(i)} />{shown.has(i) ? '收起提示' : '看提示'}</button>}
+            {checked && <span className="dict-res">{ok ? '✅' : <>❌ <span className="th">{w}</span></>}{peeked.has(i) && <small className="muted">　看過提示</small>}</span>}
+            {!checked && shown.has(i) && <p className="dict-ans">照著打一次：<span className="th">{w}</span></p>}
           </div>
         )
       })}
@@ -231,7 +252,7 @@ function Dictation({ words, onDone }: { words: string[]; onDone: (score: number,
         </>
       )}
       {checked
-        ? <p>得分 {score} / {words.length}　<button className="gbtn" onClick={() => { setChecked(false); setAns(words.map(() => '')); setActive(0) }}>重做</button></p>
+        ? <p>得分 {score} / {words.length}　<button className="gbtn" onClick={() => { setChecked(false); setAns(words.map(() => '')); setActive(0); setShown(new Set()); setPeeked(new Set()) }}>重做</button></p>
         : <button className="gbtn on" onClick={() => { setChecked(true); onDone(score, words.length) }}>檢查答案</button>}
     </div>
   )

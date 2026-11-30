@@ -144,6 +144,8 @@ export interface Lesson {
   worksheets?: Worksheet[]
   /** 開放投影片模式（課程頁出現「▶ 投影片模式」按鈕，見 lesson-slides skill） */
   slides?: boolean
+  /** 投影片「複習」只考一部分（L8、L9 老師）。cover：要蓋黑遮罩的類別，其他類別直接顯示；rules：拼讀規則頁只列這些（reading-chart.json 的 id），聲調表直接顯示、說明的填空照樣蓋住；toneTable：換掉規則頁的聲調表（L9 改成 มา）；ask：規則頁最下面的提問，答案在下一頁的說明（L9）。沒設＝全部列、全部蓋 */
+  reviewSlide?: { cover: ('mid' | 'high' | 'lcp' | 'lcs' | 'long' | 'short' | 'compound' | 'special')[]; rules: string[]; toneTable?: ToneTable; ask?: string }
   /** 列印講義：這些區塊（Tab）不換頁，接在前一個區塊後面（L6：多音節練習接在子音後面） */
   printJoin?: string[]
   /** 作業頁聽寫取前幾個作業字，沒設＝8（L14 講義作業頁 10 個字都要放） */

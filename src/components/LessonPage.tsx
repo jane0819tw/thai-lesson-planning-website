@@ -199,10 +199,11 @@ export default function LessonPage({ printLesson }: { printLesson?: Lesson } = {
     const zh = showZh && !zhOff.has(k)
     return (
     <article className="card" key={k}>
-      {((showTitle && g.title) || hasZh) && (
+      {((showTitle && g.title) || (hasZh && !printLesson)) && (
         <div className="card-head">
           {showTitle && g.title ? <h3>{g.title}</h3> : <span />}
-          {hasZh && <button className="finals-toggle" aria-pressed={!zhOff.has(k)} onClick={() => setZhOff(s => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n })}>{zhOff.has(k) ? '顯示中文' : '隱藏中文'}</button>}
+          {/* 列印講義不放按鈕 */}
+          {hasZh && !printLesson && <button className="finals-toggle" aria-pressed={!zhOff.has(k)} onClick={() => setZhOff(s => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n })}>{zhOff.has(k) ? '顯示中文' : '隱藏中文'}</button>}
         </div>
       )}
       <PracticeItems g={g} zh={zh} />
@@ -215,7 +216,7 @@ export default function LessonPage({ printLesson }: { printLesson?: Lesson } = {
     <article className={off ? 'card off' : 'card'} key={x.title} aria-hidden={off || undefined}>
       <div className="card-head">
         <h3>{x.title}</h3>
-        {x.finals && <button className="finals-toggle" aria-expanded={finalsOpen} onClick={() => setFinalsOpen(o => !o)}>{finalsOpen ? '收起尾音字母 ▴' : '尾音字母 ▾'}</button>}
+        {x.finals && !printLesson && <button className="finals-toggle" aria-expanded={finalsOpen} onClick={() => setFinalsOpen(o => !o)}>{finalsOpen ? '收起尾音字母 ▴' : '尾音字母 ▾'}</button>}
       </div>
       <div>
         {x.lines.map((l, i) => <p className="th big2" key={i}>{l}</p>)}
