@@ -51,6 +51,8 @@ export interface VideoLesson {
   id: string; title: string; titleZh: string
   /** 建立日期 YYYY-MM-DD；列表依此排序（舊的在前） */
   createdAt?: string
+  /** true＝老師還在校對：學生列表顯示「尚在製作」、點不進去；沒有台詞的空殼不用標，自動算 */
+  draft?: boolean
   /** 列表手動排序（1 最前面）；有填的排在沒填的前面，沒填的照 createdAt */
   order?: number
   /** 本機影片時留空字串，改填 videoSrc */

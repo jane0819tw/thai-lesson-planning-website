@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getVideoRepository } from '../data/videoRepository'
 import type { VideoLesson } from '../video/types'
+import { isLocked, isMaking } from '../video/access'
 import BackLink from '../reservation/BackLink'
+import '../video.css'
 
 export default function VideoIndex() {
   const [videos, setVideos] = useState<VideoLesson[]>([])
@@ -15,11 +17,20 @@ export default function VideoIndex() {
       <ul className="lessons">
         {videos.map(v => (
           <li key={v.id}>
-            <Link to={`/video/${v.id}`}>
-              <span className="num">{v.topic}</span>
-              <strong className="th">{v.title}</strong>
-              <small>{v.titleZh}・{v.level}</small>
-            </Link>
+            {isLocked(v) ? (
+              <div className="vcard" aria-disabled="true">
+                <span className="num">{v.topic}</span>
+                <strong className="th">{v.title}</strong>
+                <small>{[v.titleZh, v.level].filter(Boolean).join('・')}</small>
+                <span className="vcard-cover"><b>🚧 尚在製作</b></span>
+              </div>
+            ) : (
+              <Link to={`/video/${v.id}`}>
+                <span className="num">{v.topic}{isMaking(v) && '（🚧 尚在製作，學生點不進去）'}</span>
+                <strong className="th">{v.title}</strong>
+                <small>{[v.titleZh, v.level].filter(Boolean).join('・')}</small>
+              </Link>
+            )}
           </li>
         ))}
       </ul>

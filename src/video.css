@@ -111,3 +111,11 @@
 .nrow-brief .nkind { align-self: center; }
 .nrow-brief .nrow-th { font-size: 1.25rem; }
 @media (max-width: 600px) { .nrow { grid-template-columns: 1fr; } .nrow-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; } }
+
+/* 尚在製作：列表卡片蓋一層、點不進去；直接開網址時顯示整頁說明 */
+.lessons .vcard { display: grid; gap: 4px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; position: relative; overflow: hidden; cursor: not-allowed; }
+.vcard > :not(.vcard-cover) { opacity: .35; }
+.vcard-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(120, 120, 120, .18); }
+.vcard-cover b { padding: 6px 16px; border-radius: 999px; background: #444; color: #fff; font-size: .95rem; }
+.vmaking { text-align: center; padding: 48px 16px; }
+.vmaking-icon { font-size: 3rem; margin: 0; }

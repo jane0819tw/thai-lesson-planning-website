@@ -11,6 +11,9 @@ import { mountPlayer, type YTPlayer } from '../video/youtube'
 import { CultureList } from '../study/CultureList'
 import { Rom } from '../video/Rom'
 import { Volume } from '../video/Volume'
+import { isLocked } from '../video/access'
+import { MakingNotice } from '../video/MakingNotice'
+import type { VideoLesson } from '../video/types'
 import ZoomImage from './ZoomImage'
 import '../video.css'
 import '../song.css'
@@ -51,10 +54,12 @@ export function SongPresent() {
 
 export function VideoPresent() {
   const { id } = useParams()
-  const [doc, setDoc] = useState<StudyDoc | null | undefined>(undefined)
-  useEffect(() => { getVideoRepository().getVideo(id ?? '').then(v => setDoc(v ? fromVideo(v) : null)) }, [id])
-  if (doc === undefined) return <p className="muted">載入中…</p>
-  if (!doc) return <p>找不到這支影片。<Link to="/video">回影片列表</Link></p>
+  const [video, setVideo] = useState<VideoLesson | null | undefined>(undefined)
+  useEffect(() => { getVideoRepository().getVideo(id ?? '').then(v => setVideo(v ?? null)) }, [id])
+  const doc = useMemo(() => (video ? fromVideo(video) : null), [video])
+  if (video === undefined) return <p className="muted">載入中…</p>
+  if (!video || !doc) return <p>找不到這支影片。<Link to="/video">回影片列表</Link></p>
+  if (isLocked(video)) return <MakingNotice video={video} />
   return <PresentView key={doc.id} doc={doc} />
 }
 

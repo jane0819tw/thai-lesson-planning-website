@@ -6,6 +6,8 @@ import type { VideoLesson, VideoLine, VideoWord } from '../video/types'
 import { mountPlayer, type YTPlayer } from '../video/youtube'
 import { Rom } from '../video/Rom'
 import { Volume } from '../video/Volume'
+import { isLocked } from '../video/access'
+import { MakingNotice } from '../video/MakingNotice'
 import { speak } from '../audio/speak'
 import { fromVideo } from '../study/adapters'
 import { NoteSections } from '../study/NoteRow'
@@ -55,6 +57,7 @@ export default function VideoPage() {
   useEffect(() => { getVideoRepository().getVideo(id ?? '').then(setVideo) }, [id])
   if (video === null) return <p className="muted">載入中…</p>
   if (!video) return <p>找不到這支影片。<Link to="/video">回影片列表</Link></p>
+  if (isLocked(video, params.get('edit') === '1')) return <MakingNotice video={video} />
   return <VideoView key={video.id} video={video} edit={params.get('edit') === '1'} />
 }
 
