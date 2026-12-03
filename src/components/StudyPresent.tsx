@@ -290,11 +290,16 @@ function PresentView({ doc }: { doc: StudyDoc }) {
   }, [slides])
 
   // 播放器：只建立一次，換頁不重載（非歌詞頁只是藏起來）
-  useEffect(() => mountPlayer(
-    hostRef.current!, doc,
-    p => { playerRef.current = p; setStatus('ready') },
-    msg => { playerRef.current = null; setStatus('error'); setErrorMsg(msg) },
-  ), [doc.youtubeId, doc.videoSrc])
+  // 拆掉時要把舊播放器清掉：存檔後 Vite 熱更新會重跑所有 effect，
+  // 舊的 YouTube iframe 已被移除，若還留在 playerRef，setPlaybackRate 會讀到 null.src 而整頁當掉
+  useEffect(() => {
+    const unmount = mountPlayer(
+      hostRef.current!, doc,
+      p => { playerRef.current = p; setStatus('ready') },
+      msg => { playerRef.current = null; setStatus('error'); setErrorMsg(msg) },
+    )
+    return () => { unmount(); playerRef.current = null; setStatus('loading') }
+  }, [doc.youtubeId, doc.videoSrc])
 
   useEffect(() => { if (status === 'ready') playerRef.current?.setPlaybackRate(rate) }, [rate, status])
 

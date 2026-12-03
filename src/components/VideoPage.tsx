@@ -100,11 +100,16 @@ function VideoView({ video, edit }: { video: VideoLesson; edit: boolean }) {
   live.current = { starts, wordStarts, loopIdx, duration: video.duration }
 
   // 1) 建立播放器（YouTube 或本機影片）
-  useEffect(() => mountPlayer(
-    hostRef.current!, video,
-    p => { playerRef.current = p; setStatus('ready') },
-    msg => { playerRef.current = null; setStatus('error'); setErrorMsg(msg) },
-  ), [video.youtubeId, video.videoSrc])
+  // 拆掉時要把舊播放器清掉：存檔後 Vite 熱更新會重跑所有 effect，
+  // 舊的 YouTube iframe 已被移除，若還留在 playerRef，setPlaybackRate 會讀到 null.src 而整頁當掉
+  useEffect(() => {
+    const unmount = mountPlayer(
+      hostRef.current!, video,
+      p => { playerRef.current = p; setStatus('ready') },
+      msg => { playerRef.current = null; setStatus('error'); setErrorMsg(msg) },
+    )
+    return () => { unmount(); playerRef.current = null; setStatus('loading') }
+  }, [video.youtubeId, video.videoSrc])
 
   // 2) 每 120ms 讀播放時間：判斷目前是哪一句、哪一個字，並處理單句循環
   useEffect(() => {
