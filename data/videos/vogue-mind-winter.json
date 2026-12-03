@@ -250,103 +250,31 @@
  ],
  "vocab": [
   {
-   "th": "เสื้อกันหนาว",
-   "rom": "sêua gan năao",
-   "zh": "外套；禦寒衣物",
-   "explain": "同樣用 กัน（防、擋）組成的：เสื้อกันฝน（sêua gan fŏn）雨衣、หมวกกันแดด（mùak gan dàet）遮陽帽。",
-   "example": {
-    "th": "พรุ่งนี้จะไปเชียงใหม่ อย่าลืมเอาเสื้อกันหนาวไปด้วยนะ",
-    "rom": "prûng-née jà bpai chiang-mài yàa leum ao sêua gan năao bpai dûay ná",
-    "zh": "明天要去清邁，別忘了帶外套喔。"
-   }
+   "th": "เสื้อกันหนาว"
   },
   {
-   "th": "หมวกไหมพรม",
-   "rom": "mùak măi prom",
-   "zh": "毛線帽",
-   "explain": "หมวก（帽子）＋ ไหมพรม（毛線）。同樣用毛線織的：เสื้อไหมพรม（sêua măi prom）針織衣、毛衣。",
-   "example": {
-    "th": "หมวกไหมพรมใบนี้อุ่นมาก",
-    "rom": "mùak măi prom bai née ùn mâak",
-    "zh": "這頂毛線帽很暖。"
-   }
+   "th": "หมวกไหมพรม"
   },
   {
-   "th": "ผ้าพันคอ",
-   "rom": "pâa pan kor",
-   "zh": "圍巾",
-   "explain": "ผ้า（布）＋ พัน（纏、繞）＋ คอ（脖子）。",
-   "example": {
-    "th": "ข้างนอกลมแรง พันผ้าพันคอด้วยนะ",
-    "rom": "kâang nôk lom raeng pan pâa pan kor dûay ná",
-    "zh": "外面風很大，圍上圍巾喔。"
-   }
+   "th": "ผ้าพันคอ"
   },
   {
-   "th": "กางเกงวอร์ม",
-   "rom": "gaang-geng wom",
-   "zh": "運動褲",
-   "explain": "กางเกง（褲子）＋ วอร์ม（英文 warm-up 的簡稱）。",
-   "example": {
-    "th": "อยู่บ้านใส่กางเกงวอร์มสบายที่สุด",
-    "rom": "yòo bâan sài gaang-geng wom sà-baai têe sùt",
-    "zh": "在家穿運動褲最舒服。"
-   }
+   "th": "กางเกงวอร์ม"
   },
   {
-   "th": "ฮู้ดดี้",
-   "rom": "hóot-dêe",
-   "zh": "帽 T（hoodie）",
-   "explain": "英文 hoodie 的外來語。",
-   "example": {
-    "th": "วันนี้ใส่ฮู้ดดี้สีเทามา",
-    "rom": "wan-née sài hóot-dêe sĕe tao maa",
-    "zh": "今天穿灰色帽 T 來。"
-   }
+   "th": "ฮู้ดดี้"
   },
   {
-   "th": "แมสก์",
-   "rom": "máet",
-   "zh": "口罩",
-   "explain": "英文 mask 的外來語，正式說法是 หน้ากากอนามัย。",
-   "example": {
-    "th": "ฝุ่นเยอะมาก ใส่แมสก์ด้วยนะ",
-    "rom": "fùn yúh mâak sài máet dûay ná",
-    "zh": "灰塵很多，要戴口罩喔。"
-   }
+   "th": "แมสก์"
   },
   {
-   "th": "ลิปมัน",
-   "rom": "líp man",
-   "zh": "護唇膏",
-   "explain": "ลิป（英文 lip）＋ มัน（油）。口紅是 ลิปสติก。",
-   "example": {
-    "th": "ปากแห้งมาก ขอยืมลิปมันหน่อย",
-    "rom": "bpàak hâeng mâak kŏr yeum líp man nòi",
-    "zh": "嘴唇好乾，借一下護唇膏。"
-   }
+   "th": "ลิปมัน"
   },
   {
-   "th": "มอยส์เจอไรเซอร์",
-   "rom": "moi-jer-rai-sêr",
-   "zh": "保濕乳液",
-   "explain": "英文 moisturizer 的外來語。",
-   "example": {
-    "th": "หน้าหนาวต้องทามอยส์เจอไรเซอร์ทุกวัน",
-    "rom": "nâa năao dtông taa moi-jer-rai-sêr túk wan",
-    "zh": "冬天每天都要擦保濕乳液。"
-   }
+   "th": "มอยส์เจอไรเซอร์"
   },
   {
-   "th": "สลีปปิ้งมาสก์",
-   "rom": "sà-lèep-bpîng mâat",
-   "zh": "睡眠面膜",
-   "explain": "英文 sleeping mask 的外來語。",
-   "example": {
-    "th": "ก่อนนอนใช้สลีปปิ้งมาสก์ ตื่นมาหน้านุ่มมาก",
-    "rom": "gòn non chái sà-lèep-bpîng mâat dtèun maa nâa nûm mâak",
-    "zh": "睡前用睡眠面膜，起床臉很嫩。"
-   }
+   "th": "สลีปปิ้งมาสก์"
   }
  ],
  "patterns": [

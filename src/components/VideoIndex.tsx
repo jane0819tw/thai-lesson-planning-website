@@ -6,6 +6,9 @@ import { isLocked, isMaking } from '../video/access'
 import BackLink from '../reservation/BackLink'
 import '../video.css'
 
+/** 影片字庫按鈕：暫時關掉（頁面 /video/words 還在，直接打網址可以開） */
+const SHOW_WORDBANK = false
+
 export default function VideoIndex() {
   const [videos, setVideos] = useState<VideoLesson[]>([])
   useEffect(() => { getVideoRepository().listVideos().then(setVideos) }, [])
@@ -14,6 +17,7 @@ export default function VideoIndex() {
       <p><BackLink to="/" label="所有課程" /></p>
       <h1>影片教學</h1>
       <p className="muted">跟著影片逐句精讀：點句子跳播、自動跟隨、單句循環。</p>
+      {SHOW_WORDBANK && <p><Link className="vtog" to="/video/words">📚 影片字庫</Link></p>}
       <ul className="lessons">
         {videos.map(v => (
           <li key={v.id}>

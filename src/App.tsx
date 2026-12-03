@@ -18,6 +18,7 @@ import KeyboardPage from './components/KeyboardPage'
 import StrokeEditor from './components/StrokeEditor'
 import DictationReview from './components/DictationReview'
 import VideoIndex from './components/VideoIndex'
+import WordbankPage from './components/WordbankPage'
 import VideoPage from './components/VideoPage'
 import SongPage, { SongIndex } from './components/SongPage'
 import { SongPresent, VideoPresent } from './components/StudyPresent'
@@ -60,6 +61,7 @@ export default function App() {
           <Route path="/book" element={<BookingPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/video" element={<VideoIndex />} />
+          <Route path="/video/words" element={<WordbankPage />} />
           <Route path="/video/:id" element={<VideoPage />} />
           <Route path="/video/:id/present" element={<VideoPresent />} />
           <Route path="/song" element={<SongIndex />} />

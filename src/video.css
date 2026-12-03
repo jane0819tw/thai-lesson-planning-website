@@ -119,3 +119,8 @@
 .vcard-cover b { padding: 6px 16px; border-radius: 999px; background: #444; color: #fff; font-size: .95rem; }
 .vmaking { text-align: center; padding: 48px 16px; }
 .vmaking-icon { font-size: 3rem; margin: 0; }
+
+/* 影片字庫 */
+.wb-search { width: min(360px, 100%); padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.wb-item { display: grid; gap: 2px; }
+.wb-used { margin: 0 0 0 12px; }

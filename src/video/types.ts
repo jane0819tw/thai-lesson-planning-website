@@ -47,6 +47,18 @@ export interface VideoVocab {
   /** 一個例句用 example；要舉多種用法時改用 examples */
   example?: VideoExample; examples?: VideoExample[]
 }
+/**
+ * 影片字庫（data/video-wordbank.json）的一個字：所有影片共用同一份解釋和例句。
+ * 同一個字在不同影片是不同意思時，另開一則並填 sense（例：เที่ยว「班次」），影片裡用 th＋sense 指到它。
+ */
+export interface WordbankEntry {
+  th: string; sense?: string; rom: string; zh: string; explain: string; examples: VideoExample[]
+}
+/**
+ * 影片 JSON 裡的 vocab：通常只寫 { th }（必要時加 sense），內容從字庫帶入；
+ * 這支影片要不一樣的地方（例：只放兩個例句）才另外寫該欄位，會蓋過字庫
+ */
+export type VideoVocabRef = { th: string; sense?: string } & Partial<Omit<VideoVocab, 'th'>>
 export interface VideoLesson {
   id: string; title: string; titleZh: string
   /** 建立日期 YYYY-MM-DD；列表依此排序（舊的在前） */
@@ -61,7 +73,9 @@ export interface VideoLesson {
   videoSrc?: string
   duration: number
   topic: string; level: string; note: string
-  lines: VideoLine[]; vocab?: VideoVocab[]; patterns: VideoPattern[]; tips?: VideoTip[]
+  lines: VideoLine[]
+  /** 載入後已從字庫帶入完整內容；JSON 裡是 VideoVocabRef[] */
+  vocab?: VideoVocab[]; patterns: VideoPattern[]; tips?: VideoTip[]
   /** 小測驗（約 3 題）：q 泰文題目、qZh 中文、answer 是正確選項的索引；形狀同歌曲 */
   quiz?: SongQuiz[]
   culture?: VideoCulture
