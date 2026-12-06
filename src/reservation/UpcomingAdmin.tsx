@@ -92,7 +92,7 @@ export default function UpcomingAdmin({ bookings, rec, students, tz, now, onRefr
               <div className={`bk-item up-item${u?.hot ? ' hot' : ''}${on || s.status === '請人工確認' ? '' : ' off'}`} key={(s.id ?? '記錄表' + s.name) + s.start}>
                 <div>
                   <b>{fromBase(s.start, tz).slice(11, 16)}–{fromBase(s.end, tz).slice(11, 16)}</b>　{s.name}
-                  {at ? <span className="mgr-at">AT</span> : s.source === '記錄表' && <span className="up-tag">記錄表</span>}
+                  {at ? <span className="mgr-at">AT</span> : s.source === '記錄表' ? <span className="up-tag">記錄表</span> : s.source === '體驗課' && <span className="up-tag">體驗課</span>}
                   {s.status !== '已確認' && <span className="up-pend">{s.status}</span>}
                   {u && <span className={`up-when${u.hot ? ' hot' : ''}`}>{u.text}</span>}
                   <div className="bk-muted">{Math.round((baseMs(s.end) - baseMs(s.start)) / 60000)} 分{s.items.length > 1 ? `（${s.items.length} 堂連上）` : ''}</div>
@@ -131,7 +131,7 @@ function ManageItem({ x, tz, onStatus, onCancelRec }: { x: UpItem; tz: string; o
         {id === undefined
           ? <button className="danger" onClick={() => { if (confirm(`取消 ${x.name} ${when} 這堂課？會清掉記錄表那一堂的日期與連結，並刪除行事曆上同一時間、標題含學生名字的事件。`)) onCancelRec(x.name, x.start) }}>取消這堂課</button>
           : <>
-            {isActive(x.status) && <button className="danger" onClick={() => { if (confirm(`確定取消 ${x.name} ${when} 這堂課？時段會釋放，也請記得到 AmazingTalker 取消。`)) onStatus(id, '已取消') }}>取消這堂課</button>}
+            {isActive(x.status) && <button className="danger" onClick={() => { if (confirm(`確定取消 ${x.name} ${when} 這堂課？時段會釋放${x.source === 'AmazingTalker' ? '，也請記得到 AmazingTalker 取消' : '，Zoom 會議也會刪除'}。`)) onStatus(id, '已取消') }}>取消這堂課</button>}
             <select aria-label="預約狀態" value={x.status} onChange={e => { const v = e.target.value; if (v !== x.status && confirm(`把 ${x.name} ${when} 這筆預約改成「${v}」？`)) onStatus(id, v) }}>
               {[...STATUSES, ...(STATUSES.includes(x.status) ? [] : [x.status])].map(v => <option key={v}>{v}</option>)}
             </select>

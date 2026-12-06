@@ -33,6 +33,8 @@ export const baseMs = (s: string) => { const [y, mo, d] = s.slice(0, 10).split('
 export const msIn = (ms: number, tz: string) => { const p = parts(ms, tz); return `${p.date} ${p.time}` }
 /** 台北時間字串 → 某時區的 'yyyy-MM-dd HH:mm'（只有日期的字串原樣回傳） */
 export const fromBase = (s: string, tz: string) => (s.length < 16 ? s : msIn(baseMs(s), tz) + s.slice(16))
+/** 某時區的 'yyyy-MM-dd HH:mm' → 台北時間字串（fromBase 的反向；夏令時間切換那一小時內可能差一小時） */
+export const toBase = (s: string, tz: string) => { const guess = baseMs(s); const ms = guess - (offsetOf(tz, guess) - BASE_OFF) * 60000; return msIn(ms - (offsetOf(tz, ms) - offsetOf(tz, guess)) * 60000, BASE_TZ) }
 /** 某時區在某時刻比 UTC 快幾分鐘 */
 export const offsetOf = (tz: string, ms: number) => { const p = parts(ms, tz); return Math.round((baseMs(`${p.date} ${p.time}`) + BASE_OFF * 60000 - Math.floor(ms / 60000) * 60000) / 60000) }
 /** 某時區比台北快幾分鐘（以那一天中午計，夏令時間切換當天會有一小時誤差） */

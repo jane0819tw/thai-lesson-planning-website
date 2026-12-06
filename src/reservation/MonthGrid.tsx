@@ -31,7 +31,7 @@ export default function MonthGrid({ mo, draft, onMonth, onDay, tz }: Props) {
   }
   mo.days.forEach(d => {
     const lm = (m: number) => hm(((m + diffOn(tz, d.date)) % 1440 + 1440) % 1440)
-    d.lessons.forEach(l => put(d.date, l.start, { key: 'l' + l.id, cls: `${l.source === '私下' ? 'priv' : 'at'}${l.status === '待確認' ? ' pend' : ''}`, text: l.name, title: `${l.name} ${lm(l.start)} ${l.len}分 ${l.status}` }))
+    d.lessons.forEach(l => put(d.date, l.start, { key: 'l' + l.id, cls: `${l.source === 'AmazingTalker' ? 'at' : 'priv'}${l.status === '待確認' ? ' pend' : ''}`, text: l.name, title: `${l.name} ${lm(l.start)} ${l.len}分 ${l.status}` }))
     d.events.forEach((e, i) => put(d.date, e.start, { key: `ev${d.date}${i}`, cls: 'ev', text: e.title, title: `${e.title} ${lm(e.start)}–${lm(e.end)}` }))
   })
   return (

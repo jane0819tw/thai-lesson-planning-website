@@ -14,10 +14,11 @@ import type { AdminState, HomeworkRow, Month, PendingVideo, PendingVideos, RecSe
 import { diffOn, fromBase, msIn, useViewTz, wdName } from './tz'
 import TzBar from './TzBar'
 import ClassWorkAdmin from './ClassWorkAdmin'
+import TrialAdmin from './TrialAdmin'
 import UpcomingAdmin, { isActive, linkOf, upcomingSessions, useNow } from './UpcomingAdmin'
 import './booking.css'
 
-const SECS = [['upcoming', '上課與預約'], ['sched', '開放時段'], ['pending', '待確認'], ['issues', '錯誤訊息'], ['videos', '待補錄影'], ['students', '學生'], ['homework', '學生互動練習紀錄'], ['classwork', '班級作業'], ['links', '課程入口'], ['backend', '後台設定']] as const
+const SECS = [['upcoming', '上課與預約'], ['sched', '開放時段'], ['pending', '待確認'], ['trial', '體驗課'], ['issues', '錯誤訊息'], ['videos', '待補錄影'], ['students', '學生'], ['homework', '學生互動練習紀錄'], ['classwork', '班級作業'], ['links', '課程入口'], ['backend', '後台設定']] as const
 type Sec = (typeof SECS)[number][0]
 const SEC_KEY = 'thaiskr_admin_sec'
 const secGet = (): Sec => { try { const v = localStorage.getItem(SEC_KEY); return SECS.find(x => x[0] === v)?.[0] ?? 'upcoming' } catch { return 'upcoming' } }
@@ -216,6 +217,19 @@ export default function AdminPage() {
     } catch (e) { flash(false, (e as Error).message) }
   }
 
+  // 體驗課：行事曆有其他行程時後端回「CLASH:…」，問過老師再強制約
+  const bookTrial = async (name: string, start: string, force: boolean): Promise<boolean> => {
+    try {
+      const r = await run('建立體驗課中（Zoom、行事曆），約需數秒…', () => api.adminBookTrial(name, start, force))
+      await act('重新載入中…', async () => r, `已約好「${r.topic}」${r.zoom ? '，Zoom 已建立' : `，但沒有 Zoom 連結：${r.note}`}`)
+      return true
+    } catch (e) {
+      const m = (e as Error).message
+      if (m.startsWith('CLASH:')) return confirm(`${m.slice(6)}\n\n仍要在這個時間約體驗課？`) ? bookTrial(name, start, true) : false
+      flash(false, m); return false
+    }
+  }
+
   const dismissNote = async (id: string) => {
     try {
       await run('標成已讀中…', () => api.adminDismissNote(id))
@@ -334,6 +348,11 @@ export default function AdminPage() {
               )) : <p className="bk-muted">目前沒有待確認的預約。</p>}
               <p className="bk-muted">確認後，記得到 AmazingTalker 手動關閉同一時段。</p>
             </div>
+          )}
+
+          {sec === 'trial' && (
+            <TrialAdmin bookings={st.bookings} tz={tz} onBook={bookTrial}
+              onCancel={id => act('取消體驗課中…', () => api.adminSetStatus(id, '已取消'), '已取消體驗課')} />
           )}
 
           {sec === 'issues' && (

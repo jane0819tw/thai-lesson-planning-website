@@ -33,6 +33,8 @@ interface Api {
   adminSetStatus(id: string, status: string): Promise<boolean>
   /** 預約備註的錯誤訊息標成已讀 */
   adminDismissNote(id: string): Promise<boolean>
+  /** 老師約 25 分鐘免費體驗課（start＝台北時間）；force＝和行事曆其他行程重疊也照約（沒有 force 時重疊會丟出 CLASH: 開頭的錯誤） */
+  adminBookTrial(name: string, start: string, force?: boolean): Promise<{ id: string; zoom: string; topic: string; note: string }>
   adminCreateStudent(name: string, email: string, display?: string): Promise<boolean>
   adminDeleteStudent(name: string): Promise<boolean>
   adminRenewLink(name: string): Promise<boolean>
@@ -99,6 +101,7 @@ const real: Api = {
   adminSaveRules: r => call('adminSaveRules', [r]),
   adminSetStatus: (id, st) => call('adminSetStatus', [id, st]),
   adminDismissNote: id => call('adminDismissNote', [id]),
+  adminBookTrial: (n, s, f) => call('adminBookTrial', [n, s, !!f]),
   adminCreateStudent: (n, e, d) => call('adminCreateStudent', [n, e, d ?? '']),
   adminDeleteStudent: n => call('adminDeleteStudent', [n]),
   adminRenewLink: n => call('adminRenewLink', [n]),
@@ -248,6 +251,7 @@ const mock: Api = {
   adminGetWeek: d => delay(week(d)),
   adminGetMonth: d => monthByWeeks(d, x => Promise.resolve(week(x))),
   adminSaveRules: r => { db.rules = r; return delay(true) },
+  adminBookTrial: (n, s) => { const id = 'T' + Date.now(); db.bookings.push({ id, source: '體驗課', name: n, start: s, length: 25, status: '已確認', zoom: 'https://zoom.us/j/999' }); return delay({ id, zoom: 'https://zoom.us/j/999', topic: n + '體驗課', note: '' }) },
   adminDismissNote: id => { db.issues = db.issues?.filter(x => x.id !== id); return delay(true) },
   adminSetStatus: (id, st) => { db.pending = db.pending.filter(p => p.id !== id); db.bookings.forEach(b => { if (b.id === id) b.status = st }); return delay(true) },
   adminCreateStudent: (n, e, d) => { if (!n) return Promise.reject(new Error('請填姓名')); db.students.push({ name: n, display: d?.trim() ?? '', email: e, token: 'mock' + db.students.length, courses: [] }); return delay(true) },

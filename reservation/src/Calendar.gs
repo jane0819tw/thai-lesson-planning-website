@@ -7,7 +7,7 @@ function getCal_() {
 }
 
 function eventTitle_(b) {
-  const base = b['學生'] + ' 泰語課（' + b['課長'] + '分）';
+  const base = b['來源'] === TRIAL_SOURCE ? trialTopic_(b['學生']) + '（' + b['課長'] + '分）' : b['學生'] + ' 泰語課（' + b['課長'] + '分）';
   return b['狀態'] === STATUS.CONFIRMED ? base : '【待確認】' + base;
 }
 

@@ -11,7 +11,7 @@ const ADMIN_API_ = {
   adminSetStatus: adminSetStatus, adminCreateStudent: adminCreateStudent, adminRenewLink: adminRenewLink, adminSetRecord: adminSetRecord, adminSetDisplay: adminSetDisplay, adminImportPlatformStudents: adminImportPlatformStudents, adminDeleteStudent: adminDeleteStudent, adminSetCourses: adminSetCourses,
   adminGetRecordSessions: adminGetRecordSessions, adminCancelRecordLesson: adminCancelRecordLesson, adminGetHomework: adminGetHomework,
   adminSetRecording: adminSetRecording, adminGetPendingVideos: adminGetPendingVideos, adminSetVideoLink: adminSetVideoLink,
-  adminDismissNote: adminDismissNote,
+  adminDismissNote: adminDismissNote, adminBookTrial: adminBookTrial,
   adminGetClassWork: adminGetClassWork, adminReplyClassWork: adminReplyClassWork, adminCommentClassWork: adminCommentClassWork, adminSetClass: adminSetClass,
 };
 
@@ -243,7 +243,7 @@ function getStudentInfo(token) {
     v.videos = rec && rec.videos ? rec.videos : [];
     v.recording = s.recording; // 有值＝這位學生需要課後錄影，從這天起還沒上傳的課顯示「影片整理中」
     const bks = readBookings_().filter(function (b) {
-      return b['學生'] === s.name && (b['狀態'] === STATUS.PENDING || b['狀態'] === STATUS.CONFIRMED) && b['開始'];
+      return b['學生'] === s.name && b['來源'] !== TRIAL_SOURCE && (b['狀態'] === STATUS.PENDING || b['狀態'] === STATUS.CONFIRMED) && b['開始']; // 體驗課由老師管理，不出現在學生頁
     }).map(function (b) {
       return { start: toLocalStr_(b['開始']), end: toLocalStr_(b['實際結束']), zoom: b['Zoom連結'] || '', status: b['狀態'], length: b['課長'] };
     });

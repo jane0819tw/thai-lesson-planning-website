@@ -79,3 +79,7 @@ AmazingTalker 通知信 → Gmail 標籤 → Apps Script → 試算表 + 行事�
 - 邀請失敗只記在備註（「行事曆邀請失敗：…」），事件照舊以老師版本建立，不影響確認。
 - 部署：貼入更新過的 `src/Calendar.gs`、`Sync.gs`，並在 Apps Script 編輯器左側「服務 ＋」加入 **Google Calendar API**（識別碼 `Calendar`，v3）；用 clasp 的話 `appsscript.json` 已經加好 → 「管理部署作業 → 新版本」。第一次執行可能要重新授權。
 - 測試：`node tests/calendar.test.js`
+
+### 體驗課（2026-12）
+- 老師頁左側「體驗課」：填名稱、日期、時間 → 建一堂 25 分鐘免費體驗課。Zoom 標題＝「名稱＋體驗課」（例：小明體驗課），預約表「來源」＝體驗課、直接「已確認」，行事曆佔位。不建學生檔、不寫記錄表、不需要 email、不寄邀請（老師自己傳 Zoom 連結）。時間和行事曆其他行程重疊時會先問。取消會刪 Zoom 與行事曆事件。
+- 部署：貼入新的 `src/Trial.gs`，以及更新過的 `Web.gs`、`Sync.gs`、`Calendar.gs` →「管理部署作業 → 新版本」。

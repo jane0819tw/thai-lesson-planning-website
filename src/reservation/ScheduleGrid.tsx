@@ -61,7 +61,7 @@ export default function ScheduleGrid({ tab, draft, wk, tz: viewTz, onPaint, onNo
         const t = hm(((l.start + d) % 1440 + 1440) % 1440)
         const short = l.end - l.start <= 30
         put(l.start, l.end, {
-          id: l.id, cls: `${l.source === '私下' ? 'priv' : 'at'}${l.status === '待確認' ? ' pend' : ''}`, title: `${l.name} ${t} ${l.len}分 ${l.status}`,
+          id: l.id, cls: `${l.source === 'AmazingTalker' ? 'at' : 'priv'}${l.status === '待確認' ? ' pend' : ''}`, title: `${l.name} ${t} ${l.len}分 ${l.status}`,
           label: <><b>{l.name}</b>{short ? ' ' : <br />}{t}{!short && `・${l.len}分${l.status === '待確認' ? '・待確認' : ''}`}</>,
         })
       })

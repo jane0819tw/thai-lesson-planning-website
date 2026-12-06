@@ -152,6 +152,8 @@ function applyStatusChange_(b) {
   if (b['來源'] === '私下') {
     if (b['狀態'] === STATUS.CONFIRMED) confirmPrivate_(b);
     else if (b['狀態'] !== STATUS.PENDING) { clearRecordFor_(b); releaseZoom_(b); }
+  } else if (b['來源'] === TRIAL_SOURCE) { // 體驗課（Trial.gs）：沒有記錄表，只管 Zoom
+    if (b['狀態'] === STATUS.CONFIRMED) ensureTrialZoom_(b); else releaseZoom_(b);
   }
   syncCalendarEvent_(b);
   writeBooking_(b);
