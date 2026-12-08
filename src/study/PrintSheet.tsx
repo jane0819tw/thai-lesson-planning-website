@@ -4,6 +4,7 @@ import { Rom } from '../video/Rom'
 import { firstOfLines, repeatsOfLines, shownAsLines } from '../song/lines'
 import type { StudyDoc } from './types'
 import { CultureList } from './CultureList'
+import { clozeQuiz } from './quizGen'
 
 /** 開瀏覽器列印視窗（可選「另存為 PDF」），檔名預設取 document.title */
 export function printDoc(doc: StudyDoc) {
@@ -24,8 +25,10 @@ export function PrintSheet({ doc, showRom, showZh, art }: { doc: StudyDoc; showR
   const visible = doc.lines.map((L, i) => ({ L, i })).filter(({ L }) => !L.hidden)
   const words = doc.notes.filter(n => n.kind === 'word')
   const pats = doc.notes.filter(n => n.kind === 'pattern')
+  // 跟投影片的填空測驗同一組題目
+  const cloze = clozeQuiz(words, doc.id)
   let sec = 0
-  const head = (t: string) => <h2>{'一二三四五六七'[sec++]}、{t}</h2>
+  const head = (t: string) => <h2>{'一二三四五六七八九'[sec++]}、{t}</h2>
   const noteBlock = (n: StudyDoc['notes'][number]) => (
     <div key={n.id} className="pr-note">
       <p className="pr-note-h"><span className={`pr-kind pk-${n.kind}`}>{n.kind === 'word' ? '單字' : '句型'}</span><span className="th">{n.th}</span>{showRom && n.rom && <Rom text={n.rom} />}<b>{n.zh}</b></p>
@@ -96,8 +99,22 @@ export function PrintSheet({ doc, showRom, showZh, art }: { doc: StudyDoc; showR
             {doc.quiz.map((q, i) => (
               <li key={i}>
                 <p><span className="pr-blank">（　　）</span><span className="th">{q.q}</span></p>
-                {showZh && <p className="pr-zh">{q.qZh}</p>}
                 <p className="pr-opts">{q.options.map((o, j) => <span key={j}>({ABCD[j]}) <span className="th">{o}</span></span>)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {cloze.items.length > 0 && (
+        <section>
+          {head('填空')}
+          <p className="pr-meta">從下面的單字選一個填進空格</p>
+          <p className="pr-bank">{cloze.bank.map(th => <span key={th} className="th">{th}</span>)}</p>
+          <ol className="pr-quiz pr-cloze">
+            {cloze.items.map((q, i) => (
+              <li key={i}>
+                <p className="th">{q.before}<span className="pr-gap" />{q.after}</p>
               </li>
             ))}
           </ol>

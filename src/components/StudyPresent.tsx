@@ -6,6 +6,7 @@ import type { SongQuiz } from '../song/types'
 import { firstOfLines, repeatsOfLines, shownAsLines } from '../song/lines'
 import { fromSong, fromVideo } from '../study/adapters'
 import { NoteRow } from '../study/NoteRow'
+import { clozeQuiz, vocabQuiz, type ClozeQ, type VocabQ } from '../study/quizGen'
 import type { StudyDoc, StudyNote, StudyWord } from '../study/types'
 import { mountPlayer, type YTPlayer } from '../video/youtube'
 import { CultureList } from '../study/CultureList'
@@ -22,14 +23,21 @@ import '../song.css'
  * 歌詞／影片投影片模式（線上一對一分享畫面用）。
  * 一句一頁：左邊影片，右邊大字歌詞或台詞；單字、句型在第一次出現的那句直接講解。
  * 開著講解時，台詞裡有講解的字換底色，一次只顯示一則講解（預設第一則），點別的字換成那則。
- * 講完接：單字複習 → 句型複習 → 小測驗（一題一頁）→ 補充圖片 → 注意點。
+ * 講完接：單字複習 → 句型複習（只列泰文／音標／中文）→ 單字測驗（看泰文選中文）→ 閱讀測驗
+ * → 填空測驗（從單字例句挑 5 句挖空，下面最多列 10 個單字讓學生選）→ 補充。測驗都是一題一頁。
+ * 上方章節列可以直接跳到那一章。
  */
 
 const RATES = [1, 0.75, 0.5]
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
+/** 上方章節列的順序；沒有內容的章節不顯示 */
+const CHAPTERS = ['台詞', '單字複習', '句型複習', '單字測驗', '閱讀測驗', '填空測驗', '補充'] as const
+type Chapter = typeof CHAPTERS[number]
+
 interface Slide {
   section: string
+  chapter: Chapter
   /** 歌詞頁對應的句號；封面是 -1；其他頁 undefined（不顯示影片） */
   line?: number
   body: ReactNode
@@ -93,21 +101,12 @@ function noteWords(words: StudyWord[], note: StudyNote): number[] {
   })
 }
 
-/**
- * 複習頁一頁最多放幾「列」：每則算 1 列（字＋解釋）＋ 每個例句 1 列。
- * 一個例句的單字一頁 3 則、兩個例句的句型一頁 2 則；例句多的字（例如 4 種用法）自己一頁，字才不會縮太小。
- */
-const REVIEW_ROWS = 6
+/** 複習頁只列泰文／音標／中文（不放例句），一頁最多幾則 */
+const REVIEW_ROWS = 8
 
 function paginate(list: StudyNote[]) {
   const out: StudyNote[][] = []
-  let used = 0
-  for (const x of list) {
-    const rows = 1 + x.examples.length
-    if (!out.length || used + rows > REVIEW_ROWS) { out.push([]); used = 0 }
-    out[out.length - 1].push(x)
-    used += rows
-  }
+  for (let k = 0; k < list.length; k += REVIEW_ROWS) out.push(list.slice(k, k + REVIEW_ROWS))
   return out
 }
 
@@ -131,6 +130,10 @@ function PresentView({ doc }: { doc: StudyDoc }) {
   const [art, setArt] = useState(false)
   const [side, setSide] = useState(false)
   const [picks, setPicks] = useState<Record<number, number>>({})
+  const [vpicks, setVpicks] = useState<Record<number, number>>({})
+  const [cpicks, setCpicks] = useState<Record<number, string>>({})
+  /** 填空測驗：現在要填哪一題（點選字區的字就填進這題） */
+  const [cAt, setCAt] = useState(0)
   /** 每句目前顯示哪一則講解（note id）；沒選過就是第一則 */
   const [sel, setSel] = useState<Record<number, string>>({})
   /** 單句播放：播到這個秒數自動暫停 */
@@ -146,7 +149,7 @@ function PresentView({ doc }: { doc: StudyDoc }) {
     const s: Slide[] = []
     const words = notes.filter(n => n.kind === 'word')
     const pats = notes.filter(n => n.kind === 'pattern')
-    s.push({ section: '封面', line: -1, body: (
+    s.push({ section: '封面', chapter: '台詞', line: -1, body: (
       <div className="spt-cover">
         <h1 className="th">{doc.title}</h1>
         <p className="muted">{doc.subtitle}</p>
@@ -184,7 +187,7 @@ function PresentView({ doc }: { doc: StudyDoc }) {
           title: own.map(x => x.th).join('、'),
         }
       }
-      s.push({ section: `第 ${n + 1} 句`, line: k, body: (
+      s.push({ section: `第 ${n + 1} 句`, chapter: '台詞', line: k, body: (
         <div className="spt-line">
           <div className="vlh">
             <span className="small muted">第 {n + 1} / {visible.length} 句・{mmss(L.start)}</span>
@@ -236,52 +239,81 @@ function PresentView({ doc }: { doc: StudyDoc }) {
     const reviewPages = ([['單字複習', words], ['句型複習', pats]] as const)
       .flatMap(([title, list]) => {
         const pages = paginate(list)
-        return pages.map((part, k) => ({ title, part, label: pages.length > 1 ? `${k + 1} / ${pages.length}` : '' }))
+        return pages.map((part, k) => ({ title, part, start: k * REVIEW_ROWS + 1, label: pages.length > 1 ? `${k + 1} / ${pages.length}` : '' }))
       })
-    reviewPages.forEach((_, cur) => s.push({ section: reviewPages[cur].title, body: (
+    reviewPages.forEach((_, cur) => s.push({ section: reviewPages[cur].title, chapter: reviewPages[cur].title, body: (
       <div className="spt-stack">
         {reviewPages.map((pg, k) => (
           <div key={k} className={`spt-review${k === cur ? '' : ' spt-off'}`} aria-hidden={k !== cur}>
             <h2>{pg.title}{pg.label && <span className="muted small">　{pg.label}</span>}</h2>
-            <div className="nlist">{pg.part.map(x => <NoteRow key={x.id} note={x} showRom={showRom} showZh={showZh} />)}</div>
+            <ol className="spt-rlist" start={pg.start}>
+              {pg.part.map(x => (
+                <li key={x.id} className={`nk-${x.kind}`}>
+                  <span className="th spt-rth">{x.th}</span>
+                  {showRom && x.rom && <Rom text={x.rom} />}
+                  {showZh && <b className="spt-rzh">{x.zh}</b>}
+                </li>
+              ))}
+            </ol>
           </div>
         ))}
       </div>
     ) }))
-    doc.quiz?.forEach((q, k) => s.push({ section: `小測驗 ${k + 1}`, body: (
-      <Quiz q={q} n={k + 1} total={doc.quiz!.length} pick={picks[k]} onPick={p => setPicks(m => ({ ...m, [k]: p }))} showZh={showZh} />
+    const vq = vocabQuiz(words, doc.id)
+    vq.forEach((q, k) => s.push({ section: `單字測驗 ${k + 1}`, chapter: '單字測驗', body: (
+      <VocabQuiz q={q} n={k + 1} total={vq.length} pick={vpicks[k]} onPick={p => setVpicks(m => ({ ...m, [k]: p }))} showRom={showRom} />
     ) }))
-    if (doc.culture) s.push({ section: '文化補充', body: (
+    doc.quiz?.forEach((q, k) => s.push({ section: `閱讀測驗 ${k + 1}`, chapter: '閱讀測驗', body: (
+      <Quiz q={q} n={k + 1} total={doc.quiz!.length} pick={picks[k]} onPick={p => setPicks(m => ({ ...m, [k]: p }))} />
+    ) }))
+    const { bank, items: cq } = clozeQuiz(words, doc.id)
+    if (cq.length) s.push({ section: '填空測驗', chapter: '填空測驗', body: (
+      <ClozeQuiz items={cq} bank={bank} picks={cpicks} at={cAt} onAt={setCAt}
+        onPick={(k, th) => {
+          setCpicks(m => ({ ...m, [k]: th }))
+          // 答對就跳到下一題還沒答對的
+          if (th === cq[k].note.th) {
+            const next = cq.findIndex((q, j) => j !== k && cpicks[j] !== q.note.th)
+            if (next >= 0) setCAt(next)
+          }
+        }} />
+    ) })
+    if (doc.culture) s.push({ section: '文化補充', chapter: '補充', body: (
       <div className="spt-review spt-wide">
         <h2>文化補充：{doc.culture.title}</h2>
         {doc.culture.intro && <p>{doc.culture.intro}</p>}
         <CultureList c={doc.culture} showRom={showRom} part="main" />
       </div>
     ) })
-    if (doc.culture?.table) s.push({ section: '文化補充', body: (
+    if (doc.culture?.table) s.push({ section: '文化補充', chapter: '補充', body: (
       <div className="spt-review">
         <h2>文化補充：{doc.culture.title}</h2>
         <CultureList c={doc.culture} showRom={showRom} part="table" />
       </div>
     ) })
-    doc.images?.forEach(im => s.push({ section: '補充', body: (
+    doc.images?.forEach(im => s.push({ section: '補充', chapter: '補充', body: (
       <figure className="spt-img">
         <ZoomImage src={im.src} alt={im.alt} />
         {im.caption && <figcaption className="small muted">{im.caption}</figcaption>}
       </figure>
     ) }))
-    if (doc.tips?.length) s.push({ section: '注意點', body: (
+    if (doc.tips?.length) s.push({ section: '注意點', chapter: '補充', body: (
       <div className="spt-review">
         <h2>華人學習者的注意點</h2>
         <ul className="plain spt-tips">{doc.tips.map(t => <li key={t.title}><b>{t.title}</b><br />{t.body}</li>)}</ul>
       </div>
     ) })
     return s
-  }, [doc, isSong, lines, notes, noteAt, firstOf, repeatsOf, showRom, showZh, showSeg, showNotes, picks, sel])
+  }, [doc, isSong, lines, notes, noteAt, firstOf, repeatsOf, showRom, showZh, showSeg, showNotes, picks, vpicks, cpicks, cAt, sel])
 
   const n = slides.length
   const cur = slides[Math.min(i, n - 1)]
   const curLine = cur.line !== undefined && cur.line >= 0 ? cur.line : null
+  /** 每一章的第一頁（章節列點了跳過去） */
+  const chapterStart = useMemo(() => CHAPTERS.flatMap(c => {
+    const k = slides.findIndex(x => x.chapter === c)
+    return k >= 0 ? [{ c, k }] : []
+  }), [slides])
   const slideOfLine = useMemo(() => {
     const m = new Map<number, number>()
     // 連播時跳到這句的第一頁
@@ -436,6 +468,11 @@ function PresentView({ doc }: { doc: StudyDoc }) {
     <div className={`present spage spt tf-${art ? 'loopless' : 'std'}`}>
       <div className="pt-top">
         <span className="pt-where">{doc.title}｜{cur.section}</span>
+        <nav className="spt-chapters" aria-label="章節">
+          {chapterStart.map(({ c, k }) => (
+            <button key={c} type="button" className={cur.chapter === c ? 'on' : undefined} aria-current={cur.chapter === c ? 'step' : undefined} onClick={() => goto(k)}>{c}</button>
+          ))}
+        </nav>
         <span className="pt-tools">
           {tog(showRom, setShowRom, '音標', 'R')}
           {tog(showZh, setShowZh, '中文', 'Z')}
@@ -498,13 +535,13 @@ function PresentView({ doc }: { doc: StudyDoc }) {
   )
 }
 
-function Quiz({ q, n, total, pick, onPick, showZh }: { q: SongQuiz; n: number; total: number; pick?: number; onPick: (i: number) => void; showZh: boolean }) {
+/** 閱讀測驗：只出泰文，不管音標／中文開關（也不顯示解析的中文） */
+function Quiz({ q, n, total, pick, onPick }: { q: SongQuiz; n: number; total: number; pick?: number; onPick: (i: number) => void }) {
   const done = pick !== undefined
   return (
     <div className="spt-quiz">
-      <p className="small muted">小測驗 {n} / {total}</p>
+      <p className="small muted">閱讀測驗 {n} / {total}</p>
       <p className="th spt-q">{q.q}</p>
-      {showZh && <p className="muted">{q.qZh}</p>}
       <div className="spt-opts">
         {q.options.map((o, k) => (
           <button
@@ -515,7 +552,68 @@ function Quiz({ q, n, total, pick, onPick, showZh }: { q: SongQuiz; n: number; t
           >{'ABCD'[k]}　{o}</button>
         ))}
       </div>
-      {done && <p role="status">{pick === q.answer ? '✓ 答對了！' : '✗ 再想想～'}{pick === q.answer && ` ${q.explain}`}</p>}
+      {done && <p role="status">{pick === q.answer ? '✓ 答對了！' : '✗ 再想想～'}{pick === q.answer && thaiOnly(q.explain) && <> <span className="th">{thaiOnly(q.explain)}</span></>}</p>}
+    </div>
+  )
+}
+
+/** 解析寫成「泰文原句：中文」，只留泰文那段；沒有泰文就不顯示 */
+function thaiOnly(t?: string) {
+  const head = (t ?? '').split(/[：:]/)[0].trim()
+  return /[\u0E00-\u0E7F]/.test(head) ? head : ''
+}
+
+function VocabQuiz({ q, n, total, pick, onPick, showRom }: { q: VocabQ; n: number; total: number; pick?: number; onPick: (i: number) => void; showRom: boolean }) {
+  const done = pick !== undefined
+  return (
+    <div className="spt-quiz">
+      <p className="small muted">單字測驗 {n} / {total}・選出正確的中文意思</p>
+      <p className="th spt-q spt-vq">{q.note.th}</p>
+      {showRom && q.note.rom && <p className="spt-rom"><Rom text={q.note.rom} /></p>}
+      <div className="spt-opts">
+        {q.options.map((o, k) => (
+          <button
+            key={k}
+            type="button"
+            className={`vtog${done && k === q.answer ? ' sq-ok' : ''}${pick === k && k !== q.answer ? ' sq-no' : ''}`}
+            onClick={() => onPick(k)}
+          >{'ABCD'[k]}　{o}</button>
+        ))}
+      </div>
+      {done && <p role="status">{pick === q.answer ? '✓ 答對了！' : '✗ 再想想～'}</p>}
+    </div>
+  )
+}
+
+/** 填空測驗：5 題放同一頁、只有泰文（不管音標／中文開關）。點句子選要填哪一題（預設第一題），再點下面的字填進去；填錯可以再點別的字換掉 */
+function ClozeQuiz({ items, bank, picks, at, onAt, onPick }: {
+  items: ClozeQ[]; bank: string[]; picks: Record<number, string>; at: number; onAt: (k: number) => void
+  onPick: (k: number, th: string) => void
+}) {
+  const right = items.filter((q, k) => picks[k] === q.note.th).length
+  return (
+    <div className="spt-quiz spt-cloze">
+      <p className="small muted">填空測驗・點一題，再從下面的單字選一個填進空格（答對 {right} / {items.length}）</p>
+      <ol className="spt-clist">
+        {items.map((q, k) => {
+          const pick = picks[k]
+          const ok = pick === q.note.th
+          return (
+            <li key={k} className={k === at ? 'on' : undefined} onClick={() => onAt(k)}>
+              <p className="th">
+                {q.before}<span className={`spt-blank${pick === undefined ? '' : ok ? ' sq-ok' : ' sq-no'}`}>{pick ?? '\u3000\u3000\u3000'}</span>{q.after}
+                {pick !== undefined && <span className="spt-mark">{ok ? '✓' : '✗'}</span>}
+              </p>
+            </li>
+          )
+        })}
+      </ol>
+      <div className="spt-bank">
+        {bank.map(th => {
+          const used = items.some((q, k) => picks[k] === th && th === q.note.th)
+          return <button key={th} type="button" className={`vtog th${used ? ' sq-ok' : ''}`} onClick={() => onPick(at, th)}>{th}</button>
+        })}
+      </div>
     </div>
   )
 }

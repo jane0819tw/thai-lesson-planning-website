@@ -73,6 +73,8 @@
   .pr-quiz .th { font-size: 12pt; }
   .pr-blank { margin-right: 4pt; }
   .pr-opts { display: flex; flex-wrap: wrap; gap: 4pt 22pt; padding: 3pt 0 0 2em; }
+  .pr-bank { display: flex; flex-wrap: wrap; gap: 4pt 16pt; border: .8pt solid #999; border-radius: 6pt; padding: 6pt 10pt; margin: 4pt 0 10pt; font-size: 12.5pt; }
+  .pr-gap { display: inline-block; width: 5em; border-bottom: .8pt solid #333; margin: 0 4pt; }
   /* 補充圖片：接在練習後面不換頁，每張佔半頁寬、兩張並排，整張不跨頁 */
   .pr-imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12pt; align-items: start; }
   .pr-img { margin: 0; text-align: center; break-inside: avoid; }
@@ -115,6 +117,29 @@ a.vtog { text-decoration: none; display: inline-block; }
 .spt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .spt-chips .snote { font: inherit; font-size: 1.1rem; border: 0; padding: 2px 10px; color: var(--fg); }
 .spt-review h2 { margin: 0 0 12px; }
+/* 複習頁：只列泰文／音標／中文 */
+.spt-rlist { margin: 0; padding-left: 1.6em; display: grid; gap: 10px; font-size: 1.2rem; }
+.spt-rlist li { padding: 4px 0 8px; border-bottom: 1px dashed var(--line); }
+.spt-rlist li > * + * { margin-left: 14px; }
+.spt-rth { font-size: 1.8rem; }
+.spt-rlist .rom { font-size: 1.1rem; }
+.spt-rzh { font-weight: 600; }
+.spt-vq { font-size: 3rem; }
+.spt-blank { display: inline-block; min-width: 4em; margin: 0 4px; border-bottom: 3px solid var(--accent); text-align: center; color: var(--accent); }
+.spt-blank.sq-no { color: var(--muted); }
+.spt-blank.sq-no { color: var(--tn-fall); text-decoration: line-through; }
+.spt-clist { margin: 0; padding-left: 1.6em; display: grid; gap: 6px; width: 100%; }
+.spt-clist li { padding: 6px 10px; border-radius: 10px; border: 2px solid transparent; cursor: pointer; }
+.spt-clist li.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.spt-clist p { margin: 0; }
+.spt-clist .th { font-size: 1.6rem; line-height: 1.6; }
+.spt-mark { margin-left: 10px; font-size: 1.2rem; }
+.spt-bank { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; padding-top: 10px; border-top: 1px dashed var(--line); }
+.spt-bank .vtog { font-size: 1.3rem; border-radius: 10px; padding: 6px 14px; }
+/* 上方章節列 */
+.spt-chapters { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.spt-chapters button { font: inherit; padding: 4px 12px; border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 999px; cursor: pointer; }
+.spt-chapters button.on { color: #fff; background: var(--accent); border-color: var(--accent); }
 .spt-stack { display: grid; }
 .spt-stack > .spt-review, .spt-stack > .nlist { grid-area: 1 / 1; align-self: start; }
 .spt-stack > .spt-off { visibility: hidden; }
