@@ -237,6 +237,16 @@ export default function AdminPage() {
     } catch (e) { flash(false, (e as Error).message) }
   }
 
+  const retryRecord = async (id: string) => {
+    try {
+      const msg = await run('重新寫入記錄表中…', () => api.adminRetryRecord(id))
+      const ok = /^已寫入|已有這一堂/.test(msg)
+      flash(ok, '記錄表：' + msg)
+      if (ok) setSt(s => s && { ...s, issues: s.issues?.filter(x => x.id !== id) })
+      else setSt(await api.adminGetState())
+    } catch (e) { flash(false, (e as Error).message) }
+  }
+
   const save = async () => {
     if (!draft) return
     try {
@@ -366,7 +376,11 @@ export default function AdminPage() {
                       {it.name}　{T(it.start)}<span className="bk-muted">（{it.id}・{it.source}・{it.status}）</span>
                       {it.items.map((t, i) => <div key={i} className="bk-muted">・{t}</div>)}
                     </div>
-                    <button title="已讀" aria-label="標成已讀" onClick={() => dismissNote(it.id)}>×</button>
+                    <div className="bk-row">
+                      {it.status === '已確認' && it.items.some(t => t.startsWith('記錄表')) &&
+                        <button onClick={() => retryRecord(it.id)}>重新寫入記錄表</button>}
+                      <button title="已讀" aria-label="標成已讀" onClick={() => dismissNote(it.id)}>×</button>
+                    </div>
                   </div>
                 )) : <p className="bk-muted">目前沒有未讀的錯誤訊息。</p>}
             </div>

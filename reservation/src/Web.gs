@@ -11,7 +11,7 @@ const ADMIN_API_ = {
   adminSetStatus: adminSetStatus, adminCreateStudent: adminCreateStudent, adminRenewLink: adminRenewLink, adminSetRecord: adminSetRecord, adminSetDisplay: adminSetDisplay, adminImportPlatformStudents: adminImportPlatformStudents, adminDeleteStudent: adminDeleteStudent, adminSetCourses: adminSetCourses,
   adminGetRecordSessions: adminGetRecordSessions, adminCancelRecordLesson: adminCancelRecordLesson, adminGetHomework: adminGetHomework,
   adminSetRecording: adminSetRecording, adminGetPendingVideos: adminGetPendingVideos, adminSetVideoLink: adminSetVideoLink,
-  adminDismissNote: adminDismissNote, adminBookTrial: adminBookTrial,
+  adminDismissNote: adminDismissNote, adminRetryRecord: adminRetryRecord, adminBookTrial: adminBookTrial,
   adminGetClassWork: adminGetClassWork, adminReplyClassWork: adminReplyClassWork, adminCommentClassWork: adminCommentClassWork, adminSetClass: adminSetClass,
 };
 
@@ -459,6 +459,27 @@ function adminDismissNote(id) {
     b['備註已讀'] = b['備註'];
     writeBooking_(b);
     return true;
+  } finally { lock.releaseLock(); }
+}
+
+/**
+ * 老師按「重新寫入記錄表」：之前寫記錄表失敗（例如課程包已用完），補好空白堂數後再寫一次。
+ * 只處理已確認、有綁記錄表的預約；舊的錯誤訊息記成已讀，回傳這次的結果說明。
+ */
+function adminRetryRecord(id) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const b = readBookings_().filter(function (x) { return x['編號'] === id; })[0];
+    if (!b) throw new Error('找不到預約 ' + id);
+    if (b['狀態'] !== STATUS.CONFIRMED) throw new Error('這筆預約不是「已確認」，不寫入記錄表');
+    const student = readStudents_().filter(function (x) { return x.name === b['學生']; })[0];
+    if (!student || !student['課程記錄表']) throw new Error('學生「' + b['學生'] + '」尚未綁定課程記錄表');
+    const msg = writeBookingToRecord_(student['課程記錄表'], toLocalStr_(b['開始']), b['課長'], b['Zoom連結']);
+    b['備註已讀'] = b['備註']; // 舊的錯誤標成已讀；這次若還是失敗，新加上的訊息會再出現
+    addNote_(b, '記錄表：' + msg);
+    writeBooking_(b);
+    bustCaches_();
+    return msg;
   } finally { lock.releaseLock(); }
 }
 
