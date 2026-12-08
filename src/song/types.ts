@@ -19,7 +19,8 @@ export interface Song {
   id: string; kind: 'song'
   title: string; titleZh: string; artist: string
   youtubeId: string; duration: number
-  subtitleSource: 'official'
+  /** official＝YouTube 官方手動字幕；screen＝沒有官方字幕，照影片畫面字卡／說明欄的歌詞 */
+  subtitleSource: 'official' | 'screen'
   /** 草稿：只在本機 dev 列出 */
   draft?: boolean
   /** 建立日期 YYYY-MM-DD；列表依此排序（舊的在前） */
