@@ -359,7 +359,7 @@ function SongView({ initial }: { initial: Song }) {
         </section>
       )}
 
-      <p className="vnote">{song.note}</p>
+      {song.note && <p className="vnote">{song.note}</p>}
       <PrintSheet doc={doc} showRom={showRom} showZh={showZh} art={art} />
     </div>
   )

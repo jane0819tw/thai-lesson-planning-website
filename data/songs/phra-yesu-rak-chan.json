@@ -532,13 +532,8 @@
      "zh": "祂（敬語）"
     },
     {
-     "th": "แล",
-     "rom": "lae",
-     "zh": "看（古語）"
-    },
-    {
-     "th": "เห็น",
-     "rom": "hĕn",
+     "th": "แลเห็น",
+     "rom": "lae hĕn",
      "zh": "看見"
     }
    ]
@@ -906,14 +901,50 @@
  "notes": [
   {
    "kind": "word",
-   "th": "เอ็นดู",
-   "rom": "en-duu",
-   "zh": "疼愛（長輩對晚輩）",
-   "explain": "大人疼小孩、長輩疼晚輩的那種愛。",
+   "th": "พระคัมภีร์",
+   "rom": "prá kam-pee",
+   "zh": "聖經",
+   "explain": "基督教的聖經。",
    "example": {
-    "th": "คุณยายเอ็นดูหลานคนเล็กมาก",
-    "rom": "kun yaai en-duu lăan kon lék mâak",
-    "zh": "外婆很疼最小的孫子。"
+    "th": "เขาอ่านพระคัมภีร์ทุกคืนก่อนนอน",
+    "rom": "kăo àan prá kam-pee túk keun gòn non",
+    "zh": "他每晚睡前讀聖經。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "อ่อนหย่อนแรง",
+   "rom": "òn yòn raeng",
+   "zh": "軟弱無力",
+   "explain": "อ่อนแรง（沒力氣）中間加 หย่อน，加強虛弱、提不起勁的感覺。",
+   "example": {
+    "th": "ป่วยมาสามวัน ตอนนี้ยังอ่อนหย่อนแรงอยู่",
+    "rom": "bpùay maa săam wan dton née yang òn yòn raeng yùu",
+    "zh": "病了三天，現在還是全身無力。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "พระคริสต์",
+   "rom": "prá krít",
+   "zh": "基督",
+   "explain": "對耶穌的稱呼。基督徒是 คริสเตียน，聖誕節 คริสต์มาส 也來自這個字。",
+   "example": {
+    "th": "ชาวคริสต์เชื่อว่าพระคริสต์เป็นบุตรของพระเจ้า",
+    "rom": "chaao krít chêua wâa prá krít bpen bùt kŏng prá jâo",
+    "zh": "基督徒相信基督是上帝的兒子。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "ทรงฤทธิ์",
+   "rom": "song rít",
+   "zh": "有大能",
+   "explain": "ทรง 是放在動詞、名詞前的敬語，ฤทธิ์ 是威力、神力。",
+   "example": {
+    "th": "พระเจ้าทรงฤทธิ์ยิ่งกว่าสิ่งใด",
+    "rom": "prá jâo song rít yîng gwàa sìng dai",
+    "zh": "上帝比任何事物都更有大能。"
    }
   },
   {
@@ -930,14 +961,170 @@
   },
   {
    "kind": "word",
+   "th": "สั่งสอน",
+   "rom": "sàng sŏn",
+   "zh": "教誨、教導",
+   "explain": "長輩、老師對晚輩的教導，有「教人做人」的意思。",
+   "example": {
+    "th": "พ่อแม่สั่งสอนให้ลูกพูดความจริง",
+    "rom": "pâw mâe sàng sŏn hâi lûuk pûut kwaam jing",
+    "zh": "父母教導孩子要說實話。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "ดังนั้น",
+   "rom": "dang nán",
+   "zh": "如此、那樣",
+   "explain": "จึงรู้ดังนั้น＝所以知道是這樣；เป็นดังนั้น＝一直是這樣。",
+   "example": {
+    "th": "ฉันคิดดังนั้นมาตลอด",
+    "rom": "chăn kít dang nán maa dtà-lòt",
+    "zh": "我一直都是這樣想的。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "เอ็นดู",
+   "rom": "en-duu",
+   "zh": "疼愛（長輩對晚輩）",
+   "explain": "大人疼小孩、長輩疼晚輩的那種愛。",
+   "example": {
+    "th": "คุณยายเอ็นดูหลานคนเล็กมาก",
+    "rom": "kun yaai en-duu lăan kon lék mâak",
+    "zh": "外婆很疼最小的孫子。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "สิ้นพระชนม์",
+   "rom": "sîn prá chon",
+   "zh": "逝世（敬語）",
+   "explain": "สิ้น 是結束，พระชนม์ 是生命（敬語）。用在王室成員和耶穌。",
+   "example": {
+    "th": "พระเยซูสิ้นพระชนม์บนไม้กางเขน",
+    "rom": "prá-yay-suu sîn prá chon bon mái gaang kăyn",
+    "zh": "耶穌死在十字架上。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "ยอม",
+   "rom": "yom",
+   "zh": "甘願",
+   "explain": "ยอม + 動詞：本來可以不做，但願意去做。",
+   "example": {
+    "th": "เขายอมตื่นเช้าเพื่อไปส่งลูกที่โรงเรียน",
+    "rom": "kăo yom dtèun cháo pêua bpai sòng lûuk têe roong rian",
+    "zh": "他甘願早起送孩子去學校。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "ไม้กางเขน",
+   "rom": "mái gaang kăyn",
+   "zh": "十字架",
+   "explain": "十字架項鍊是 สร้อยไม้กางเขน。",
+   "example": {
+    "th": "ยายใส่สร้อยไม้กางเขนทุกวัน",
+    "rom": "yaai sài sôi mái gaang kăyn túk wan",
+    "zh": "外婆每天戴十字架項鍊。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "ทั้งหลาย",
+   "rom": "táng lăai",
+   "zh": "所有、眾、…們",
+   "explain": "放在名詞後面，表示「所有的、各位」：ท่านทั้งหลาย（各位）、เพื่อนๆ ทั้งหลาย（朋友們）。",
+   "example": {
+    "th": "ขอบคุณแฟนเพลงทั้งหลายที่มาดูคอนเสิร์ตวันนี้",
+    "rom": "kòp kun faen pleng táng lăai têe maa duu kon-sèrt wan née",
+    "zh": "謝謝各位歌迷今天來看演唱會。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "พ้น",
+   "rom": "pón",
+   "zh": "脫離、擺脫",
+   "explain": "พ้น + 壞事：脫離、擺脫。พ้นอันตราย（脫離危險）、พ้นโทษ（刑滿）。",
+   "example": {
+    "th": "หมอบอกว่าคุณพ่อพ้นอันตรายแล้ว",
+    "rom": "mŏr bòk wâa kun pâw pón an-dtà-raai láew",
+    "zh": "醫生說爸爸已經脫離危險了。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "บาปเวร",
+   "rom": "bàap wayn",
+   "zh": "罪孽",
+   "explain": "บาป 是罪，เวร 是做壞事得到的報應。",
+   "example": {
+    "th": "เขาเชื่อว่าการทำความดีช่วยให้พ้นบาปเวร",
+    "rom": "kăo chêua wâa gaan tam kwaam dee chûay hâi pón bàap wayn",
+    "zh": "他相信行善能幫人脫離罪孽。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "หนักหนา",
+   "rom": "nàk năa",
+   "zh": "非常、深深地",
+   "explain": "放在動詞、形容詞後面，強調程度很深。",
+   "example": {
+    "th": "ยายเป็นห่วงหลานหนักหนา",
+    "rom": "yaai bpen hùang lăan nàk năa",
+    "zh": "外婆非常擔心孫子。"
+   }
+  },
+  {
+   "kind": "word",
    "th": "ป่วย",
    "rom": "bpùay",
    "zh": "生病",
-   "explain": "ป่วย 偏正式，口語也說 ไม่สบาย。請病假是 ลาป่วย。",
+   "explain": "請病假是 ลาป่วย。",
    "example": {
     "th": "วันนี้ครูป่วย เลยไม่ได้มาสอน",
     "rom": "wan née kruu bpùay loie mâi dâai maa sŏn",
     "zh": "今天老師生病，所以沒來上課。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "พระองค์",
+   "rom": "prá ong",
+   "zh": "祂、他（敬語）",
+   "explain": "對神、國王的第三人稱敬稱。",
+   "example": {
+    "th": "คนไทยรักในหลวงเพราะพระองค์ทรงงานหนักเพื่อประชาชน",
+    "rom": "kon tai rák nai lŭang prór prá ong song ngaan nàk pêua bprà-chaa-chon",
+    "zh": "泰國人愛戴國王，因為他為人民辛勤工作。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "แลเห็น",
+   "rom": "lae hĕn",
+   "zh": "看見",
+   "explain": "",
+   "example": {
+    "th": "ยืนบนภูเขาแลเห็นทะเลอยู่ไกลๆ",
+    "rom": "yeun bon puu kăo lae hĕn tá-lay yùu glai glai",
+    "zh": "站在山上看得見遠處的大海。"
+   }
+  },
+  {
+   "kind": "word",
+   "th": "เสด็จ",
+   "rom": "sà-dèt",
+   "zh": "駕臨、前往（敬語）",
+   "explain": "用在王室和神的「去、來」。",
+   "example": {
+    "th": "พระราชาเสด็จมาเยี่ยมหมู่บ้าน",
+    "rom": "prá-raa-chaa sà-dèt maa yîam mùu bâan",
+    "zh": "國王駕臨村莊探望。"
    }
   },
   {
@@ -954,6 +1141,18 @@
   },
   {
    "kind": "word",
+   "th": "มิ",
+   "rom": "mí",
+   "zh": "不",
+   "explain": "等於 ไม่，用在正式的說法：มิได้（沒有）、มิใช่（不是）。",
+   "example": {
+    "th": "เขามิได้ตั้งใจทำให้ใครเสียใจ",
+    "rom": "kăo mí dâai dtâng jai tam hâi krai sĭa jai",
+    "zh": "他並不是故意讓誰傷心的。"
+   }
+  },
+  {
+   "kind": "word",
    "th": "ทิ้งขว้าง",
    "rom": "tíng kwâang",
    "zh": "拋棄、丟下不管",
@@ -965,23 +1164,11 @@
    }
   },
   {
-   "kind": "word",
-   "th": "เสด็จ",
-   "rom": "sà-dèt",
-   "zh": "駕臨、前往（敬語）",
-   "explain": "用在王室和神的「去、來」。這首歌對耶穌都用敬語：พระองค์（祂）、สิ้นพระชนม์（逝世）、ทรง（動詞前的敬語）。",
-   "example": {
-    "th": "พระราชาเสด็จมาเยี่ยมหมู่บ้าน",
-    "rom": "prá-raa-chaa sà-dèt maa yîam mùu bâan",
-    "zh": "國王駕臨村莊探望。"
-   }
-  },
-  {
    "kind": "pattern",
    "th": "แม้ + 句子 + แต่ + 句子",
    "rom": "máe … dtàe …",
    "zh": "雖然…但是…",
-   "explain": "แม้ 是書面的「雖然」，口語多說 ถึงแม้ว่า 或 ถึง。",
+   "explain": "前面說讓步的情況，แต่ 後面接轉折。",
    "example": {
     "th": "แม้ฝนจะตก แต่เขาก็มาทำงาน",
     "rom": "máe fŏn jà dtòk dtàe kăo gâw maa tam ngaan",
@@ -993,7 +1180,7 @@
    "th": "原因 + จึง + 結果",
    "rom": "… jeung …",
    "zh": "所以、因此",
-   "explain": "จึง 偏書面，口語多說 ก็เลย。",
+   "explain": "前面說原因，จึง 後面接結果。",
    "example": {
     "th": "เขาป่วย จึงไม่ได้มาเรียน",
     "rom": "kăo bpùay jeung mâi dâai maa rian",
