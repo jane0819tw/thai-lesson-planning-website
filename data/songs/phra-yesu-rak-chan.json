@@ -2,14 +2,13 @@
  "id": "phra-yesu-rak-chan",
  "createdAt": "2026-12-08",
  "kind": "song",
- "draft": true,
  "subtitleSource": "screen",
  "title": "พระเยซูรักฉัน (Jesus Loves Me)",
  "titleZh": "耶穌愛我",
  "artist": "Trang Church",
  "youtubeId": "GnRdc2zqS3g",
  "duration": 160,
- "note": "這支影片沒有官方手動泰文字幕。歌詞照影片說明欄的官方歌詞（和畫面歌詞字卡一致）；每句時間由 YouTube 自動字幕推估，可能差一兩秒，請老師對著影片確認。說明欄只在第一段後面寫副歌（ร้องรับ），實際每段後面都唱一次，所以副歌出現四次；「ร้องรับ」是標示，不收進歌詞。第四段說明欄寫 อยู่ใกล้（在身邊），自動字幕聽成 อยู่ไกล，照說明欄。",
+ "note": "",
  "lines": [
   {
    "start": 7.44,
