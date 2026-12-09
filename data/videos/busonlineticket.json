@@ -196,7 +196,7 @@
    "words": [
     {
      "th": "เบื่อ",
-     "rom": "bèua",
+     "rom": "bèuua",
      "zh": "厭煩；受夠"
     },
     {
@@ -232,7 +232,7 @@
     },
     {
      "th": "ตั๋ว",
-     "rom": "dtŭa",
+     "rom": "dtŭua",
      "zh": "票"
     },
     {
@@ -249,7 +249,7 @@
    "words": [
     {
      "th": "ลอง",
-     "rom": "lorng",
+     "rom": "long",
      "zh": "試試"
     },
     {
@@ -259,7 +259,7 @@
     },
     {
      "th": "เลย",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "吧；就（加強語氣）"
     },
     {
@@ -310,7 +310,7 @@
     },
     {
      "th": "เดียว",
-     "rom": "dieow",
+     "rom": "diieow",
      "zh": "只（一個）",
      "p": "p5"
     },
@@ -321,7 +321,7 @@
     },
     {
      "th": "พร้อม",
-     "rom": "prórm",
+     "rom": "próm",
      "zh": "準備好"
     },
     {
@@ -340,7 +340,7 @@
    "words": [
     {
      "th": "เพียง",
-     "rom": "piang",
+     "rom": "piiang",
      "zh": "只要",
      "p": "p6"
     },
@@ -351,12 +351,12 @@
     },
     {
      "th": "เลือก",
-     "rom": "lêuak",
+     "rom": "lêuuak",
      "zh": "選擇"
     },
     {
      "th": "สถานที่",
-     "rom": "sà-tăan-têe",
+     "rom": "sà-tăan têe",
      "zh": "地點"
     },
     {
@@ -400,7 +400,7 @@
    "words": [
     {
      "th": "เลือก",
-     "rom": "lêuak",
+     "rom": "lêuuak",
      "zh": "選擇"
     },
     {
@@ -426,7 +426,7 @@
     },
     {
      "th": "ตั๋ว",
-     "rom": "dtŭa",
+     "rom": "dtŭua",
      "zh": "票"
     },
     {
@@ -442,7 +442,7 @@
     },
     {
      "th": "เลย",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "直接；就"
     }
    ]
@@ -494,7 +494,7 @@
     },
     {
      "th": "พร้อมเพย์",
-     "rom": "prórm pay",
+     "rom": "próm pay",
      "zh": "PromptPay（泰國即時轉帳系統，品牌名）"
     },
     {
@@ -547,7 +547,7 @@
     },
     {
      "th": "ช่วย",
-     "rom": "chûay",
+     "rom": "chûuay",
      "zh": "幫；救"
     },
     {
@@ -574,7 +574,7 @@
     },
     {
      "th": "เลย",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "吧；馬上"
     },
     {
@@ -599,12 +599,12 @@
    "examples": [
     {
      "th": "ฉันเบื่อกับรถติดทุกวัน",
-     "rom": "chăn bèua gàp rót dtìt túk wan",
+     "rom": "chăn bèuua gàp rót dtìt túk wan",
      "zh": "我對每天塞車感到厭煩。"
     },
     {
      "th": "ผมยังไม่ชินกับอากาศร้อน",
-     "rom": "pŏm yang mâi chin gàp aa-gàat rórn",
+     "rom": "pŏm yang mâi chin gàp aa-gàat rón",
      "zh": "我對炎熱的天氣還不習慣。"
     },
     {
@@ -622,12 +622,12 @@
    "examples": [
     {
      "th": "ฉันไปคนเดียว",
-     "rom": "chăn bpai kon dieow",
+     "rom": "chăn bpai kon diieow",
      "zh": "我一個人去。"
     },
     {
      "th": "รอแป๊บเดียวนะ",
-     "rom": "ror bpáep dieow ná",
+     "rom": "ror bpáep diieow ná",
      "zh": "等一下下就好喔。"
     }
    ]
@@ -640,12 +640,12 @@
    "examples": [
     {
      "th": "เพียงสแกน QR ก็จ่ายเงินได้",
-     "rom": "piang sà-gaen QR gôr jàai ngern dâai",
+     "rom": "piiang sà-gaen QR gôr jàai ngern dâai",
      "zh": "只要掃 QR 就能付款。"
     },
     {
      "th": "เพียงสมัครสมาชิกก็ได้ส่วนลด",
-     "rom": "piang sà-màk sà-maa-chík gôr dâai sùan lót",
+     "rom": "piiang sà-màk sà-maa-chík gôr dâai sùuan lót",
      "zh": "只要加入會員就有折扣。"
     }
    ]
@@ -658,7 +658,7 @@
    "examples": [
     {
      "th": "คุณสามารถจองตั๋วล่วงหน้าได้",
-     "rom": "kun săa-mâat jong dtŭa lûang nâa dâai",
+     "rom": "kun săa-mâat jong dtŭua lûuang nâa dâai",
      "zh": "你可以提前訂票。"
     },
     {
@@ -676,12 +676,12 @@
    "examples": [
     {
      "th": "ไม่ว่าจะเป็นรถทัวร์หรือรถไฟ ก็จองได้",
-     "rom": "mâi wâa jà bpen rót tua rĕu rót fai gôr jong dâai",
+     "rom": "mâi wâa jà bpen rót tuua rĕu rót fai gôr jong dâai",
      "zh": "不管是巴士還是火車都能訂。"
     },
     {
      "th": "ไม่ว่าจะเป็นเด็กหรือผู้ใหญ่ ก็ชอบ",
-     "rom": "mâi wâa jà bpen dèk rĕu pôo yài gôr chôrp",
+     "rom": "mâi wâa jà bpen dèk rĕu pôo yài gôr chôp",
      "zh": "不管小孩還是大人都喜歡。"
     }
    ]

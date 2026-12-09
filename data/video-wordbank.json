@@ -7,12 +7,12 @@
   "examples": [
    {
     "th": "วันนี้แสงแดดแรงมาก",
-    "rom": "wan-née săeng dàet raeng mâak",
+    "rom": "wan née săeng dàet raeng mâak",
     "zh": "今天陽光很強。"
    },
    {
     "th": "ไปทะเลมาสามวัน ไหม้แดดหมดเลย",
-    "rom": "bpai tá-lee maa săam wan mâi dàet mòt loie",
+    "rom": "bpai tá-lay maa săam wan mâi dàet mòt loiie",
     "zh": "去海邊玩了三天，整個人都曬傷了。"
    },
    {
@@ -24,23 +24,23 @@
  },
  {
   "th": "มลภาวะ",
-  "rom": "mon lá paa-wá",
+  "rom": "mon paa-wá",
   "zh": "污染",
   "explain": "書面語，新聞、廣告常用，指空氣、水、噪音等各種污染。常見搭配：มลภาวะทางอากาศ 空氣污染。",
   "examples": [
    {
     "th": "มลภาวะในกรุงเทพหนักมาก",
-    "rom": "mon lá paa-wá nai grung-têep nàk mâak",
+    "rom": "mon paa-wá nai grung têp nàk mâak",
     "zh": "曼谷的污染很嚴重。"
    },
    {
     "th": "ครีมนี้ช่วยปกป้องผิวจากมลภาวะ",
-    "rom": "kreem née chûay bpòk-bpông pĭw jàak mon lá paa-wá",
+    "rom": "kreem née chûuay bpòk bpông pĭw jàak mon paa-wá",
     "zh": "這款霜幫助保護肌膚不受污染傷害。"
    },
    {
     "th": "รถยนต์เป็นสาเหตุหนึ่งของมลภาวะทางอากาศ",
-    "rom": "rót-yon bpen săa-hèt nèung kŏng mon lá paa-wá taang aa-gàat",
+    "rom": "rót yon bpen săa-hèt nèung kŏng mon paa-wá taang aa-gàat",
     "zh": "汽車是空氣污染的原因之一。"
    }
   ]
@@ -58,12 +58,12 @@
    },
    {
     "th": "ไม่ทากันแดด ผิวเลยคล้ำเสีย",
-    "rom": "mâi taa gan-dàet pĭw loie klám sĭia",
+    "rom": "mâi taa gan dàet pĭw loiie klám sĭia",
     "zh": "沒擦防曬，所以皮膚變得暗沉。"
    },
    {
     "th": "ครีมนี้ช่วยฟื้นฟูผิวคล้ำเสียให้กลับมากระจ่างใส",
-    "rom": "kreem née chûay féun-fuu pĭw klám sĭia hâi glàp maa grà-jàang săi",
+    "rom": "kreem née chûuay féun foo pĭw klám sĭia hâi glàp maa grà-jàang săi",
     "zh": "這款霜幫助修復暗沉肌膚，恢復透亮。"
    }
   ]
@@ -76,7 +76,7 @@
   "examples": [
    {
     "th": "ก่อนนอนต้องทาครีมบำรุงผิว",
-    "rom": "gàwn nawn dtông taa kreem bam-rung pĭw",
+    "rom": "gòn non dtông taa kreem bam-rung pĭw",
     "zh": "睡前要擦保養霜。"
    },
    {
@@ -86,7 +86,7 @@
    },
    {
     "th": "ช่วงสอบต้องกินซุปไก่สกัดบำรุงร่างกาย",
-    "rom": "chûang sàwp dtông gin súp gài sà-gàt bam-rung râang-gaai",
+    "rom": "chûuang sòp dtông gin súp gài sà-gàt bam-rung râang gaai",
     "zh": "考試期間要喝雞精補身體。"
    }
   ]
@@ -99,12 +99,12 @@
   "examples": [
    {
     "th": "ผู้หญิงพม่าชอบทาทานาคาที่หน้า",
-    "rom": "pûu-yĭng pá-mâa chôp taa taa naa-kaa têe nâa",
+    "rom": "pôo yĭng pá-mâa chôp taa taa naa-kaa têe nâa",
     "zh": "緬甸女生喜歡在臉上塗 Thanaka。"
    },
    {
     "th": "ทานาคาช่วยกันแดดและทำให้ผิวเย็นสบาย",
-    "rom": "taa naa-kaa chûay gan dàet láe tam hâi pĭw yen sà-baai",
+    "rom": "taa naa-kaa chûuay gan dàet láe tam hâi pĭw yen sà-baai",
     "zh": "Thanaka 可以防曬，還讓皮膚涼涼的很舒服。"
    },
    {
@@ -122,12 +122,12 @@
   "examples": [
    {
     "th": "เพลงนี้ผสานดนตรีไทยกับป๊อป",
-    "rom": "pleeng née pà-săan don-dtrii tai gàp bpóp",
+    "rom": "pleng née pà-săan don-dtree tai gàp bpóp",
     "zh": "這首歌融合了泰國音樂和流行樂。"
    },
    {
     "th": "ร้านนี้ผสานความเป็นไทยกับความทันสมัย",
-    "rom": "ráan née pà-săan kwaam bpen tai gàp kwaam tan-sà-măi",
+    "rom": "ráan née pà-săan kwaam bpen tai gàp kwaam tan sà-măi",
     "zh": "這家店融合了泰式風格和現代感。"
    },
    {
@@ -141,7 +141,7 @@
   "th": "แท้",
   "rom": "táe",
   "zh": "真正的",
-  "explain": "放在名詞後面：ของแท้ 正品、ทองแท้ 真金。相反詞是 ปลอม（bplawm）假的。",
+  "explain": "放在名詞後面：ของแท้ 正品、ทองแท้ 真金。相反詞是 ปลอม（bplom）假的。",
   "examples": [
    {
     "th": "กระเป๋าใบนี้เป็นของแท้",
@@ -155,7 +155,7 @@
    },
    {
     "th": "เขาเป็นคนไทยแท้ ๆ แต่พูดจีนเก่งมาก",
-    "rom": "kăo bpen kon tai táe táe dtàe pûut jeen gèng mâak",
+    "rom": "kăo bpen kon tai táe táe dtàe pôot jeen gèng mâak",
     "zh": "他是道地的泰國人，但中文說得很好。"
    }
   ]
@@ -173,35 +173,35 @@
    },
    {
     "th": "ละครเรื่องนี้เนื้อเรื่องเข้มข้นมาก ดูแล้วหยุดไม่ได้",
-    "rom": "lá-kon rêuuang née néua rêuuang kêm kôn mâak duu láew yùt mâi dâai",
+    "rom": "lá-kon rêuuang née néuua rêuuang kêm kôn mâak doo láew yùt mâi dâai",
     "zh": "這部戲高潮迭起，一看就停不下來。"
    },
    {
     "th": "ต้มยำร้านนี้น้ำซุปเข้มข้นมาก",
-    "rom": "dtôm-yam ráan née náam súp kêm kôn mâak",
+    "rom": "dtôm yam ráan née náam súp kêm kôn mâak",
     "zh": "這家的冬蔭功湯頭很濃郁。"
    }
   ]
  },
  {
   "th": "ออร่า",
-  "rom": "or-râa",
+  "rom": "or râa",
   "zh": "光采、氣場（aura）",
   "explain": "英文 aura 的外來語，形容人看起來容光煥發、很有氣場。常說 มีออร่า（有光采）。",
   "examples": [
    {
     "th": "วันนี้เธอดูมีออร่ามาก",
-    "rom": "wan-née ter duu mee or-râa mâak",
+    "rom": "wan née ter doo mee or râa mâak",
     "zh": "她今天看起來很有光采。"
    },
    {
     "th": "ดาราคนนี้ออร่าจับมาก",
-    "rom": "daa-raa kon née or-râa jàp mâak",
+    "rom": "daa-raa kon née or râa jàp mâak",
     "zh": "這位明星氣場超強。"
    },
    {
     "th": "ทาครีมนี้แล้วผิวดูมีออร่า",
-    "rom": "taa kreem née láew pĭw duu mee or-râa",
+    "rom": "taa kreem née láew pĭw doo mee or râa",
     "zh": "擦了這款霜，皮膚看起來很有光采。"
    }
   ]
@@ -219,12 +219,12 @@
    },
    {
     "th": "ลูกสาวสอบได้ที่ 1 ของห้อง",
-    "rom": "lûuk-săao sàwp dâai têe nèung kŏng hâwng",
+    "rom": "lôok săao sòp dâai têe nèung kŏng hông",
     "zh": "女兒考了全班第一名。"
    },
    {
     "th": "ร้านนี้เป็นร้านส้มตำที่ 1 ในย่านนี้",
-    "rom": "ráan née bpen ráan sôm-dtam têe nèung nai yâan née",
+    "rom": "ráan née bpen ráan sôm dtam têe nèung nai yâan née",
     "zh": "這家是這一帶第一名的青木瓜沙拉店。"
    }
   ]
@@ -242,7 +242,7 @@
    },
    {
     "th": "ซื้อตั๋วไป-กลับ",
-    "rom": "séu dtŭa bpai-glàp",
+    "rom": "séu dtŭua bpai glàp",
     "zh": "買來回票。"
    },
    {
@@ -265,12 +265,12 @@
   "examples": [
    {
     "th": "อย่าใจดำนักเลย",
-    "rom": "yàa jai dam nák loie",
+    "rom": "yàa jai dam nák loiie",
     "zh": "別那麼狠心嘛。"
    },
    {
     "th": "ร้านนี้หน้าเลือด ขายแพงมาก",
-    "rom": "ráan née nâa lêuat kăai paeng mâak",
+    "rom": "ráan née nâa lêuuat kăai paeng mâak",
     "zh": "這家店很黑心，賣超貴。"
    }
   ]
@@ -303,13 +303,13 @@
  },
  {
   "th": "พร้อม",
-  "rom": "prórm",
+  "rom": "próm",
   "zh": "準備好",
   "explain": "พร้อม＝準備好、齊全。พร้อมไป＝準備好出發。PromptPay 的泰文 พร้อมเพย์ 也是這個字。",
   "examples": [
    {
     "th": "พร้อมหรือยัง",
-    "rom": "prórm rĕu yang",
+    "rom": "próm rĕu yang",
     "zh": "準備好了沒？"
    }
   ]
@@ -322,7 +322,7 @@
   "examples": [
    {
     "th": "ไปงานเลี้ยงกันยังไง เจอกันที่ต้นทางไหม",
-    "rom": "bpai ngaan líang gan yang ngai jer gan têe dtôn taang măi",
+    "rom": "bpai ngaan líiang gan yang ngai jer gan têe dtôn taang măi",
     "zh": "聚會要怎麼去？要不要在起點集合？"
    }
   ]
@@ -381,13 +381,13 @@
  },
  {
   "th": "เรียบร้อย",
-  "rom": "rîap rói",
+  "rom": "rîiap rói",
   "zh": "整齊；妥當",
   "explain": "穿著、東西整整齊齊，也可以指事情辦好了。",
   "examples": [
    {
     "th": "ห้องเรียบร้อยแล้ว เชิญเข้ามาได้เลย",
-    "rom": "hông rîap rói láew chern kâo maa dâai loie",
+    "rom": "hông rîiap rói láew chern kâo maa dâai loiie",
     "zh": "房間整理好了，請進。"
    }
   ]
@@ -433,26 +433,26 @@
  },
  {
   "th": "เงอะงะ",
-  "rom": "ngêr-ngá",
+  "rom": "ngúh-ngá",
   "zh": "笨手笨腳",
   "explain": "做事不熟練、動作笨拙。",
   "examples": [
    {
     "th": "วันแรกที่ทำงาน ฉันเงอะงะไปหมด",
-    "rom": "wan râek têe tam ngaan chăn ngêr-ngá bpai mòt",
+    "rom": "wan râek têe tam ngaan chăn ngúh-ngá bpai mòt",
     "zh": "上班第一天，我什麼都笨手笨腳的。"
    }
   ]
  },
  {
   "th": "ตัวช่วย",
-  "rom": "dtua chûay",
+  "rom": "dtuua chûuay",
   "zh": "幫手；輔助工具",
   "explain": "可以是人，也可以是 App、工具。",
   "examples": [
    {
     "th": "เวลาเรียนภาษาไทย แอปนี้เป็นตัวช่วยที่ดีมาก",
-    "rom": "way-laa rian paa-săa tai áep née bpen dtua chûay têe dee mâak",
+    "rom": "way-laa riian paa-săa tai áep née bpen dtuua chûuay têe dee mâak",
     "zh": "學泰文的時候，這個 App 是很好的幫手。"
    }
   ]
@@ -465,7 +465,7 @@
   "examples": [
    {
     "th": "ข้อสอบวันนี้ยากไหม",
-    "rom": "kôr sòp wan-née yâak măi",
+    "rom": "kôr sòp wan née yâak măi",
     "zh": "今天的考題難嗎？"
    }
   ]
@@ -478,7 +478,7 @@
   "examples": [
    {
     "th": "ถ้าไม่ส่งการบ้าน จะติดศูนย์นะ",
-    "rom": "tâa mâi sòng gaan-bâan jà dtìt sŏon ná",
+    "rom": "tâa mâi sòng gaan bâan jà dtìt sŏon ná",
     "zh": "不交作業的話會拿零分喔。"
    }
   ]
@@ -491,7 +491,7 @@
   "examples": [
    {
     "th": "ครูวัดผลจากงานกลุ่มด้วย ไม่ใช่แค่สอบ",
-    "rom": "kroo wát pŏn jàak ngaan glùm dûay mâi châi kâe sòp",
+    "rom": "kroo wát pŏn jàak ngaan glùm dûuay mâi châi kâe sòp",
     "zh": "老師也看小組作業來評量，不只看考試。"
    }
   ]
@@ -504,20 +504,20 @@
   "examples": [
    {
     "th": "ที่อีสานมีงานหมอลำเกือบทุกคืน",
-    "rom": "têe ee-săan mee ngaan mŏr lam gèuap túk keun",
+    "rom": "têe ee-săan mee ngaan mŏr lam gèuuap túk keun",
     "zh": "在東北幾乎每晚都有 Mor Lam 表演。"
    }
   ]
  },
  {
   "th": "เกษียณ",
-  "rom": "gà-sĭan",
+  "rom": "gà-sĭian",
   "zh": "退休",
   "explain": "泰國公務員、老師多在 60 歲退休。",
   "examples": [
    {
     "th": "พ่อเกษียณแล้ว ตอนนี้ปลูกผักอยู่บ้าน",
-    "rom": "pôr gà-sĭan láew dton-née bplòok pàk yòo bâan",
+    "rom": "pôr gà-sĭian láew dton-née bplòok pàk yòo bâan",
     "zh": "爸爸退休了，現在在家種菜。"
    }
   ]
@@ -530,38 +530,38 @@
   "examples": [
    {
     "th": "แม่ภูมิใจในตัวลูกมาก",
-    "rom": "mâe poom jai nai dtua lôok mâak",
+    "rom": "mâe poom jai nai dtuua lôok mâak",
     "zh": "媽媽非常以孩子為榮。"
    }
   ]
  },
  {
   "th": "เสื้อหนาว",
-  "rom": "sêua năao",
+  "rom": "sêuua năao",
   "zh": "外套（口語）",
   "explain": "เสื้อกันหนาว 的口語省略說法。",
   "examples": [
    {
     "th": "ไปญี่ปุ่นช่วงนี้ต้องเอาเสื้อหนาวไปด้วย",
-    "rom": "bpai yêe-bpùn chûang née dtông ao sêua năao bpai dûay",
+    "rom": "bpai yêe-bpùn chûuang née dtông ao sêuua năao bpai dûuay",
     "zh": "這時候去日本要帶外套。"
    }
   ]
  },
  {
   "th": "หมวกไหมพรม",
-  "rom": "mùak măi prom",
+  "rom": "mùuak măi prom",
   "zh": "毛線帽",
-  "explain": "หมวก（帽子）＋ ไหมพรม（毛線）。同樣用毛線織的：เสื้อไหมพรม（sêua măi prom）針織衣、毛衣。",
+  "explain": "หมวก（帽子）＋ ไหมพรม（毛線）。同樣用毛線織的：เสื้อไหมพรม（sêuua măi prom）針織衣、毛衣。",
   "examples": [
    {
     "th": "หมวกไหมพรมใบนี้อุ่นมาก",
-    "rom": "mùak măi prom bai née ùn mâak",
+    "rom": "mùuak măi prom bai née ùn mâak",
     "zh": "這頂毛線帽很暖。"
    },
    {
     "th": "ซื้อหมวกไหมพรมให้แม่ใบหนึ่ง",
-    "rom": "séu mùak măi prom hâi mâe bai nèung",
+    "rom": "séu mùuak măi prom hâi mâe bai nèung",
     "zh": "買了一頂毛線帽給媽媽。"
    }
   ]
@@ -597,7 +597,7 @@
   "examples": [
    {
     "th": "เอาผ้าคลุมไว้ก่อน เดี๋ยวฝุ่นเข้า",
-    "rom": "ao pâa klum wái gòn dĭeow fùn kâo",
+    "rom": "ao pâa klum wái gòn dĭieow fùn kâo",
     "zh": "先用布蓋著，不然灰塵會跑進去。"
    }
   ]
@@ -610,7 +610,7 @@
   "examples": [
    {
     "th": "ข้างนอกหนาวมาก ใส่ถุงมือด้วย",
-    "rom": "kâang nôk năao mâak sài tŭng meu dûay",
+    "rom": "kâang nôk năao mâak sài tŭng meu dûuay",
     "zh": "外面很冷，也要戴手套。"
    }
   ]
@@ -628,7 +628,7 @@
    },
    {
     "th": "ลมหนาวทำให้ปากแห้ง ต้องพกลิปมันติดตัว",
-    "rom": "lom năao tam hâi bpàak hâeng dtông pók líp man dtìt dtua",
+    "rom": "lom năao tam hâi bpàak hâeng dtông pók líp man dtìt dtuua",
     "zh": "冷風讓嘴唇變乾，要隨身帶著護唇膏。"
    }
   ]
@@ -641,25 +641,25 @@
   "examples": [
    {
     "th": "หน้าหนาวต้องทามอยส์เจอไรเซอร์ทุกวัน",
-    "rom": "nâa năao dtông taa moi-jer-rai-sêr túk wan",
+    "rom": "nâa năao dtông taa moi-jer rai sêr túk wan",
     "zh": "冬天每天都要擦保濕乳液。"
    },
    {
     "th": "ผิวแห้งต้องทามอยส์เจอไรเซอร์บ่อย ๆ",
-    "rom": "pĭw hâeng dtông taa moi-jer-rai-sêr bòi bòi",
+    "rom": "pĭw hâeng dtông taa moi-jer rai sêr bòi bòi",
     "zh": "皮膚乾要常擦保濕乳液。"
    }
   ]
  },
  {
   "th": "เสื้อกันหนาวตัวนอก",
-  "rom": "sêua gan năao dtua nôk",
+  "rom": "sêuua gan năao dtuua nôk",
   "zh": "大衣外套",
   "explain": "",
   "examples": [
    {
     "th": "อากาศหนาวมาก ต้องมีเสื้อกันหนาวตัวนอกอีกตัว",
-    "rom": "aa-gàat năao mâak dtông mee sêua gan năao dtua nôk èek dtua",
+    "rom": "aa-gàat năao mâak dtông mee sêuua gan năao dtuua nôk èek dtuua",
     "zh": "天氣很冷，要再多一件外層的外套。"
    }
   ]
@@ -672,7 +672,7 @@
   "examples": [
    {
     "th": "คืนนี้หนาว ขอผ้าห่มเพิ่มอีกผืนได้ไหม",
-    "rom": "keun née năao kŏr pâa hòm pôem èek pĕun dâai măi",
+    "rom": "keun née năao kŏr pâa hòm pêrm èek pĕun dâai măi",
     "zh": "今晚很冷，可以再多要一條被子嗎？"
    }
   ]
@@ -685,20 +685,20 @@
   "examples": [
    {
     "th": "หมอนที่โรงแรมนุ่มมาก",
-    "rom": "mŏn têe rohng-raem nûm mâak",
+    "rom": "mŏn têe rohng raem nûm mâak",
     "zh": "飯店的枕頭很軟。"
    }
   ]
  },
  {
   "th": "เสื้อกันหนาว",
-  "rom": "sêua gan năao",
+  "rom": "sêuua gan năao",
   "zh": "外套；禦寒衣物",
-  "explain": "同樣用 กัน（防、擋）組成的：เสื้อกันฝน（sêua gan fŏn）雨衣、หมวกกันแดด（mùak gan dàet）遮陽帽。",
+  "explain": "同樣用 กัน（防、擋）組成的：เสื้อกันฝน（sêuua gan fŏn）雨衣、หมวกกันแดด（mùuak gan dàet）遮陽帽。",
   "examples": [
    {
     "th": "พรุ่งนี้จะไปเชียงใหม่ อย่าลืมเอาเสื้อกันหนาวไปด้วยนะ",
-    "rom": "prûng-née jà bpai chiang-mài yàa leum ao sêua gan năao bpai dûay ná",
+    "rom": "prûng-née jà bpai chiiang-mài yàa leum ao sêuua gan năao bpai dûuay ná",
     "zh": "明天要去清邁，別忘了帶外套喔。"
    }
   ]
@@ -711,7 +711,7 @@
   "examples": [
    {
     "th": "ข้างนอกลมแรง พันผ้าพันคอด้วยนะ",
-    "rom": "kâang nôk lom raeng pan pâa pan kor dûay ná",
+    "rom": "kâang nôk lom raeng pan pâa pan kor dûuay ná",
     "zh": "外面風很大，圍上圍巾喔。"
    }
   ]
@@ -737,7 +737,7 @@
   "examples": [
    {
     "th": "วันนี้ใส่ฮู้ดดี้สีเทามา",
-    "rom": "wan-née sài hóot-dêe sĕe tao maa",
+    "rom": "wan née sài hóot-dêe ด hóot-dêe sĕe tao maa",
     "zh": "今天穿灰色帽 T 來。"
    }
   ]
@@ -750,7 +750,7 @@
   "examples": [
    {
     "th": "ฝุ่นเยอะมาก ใส่แมสก์ด้วยนะ",
-    "rom": "fùn yúh mâak sài máet dûay ná",
+    "rom": "fùn yúh mâak sài máet dûuay ná",
     "zh": "灰塵很多，要戴口罩喔。"
    }
   ]
@@ -763,7 +763,7 @@
   "examples": [
    {
     "th": "ก่อนนอนใช้สลีปปิ้งมาสก์ ตื่นมาหน้านุ่มมาก",
-    "rom": "gòn non chái sà-lèep-bpîng mâat dtèun maa nâa nûm mâak",
+    "rom": "gòn non chái sà-lèep-bpîng maa mâat dtèun maa nâa nûm mâak",
     "zh": "睡前用睡眠面膜，起床臉很嫩。"
    }
   ]
@@ -776,7 +776,7 @@
   "examples": [
    {
     "th": "มีอะไรก็บอกมาเลย อย่าอ้ำๆ อึ้งๆ",
-    "rom": "mee à-rai gôr bòk maa loie yàa âm âm êung êung",
+    "rom": "mee à-rai gôr bòk maa loiie yàa âm âm êung êung",
     "zh": "有什麼就說，別支支吾吾的。"
    }
   ]
@@ -796,13 +796,13 @@
  },
  {
   "th": "น้ำแตงโม",
-  "rom": "nám dtaeng moh",
+  "rom": "náam dtaeng moh",
   "zh": "西瓜汁",
   "explain": "น้ำ＋水果名＝果汁；同組還有 น้ำส้ม（柳橙汁）、น้ำมะพร้าว（椰子水）。",
   "examples": [
    {
     "th": "ขอน้ำแตงโมปั่นแก้วหนึ่งค่ะ",
-    "rom": "kŏr nám dtaeng moh bpàn gâew nèung kâ",
+    "rom": "kŏr náam dtaeng moh bpàn gâew nèung kâ",
     "zh": "我要一杯西瓜冰沙。"
    }
   ]
@@ -815,7 +815,7 @@
   "examples": [
    {
     "th": "ลูกโตแล้ว ไม่ต้องห่วง",
-    "rom": "lôok dtoh láew mâi dtông hùang",
+    "rom": "lôok dtoh láew mâi dtông hùuang",
     "zh": "孩子長大了，不用擔心。"
    },
    {
@@ -833,7 +833,7 @@
   "examples": [
    {
     "th": "พรุ่งนี้ไปด้วยไหม แน่นอน",
-    "rom": "prûng née bpai dûay măi nâe non",
+    "rom": "prûng-née bpai dûuay măi nâe non",
     "zh": "明天要一起去嗎？當然！"
    }
   ]
@@ -846,7 +846,7 @@
   "examples": [
    {
     "th": "เดี๋ยวแวะปั๊มเข้าห้องน้ำก่อนนะ",
-    "rom": "dĭeow wáe bpám kâo hông náam gòn ná",
+    "rom": "dĭieow wáe bpám kâo hông náam gòn ná",
     "zh": "等一下先停加油站上個廁所喔。"
    },
    {
@@ -864,12 +864,12 @@
   "examples": [
    {
     "th": "บ่ายนี้ง่วงมาก ต้องดื่มกาแฟเติมพลัง",
-    "rom": "bàai née ngûang mâak dtông dèum gaa-fae dterm pá-lang",
+    "rom": "bàai née ngûuang mâak dtông dèum gaa-fae dterm pá-lang",
     "zh": "今天下午好想睡，要喝咖啡補充能量。"
    },
    {
     "th": "หยุดยาวนี้ฉันจะไปทะเลเติมพลัง",
-    "rom": "yùt yaao née chăn jà bpai tá-lee dterm pá-lang",
+    "rom": "yùt yaao née chăn jà bpai tá-lay dterm pá-lang",
     "zh": "這次連假我要去海邊充電。"
    }
   ]
@@ -882,12 +882,12 @@
   "examples": [
    {
     "th": "เราเปิดทริปวันแรกด้วยการไปไหว้พระ",
-    "rom": "rao bpèrt tríp wan râek dûay gaan bpai wâai prá",
+    "rom": "rao bpèrt tríp wan râek dûuay gaan bpai wâai prá",
     "zh": "我們旅程第一天從拜佛開始。"
    },
    {
     "th": "เปิดทริปมาก็เจอฝนตกเลย",
-    "rom": "bpèrt tríp maa gôr jer fŏn dtòk loie",
+    "rom": "bpèrt tríp maa gôr jer fŏn dtòk loiie",
     "zh": "旅程一開始就遇到下雨。"
    }
   ]
@@ -905,7 +905,7 @@
    },
    {
     "th": "วันนี้ต้องรีบกันหน่อย เดี๋ยวไปไม่ทัน",
-    "rom": "wan-née dtông rêep gan nòi dĭeow bpai mâi tan",
+    "rom": "wan née dtông rêep gan nòi dĭieow bpai mâi tan",
     "zh": "今天得趕一下，不然會來不及。"
    }
   ]
@@ -918,12 +918,12 @@
   "examples": [
    {
     "th": "ฉันตื่นเที่ยง เลยกินมื้อเช้าควบเที่ยง",
-    "rom": "chăn dtèun tîiang loie gin méu cháo kûuap tîiang",
+    "rom": "chăn dtèun tîiang loiie gin méu cháo kûuap tîiang",
     "zh": "我睡到中午，所以早午餐一起吃。"
    },
    {
     "th": "เขาเป็นทั้งนักร้องควบนักแสดง",
-    "rom": "kăo bpen táng nák-róng kûuap nák sà-daeng",
+    "rom": "kăo bpen táng nák róng kûuap nák sà-daeng",
     "zh": "他是歌手兼演員。"
    }
   ]
@@ -936,7 +936,7 @@
   "examples": [
    {
     "th": "ทางร้านจัดชุดของขวัญไว้ให้แล้ว",
-    "rom": "taang ráan jàt chút kŏng-kwăn wái hâi láew",
+    "rom": "taang ráan jàt chút kŏng kwăn wái hâi láew",
     "zh": "店家已經把禮盒配好了。"
    },
    {
@@ -972,12 +972,12 @@
   "examples": [
    {
     "th": "ร้านนี้มีขนมหลากหลายมาก เลือกไม่ถูกเลย",
-    "rom": "ráan née mee kà-nŏm làak lăai mâak lêuak mâi tòok loie",
+    "rom": "ráan née mee kà-nŏm làak lăai mâak lêuuak mâi tòok loiie",
     "zh": "這家店點心種類很多，不知道怎麼選。"
    },
    {
     "th": "นักเรียนห้องนี้มาจากหลากหลายประเทศ",
-    "rom": "nák-riian hông née maa jàak làak lăai bprà-têt",
+    "rom": "nák riian hông née maa jàak làak lăai bprà-têt",
     "zh": "這班學生來自許多不同的國家。"
    }
   ]
@@ -990,7 +990,7 @@
   "examples": [
    {
     "th": "เอาจริง ฉันไม่ชอบกินเผ็ดเลย",
-    "rom": "ao jing chăn mâi chôp gin pèt loie",
+    "rom": "ao jing chăn mâi chôp gin pèt loiie",
     "zh": "說真的，我一點都不愛吃辣。"
    },
    {
@@ -1008,12 +1008,12 @@
   "examples": [
    {
     "th": "อาทิตย์นี้ฉันใส่เสื้อไม่ซ้ำกันเลย",
-    "rom": "aa-tít née chăn sài sêua mâi sám gan loie",
+    "rom": "aa-tít née chăn sài sêuua mâi sám gan loiie",
     "zh": "我這週穿的衣服完全沒重複。"
    },
    {
     "th": "ขอโทษค่ะ ช่วยพูดซ้ำอีกครั้งได้ไหมคะ",
-    "rom": "kŏr tôht kâ chûay pôot sám èek kráng dâai măi ká",
+    "rom": "kŏr tôht kâ chûuay pôot sám èek kráng dâai măi ká",
     "zh": "不好意思，可以請你再說一次嗎？"
    }
   ]
@@ -1026,12 +1026,12 @@
   "examples": [
    {
     "th": "นางบอกว่าวันนี้ไม่มา",
-    "rom": "naang bòk wâa wan-née mâi maa",
+    "rom": "naang bòk wâa wan née mâi maa",
     "zh": "他說今天不來。"
    },
    {
     "th": "เพื่อนฉันคนนี้ นางกินเก่งมาก",
-    "rom": "pêuan chăn kon née naang gin gèng mâak",
+    "rom": "pêuuan chăn kon née naang gin gèng mâak",
     "zh": "我這個朋友超會吃。"
    }
   ]
@@ -1049,25 +1049,25 @@
    },
    {
     "th": "กระโปรงตัวนี้ใส่คู่กับเสื้อขาวสวยมาก",
-    "rom": "grà-bprohng dtua née sài kôo gàp sêua kăao sŭay mâak",
+    "rom": "grà-bprohng dtuua née sài kôo gàp sêuua kăao sŭuay mâak",
     "zh": "這件裙子搭白上衣很好看。"
    }
   ]
  },
  {
   "th": "น้ำแร่",
-  "rom": "náam râe",
+  "rom": "nám râe",
   "zh": "礦泉水",
   "explain": "น้ำ（水）＋ แร่（礦物）。一般飲用水是 น้ำเปล่า（náam bplào）。",
   "examples": [
    {
     "th": "ขอน้ำแร่หนึ่งขวดค่ะ",
-    "rom": "kŏr náam râe nèung kùat kâ",
+    "rom": "kŏr nám râe nèung kùuat kâ",
     "zh": "請給我一瓶礦泉水。"
    },
    {
     "th": "น้ำแร่ยี่ห้อนี้แพงกว่าน้ำเปล่าสองเท่า",
-    "rom": "náam râe yêe-hôr née paeng gwàa náam bplào sŏng tâo",
+    "rom": "nám râe yêe-hôr née paeng gwàa náam bplào sŏng tâo",
     "zh": "這牌礦泉水比一般的水貴兩倍。"
    }
   ]
@@ -1085,7 +1085,7 @@
    },
    {
     "th": "น้ำมันลิตรละสี่สิบบาท",
-    "rom": "náam-man lít lá sèe sìp bàat",
+    "rom": "nám man lít lá sèe sìp bàat",
     "zh": "汽油一公升四十泰銖。"
    }
   ]
@@ -1110,23 +1110,23 @@
  },
  {
   "th": "บีทาเก้น",
-  "rom": "bee-taa-gên",
+  "rom": "bee taa gên",
   "zh": "Betagen（乳酸飲料品牌）",
-  "explain": "泰國常見的乳酸飲料。這類飲料泰文叫 นมเปรี้ยว（nom bprîao），直譯「酸的奶」。",
+  "explain": "泰國常見的乳酸飲料。這類飲料泰文叫 นมเปรี้ยว（nom bprîieow），直譯「酸的奶」。",
   "examples": [
    {
     "th": "บีทาเก้นขวดนี้รสอะไร",
-    "rom": "bee-taa-gên kùat née rót a-rai",
+    "rom": "bee taa gên kùat née rót à-rai",
     "zh": "這瓶 Betagen 是什麼口味？"
    },
    {
     "th": "ฉันชอบดื่มนมเปรี้ยวตอนเช้า",
-    "rom": "chăn chôp dèum nom bprîao dton cháo",
+    "rom": "chăn chôp dèum nom bprîieow dton cháo",
     "zh": "我喜歡早上喝乳酸飲料。"
    },
    {
     "th": "ซื้อบีทาเก้นมาให้หน่อยได้ไหม",
-    "rom": "séu bee-taa-gên maa hâi nòi dâai măi",
+    "rom": "séu bee taa gên maa hâi nòi dâai măi",
     "zh": "可以幫我買一瓶 Betagen 回來嗎？"
    }
   ]
@@ -1157,12 +1157,12 @@
   "examples": [
    {
     "th": "ต้มยำหม้อนี้รสชาติจัดมาก",
-    "rom": "dtôm-yam môr née rót châat jàt mâak",
+    "rom": "dtôm yam môr née rót châat jàt mâak",
     "zh": "這鍋冬蔭湯味道很重。"
    },
    {
     "th": "ไอศกรีมร้านนี้มีหลายรสชาติให้เลือก",
-    "rom": "ai-sà-greem ráan née mee lăai rót châat hâi lêuak",
+    "rom": "ai-sà-greem ráan née mee lăai rót châat hâi lêuuak",
     "zh": "這家冰淇淋有很多口味可選。"
    }
   ]
@@ -1175,12 +1175,12 @@
   "examples": [
    {
     "th": "แก วันนี้ว่างไหม ไปกินข้าวกัน",
-    "rom": "gae wan-née wâang măi bpai gin kâao gan",
+    "rom": "gae wan née wâang măi bpai gin kâao gan",
     "zh": "欸，你今天有空嗎？去吃飯吧。"
    },
    {
     "th": "ฉันคิดถึงแกมากเลย",
-    "rom": "chăn kít tĕung gae mâak loie",
+    "rom": "chăn kít tĕung gae mâak loiie",
     "zh": "我超想你的。"
    }
   ]
@@ -1193,12 +1193,12 @@
   "examples": [
    {
     "th": "คนขี้เกียจอย่างเราต้องสั่งเดลิเวอรี่",
-    "rom": "kon kêe-gìiat yàang rao dtông sàng dee-li-wer-rêe",
+    "rom": "kon kêe gìiat yàang rao dtông sàng dee-li-wer-rêe",
     "zh": "像我們這種懶人就要叫外送。"
    },
    {
     "th": "แฟนคลับอย่างเราต้องรีบกดบัตร",
-    "rom": "faen-kláp yàang rao dtông rêep gòt bàt",
+    "rom": "faen kláp yàang rao dtông rêep gòt bàt",
     "zh": "像我們這樣的粉絲一定要趕快搶票。"
    }
   ]
@@ -1223,18 +1223,18 @@
  },
  {
   "th": "เหรียญ",
-  "rom": "rĭan",
+  "rom": "rĭian",
   "zh": "點數；硬幣",
   "explain": "這裡是會員集的點數。สะสมเหรียญ 集點。",
   "examples": [
    {
     "th": "สะสมครบสิบเหรียญ แลกกาแฟได้หนึ่งแก้ว",
-    "rom": "sà-sŏm króp sìp rĭan lâek gaa-fae dâai nèung gâew",
+    "rom": "sà-sŏm króp sìp rĭian lâek gaa-fae dâai nèung gâew",
     "zh": "集滿十點可以換一杯咖啡。"
    },
    {
     "th": "ซื้อครบห้าสิบบาทได้หนึ่งเหรียญ",
-    "rom": "séu króp hâa sìp bàat dâai nèung rĭan",
+    "rom": "séu króp hâa sìp bàat dâai nèung rĭian",
     "zh": "買滿五十泰銖得一點。"
    }
   ]
@@ -1247,12 +1247,12 @@
   "examples": [
    {
     "th": "วันนี้อากาศช่างดีจริงๆ",
-    "rom": "wan-née aa-gàat châang dee jing jing",
+    "rom": "wan née aa-gàat châang dee jing jing",
     "zh": "今天天氣真是好啊。"
    },
    {
     "th": "เธอช่างใจดีเหลือเกิน",
-    "rom": "ter châang jai dee lĕua gern",
+    "rom": "ter châang jai dee lĕuua gern",
     "zh": "你真是太好心了。"
    },
    {
@@ -1288,7 +1288,7 @@
   "examples": [
    {
     "th": "ตอนนี้มีโปรอะไรบ้างคะ",
-    "rom": "dton-née mee bproh a-rai bâang ká",
+    "rom": "dton-née mee bproh à-rai bâang ká",
     "zh": "現在有什麼優惠？"
    },
    {

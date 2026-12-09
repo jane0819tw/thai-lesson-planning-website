@@ -28,7 +28,7 @@
    "words": [
     {
      "th": "เสื้อ ",
-     "rom": "sêua",
+     "rom": "sêuua",
      "zh": "上衣；襯衫"
     },
     {
@@ -70,12 +70,12 @@
    "words": [
     {
      "th": "ขอโทษครับ ",
-     "rom": "kŏr-tôht kráp",
+     "rom": "kŏr tôht kráp",
      "zh": "對不起（男性用語）"
     },
     {
      "th": "ขอโทษครับ",
-     "rom": "kŏr-tôht kráp",
+     "rom": "kŏr tôht kráp",
      "zh": "對不起（男性用語）"
     }
    ]
@@ -92,7 +92,7 @@
     },
     {
      "th": "ตัวเอง",
-     "rom": "dtua eng",
+     "rom": "dtuua eng",
      "zh": "自己"
     },
     {
@@ -107,7 +107,7 @@
     },
     {
      "th": "แต่งตัว",
-     "rom": "dtàeng dtua",
+     "rom": "dtàeng dtuua",
      "zh": "穿著打扮"
     },
     {
@@ -117,7 +117,7 @@
     },
     {
      "th": "เรียบร้อย",
-     "rom": "rîap rói",
+     "rom": "rîiap rói",
      "zh": "整齊；妥當"
     }
    ]
@@ -198,7 +198,7 @@
     },
     {
      "th": "เปลี่ยน",
-     "rom": "bplìan",
+     "rom": "bplìian",
      "zh": "改變"
     },
     {
@@ -310,7 +310,7 @@
     },
     {
      "th": "เรียบร้อย",
-     "rom": "rîap rói",
+     "rom": "rîiap rói",
      "zh": "整齊；妥當"
     }
    ]
@@ -322,7 +322,7 @@
    "words": [
     {
      "th": "เทคโนโลยี",
-     "rom": "tek-noh-loh-yee",
+     "rom": "ték-noh-loh-yee",
      "zh": "科技"
     },
     {
@@ -431,7 +431,7 @@
     },
     {
      "th": "เปลี่ยน",
-     "rom": "bplìan",
+     "rom": "bplìian",
      "zh": "改變"
     },
     {
@@ -510,7 +510,7 @@
     },
     {
      "th": "เงอะงะ",
-     "rom": "ngêr-ngá",
+     "rom": "ngúh-ngá",
      "zh": "笨手笨腳"
     },
     {
@@ -552,7 +552,7 @@
     },
     {
      "th": "ตัวช่วย",
-     "rom": "dtua chûay",
+     "rom": "dtuua chûuay",
      "zh": "幫手"
     }
    ]
@@ -569,7 +569,7 @@
     },
     {
      "th": "เสียง",
-     "rom": "sĭang",
+     "rom": "sĭiang",
      "zh": "聲音"
     },
     {
@@ -589,12 +589,12 @@
     },
     {
      "th": "เฟิร์ส",
-     "rom": "fért",
+     "rom": "fêrt",
      "zh": "First（人名）"
     },
     {
      "th": "ด้วย",
-     "rom": "dûay",
+     "rom": "dûuay",
      "zh": "（請求時加的語氣）"
     },
     {
@@ -616,7 +616,7 @@
     },
     {
      "th": "เลย ",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "（語氣詞）真的"
     },
     {
@@ -631,12 +631,12 @@
     },
     {
      "th": "เคย",
-     "rom": "koie",
+     "rom": "koiie",
      "zh": "曾經"
     },
     {
      "th": "เรียน",
-     "rom": "rian",
+     "rom": "riian",
      "zh": "學"
     },
     {
@@ -754,7 +754,7 @@
     },
     {
      "th": "โรงเรียน",
-     "rom": "rohng-rian",
+     "rom": "rohng riian",
      "zh": "學校"
     }
    ]
@@ -768,7 +768,7 @@
    "words": [
     {
      "th": "ขอเพียง",
-     "rom": "kŏr piang",
+     "rom": "kŏr piiang",
      "zh": "只要",
      "p": "p2"
     },
@@ -841,12 +841,12 @@
     },
     {
      "th": "วิชาการ",
-     "rom": "wí-chaa-gaan",
+     "rom": "wí-chaa gaan",
      "zh": "學科；學術"
     },
     {
      "th": "อย่างเดียว",
-     "rom": "yàang dieow",
+     "rom": "yàang diieow",
      "zh": "只有；光是"
     }
    ]
@@ -883,7 +883,7 @@
     },
     {
      "th": "นักเรียน ",
-     "rom": "nák rian",
+     "rom": "nák riian",
      "zh": "學生"
     },
     {
@@ -935,7 +935,7 @@
     },
     {
      "th": "พวกเธอ",
-     "rom": "pûak ter",
+     "rom": "pûuak ter",
      "zh": "你們"
     },
     {
@@ -1007,7 +1007,7 @@
     },
     {
      "th": "เลย",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "（加強否定）完全"
     }
    ]
@@ -1199,7 +1199,7 @@
     },
     {
      "th": "ตัวเอง",
-     "rom": "dtua eng",
+     "rom": "dtuua eng",
      "zh": "自己"
     }
    ]
@@ -1238,7 +1238,7 @@
     },
     {
      "th": "เกษียณ",
-     "rom": "gà-sĭan",
+     "rom": "gà-sĭian",
      "zh": "退休"
     },
     {
@@ -1271,7 +1271,7 @@
     },
     {
      "th": "เรียนรู้",
-     "rom": "rian róo",
+     "rom": "riian róo",
      "zh": "學到"
     },
     {
@@ -1296,7 +1296,7 @@
     },
     {
      "th": "นักเรียน",
-     "rom": "nák rian",
+     "rom": "nák riian",
      "zh": "學生"
     }
    ]
@@ -1323,7 +1323,7 @@
     },
     {
      "th": "พวกเธอ ",
-     "rom": "pûak ter",
+     "rom": "pûuak ter",
      "zh": "你們"
     },
     {
@@ -1338,7 +1338,7 @@
     },
     {
      "th": "ตัวเอง",
-     "rom": "dtua eng",
+     "rom": "dtuua eng",
      "zh": "自己"
     }
    ]
@@ -1409,7 +1409,7 @@
     },
     {
      "th": "เรียนรู้",
-     "rom": "rian róo",
+     "rom": "riian róo",
      "zh": "學到"
     },
     {
@@ -1435,22 +1435,22 @@
     },
     {
      "th": "ห้องเรียน",
-     "rom": "hông rian",
+     "rom": "hông riian",
      "zh": "教室"
     },
     {
      "th": "เปลี่ยน ",
-     "rom": "bplìan",
+     "rom": "bplìian",
      "zh": "改變"
     },
     {
      "th": "นักเรียน",
-     "rom": "nák rian",
+     "rom": "nák riian",
      "zh": "學生"
     },
     {
      "th": "เปลี่ยน ",
-     "rom": "bplìan",
+     "rom": "bplìian",
      "zh": "改變"
     },
     {
@@ -1466,7 +1466,7 @@
     },
     {
      "th": "เปลี่ยน",
-     "rom": "bplìan",
+     "rom": "bplìian",
      "zh": "改變"
     },
     {
@@ -1525,7 +1525,7 @@
    "examples": [
     {
      "th": "เขาทำงานหนักจนป่วย",
-     "rom": "kăo tam ngaan nàk jon bpùay",
+     "rom": "kăo tam ngaan nàk jon bpùuay",
      "zh": "他工作累到生病了。"
     },
     {
@@ -1543,12 +1543,12 @@
    "examples": [
     {
      "th": "ขอเพียงลูกมีความสุข แม่ก็พอใจแล้ว",
-     "rom": "kŏr piang lôok mee kwaam sùk mâe gôr por jai láew",
+     "rom": "kŏr piiang lôok mee kwaam sùk mâe gôr por jai láew",
      "zh": "只要孩子快樂，媽媽就滿足了。"
     },
     {
      "th": "ขอเพียงมีเวลาสักวัน ฉันจะไปเที่ยวทะเล",
-     "rom": "kŏr piang mee way-laa sàk wan chăn jà bpai tîeow tá-lay",
+     "rom": "kŏr piiang mee way-laa sàk wan chăn jà bpai tîieow tá-lay",
      "zh": "只要有一天空閒，我就要去海邊。"
     }
    ]
@@ -1566,7 +1566,7 @@
     },
     {
      "th": "ไม่ได้ไปเที่ยว แต่ไปทำงานต่างหาก",
-     "rom": "mâi dâai bpai tîeow dtàe bpai tam ngaan dtàang hàak",
+     "rom": "mâi dâai bpai tîieow dtàe bpai tam ngaan dtàang hàak",
      "zh": "不是去玩，而是去工作的。"
     }
    ]
@@ -1579,7 +1579,7 @@
    "examples": [
     {
      "th": "คนขี้เกียจอย่างฉันตื่นเช้าไม่ไหวหรอก",
-     "rom": "kon kêe gìat yàang chăn dtèun cháo mâi wăi ròk",
+     "rom": "kon kêe gìiat yàang chăn dtèun cháo mâi wăi ròk",
      "zh": "像我這種懶人是早起不了的。"
     },
     {

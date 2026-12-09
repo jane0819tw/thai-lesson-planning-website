@@ -49,12 +49,12 @@
    "words": [
     {
      "th": "เสื้อกันหนาว ",
-     "rom": "sêua gan năao",
+     "rom": "sêuua gan năao",
      "zh": "外套；禦寒衣物"
     },
     {
      "th": "หมวกไหมพรม ",
-     "rom": "mùak măi prom",
+     "rom": "mùuak măi prom",
      "zh": "毛線帽"
     },
     {
@@ -106,7 +106,7 @@
     },
     {
      "th": "เสื้อกันหนาว",
-     "rom": "sêua gan năao",
+     "rom": "sêuua gan năao",
      "zh": "外套"
     },
     {
@@ -116,7 +116,7 @@
     },
     {
      "th": "แบบเดียวกัน",
-     "rom": "bàep dieow gan",
+     "rom": "bàep diieow gan",
      "zh": "同一種；一樣",
      "p": "p1"
     },
@@ -137,7 +137,7 @@
    "words": [
     {
      "th": "คนละอัน",
-     "rom": "kon lá an",
+     "rom": "kon-lá an",
      "zh": "不同的（東西）",
      "p": "p2"
     },
@@ -286,7 +286,7 @@
    "examples": [
     {
      "th": "เสื้อตัวนี้กับตัวที่เราซื้อแบบเดียวกันป่ะ",
-     "rom": "sêua dtua née gàp dtua têe rao séu bàep dieow gan bpà",
+     "rom": "sêuua dtuua née gàp dtuua têe rao séu bàep diieow gan bpà",
      "zh": "這件跟我們買的那件一樣嗎？"
     }
    ]
@@ -299,17 +299,17 @@
    "examples": [
     {
      "th": "ไม่ใช่ร้านเดียวกัน คนละร้าน",
-     "rom": "mâi châi ráan dieow gan kon lá ráan",
+     "rom": "mâi châi ráan diieow gan kon-lá ráan",
      "zh": "不是同一家店，是不同家。"
     },
     {
      "th": "ชื่อเหมือนกัน แต่คนละคน",
-     "rom": "chêu mĕuan gan dtàe kon lá kon",
+     "rom": "chêu mĕuuan gan dtàe kon-lá kon",
      "zh": "名字一樣，但是不同人。"
     },
     {
      "th": "เสื้อสองตัวนี้คนละแบบกัน",
-     "rom": "sêua sŏng dtua née kon lá bàep gan",
+     "rom": "sêuua sŏng dtuua née kon-lá bàep gan",
      "zh": "這兩件衣服是不同款式。"
     }
    ]
@@ -322,7 +322,7 @@
    "examples": [
     {
      "th": "ใส่หมวกไหมพรมกับผ้าพันคอด้วย",
-     "rom": "sài mùak măi prom gàp pâa pan kor dûay",
+     "rom": "sài mùuak măi prom gàp pâa pan kor dûuay",
      "zh": "也戴毛線帽跟圍巾。"
     },
     {

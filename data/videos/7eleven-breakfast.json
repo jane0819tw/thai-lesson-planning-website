@@ -1,14 +1,13 @@
 {
  "id": "7eleven-breakfast",
  "createdAt": "2026-12-01",
- "draft": true,
  "title": "จับคู่มื้อเช้าใน 7-11",
  "titleZh": "7-11 早餐組合怎麼搭",
  "youtubeId": "7OEe-oigJr8",
  "duration": 55,
  "topic": "便利商店早餐（生活短片）",
  "level": "初中級",
- "note": "只有 YouTube 自動字幕，依前後文與商品畫面校對（影片沒有燒字幕）：ออคาเฟ่→ออลคาเฟ่、บักเกน／พิทักเก้น→บีทาเก้น（畫面是瓶裝乳酸飲料）、เลือกรถไหน→เลือกรสไหน、อมม→ออลเมมเบอร์、คุ้มจุดๆ→คุ้มสุดๆ。「อือก็เลือกซะเซตใหญ่」的 อือ 當語氣詞不收。片尾約 51–55 秒有字卡，看起來是促銷期間（ตั้งแต่วันที่ … พ.ค. - 20 มิ.ย.），日期看不清楚。各句開始時間依自動字幕估計，可在網址後加 ?edit=1 調整。thai2english 這次連不上（有機器人驗證），音標依站上既有寫法與同規則補上，全部待對照。",
+ "note": "只有 YouTube 自動字幕，依前後文與商品畫面校對（影片沒有燒字幕）：ออคาเฟ่→ออลคาเฟ่、บักเกน／พิทักเก้น→บีทาเก้น（畫面是瓶裝乳酸飲料）、เลือกรถไหน→เลือกรสไหน、อมม→ออลเมมเบอร์、คุ้มจุดๆ→คุ้มสุดๆ。「อือก็เลือกซะเซตใหญ่」的 อือ 當語氣詞不收。片尾約 51–55 秒有字卡，看起來是促銷期間（ตั้งแต่วันที่ … พ.ค. - 20 มิ.ย.），日期看不清楚。各句開始時間依自動字幕估計，可在網址後加 ?edit=1 調整。音標已逐字對照 thai2english.com；網站沒收錄的外來語（บีทาเก้น、จัมโบ้บิ๊กเปา 等）沿用原拼法。",
  "lines": [
   {
    "start": 0,
@@ -64,7 +63,7 @@
     },
     {
      "th": "วันนี้",
-     "rom": "wan-née",
+     "rom": "wan née",
      "zh": "今天"
     },
     {
@@ -106,7 +105,7 @@
    "words": [
     {
      "th": "ก็เลย",
-     "rom": "gôr loie",
+     "rom": "gôr loiie",
      "zh": "所以就"
     },
     {
@@ -138,7 +137,7 @@
    "words": [
     {
      "th": "เลย",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "所以"
     },
     {
@@ -148,7 +147,7 @@
     },
     {
      "th": "สะดวก",
-     "rom": "sà-dùak",
+     "rom": "sà-dùuak",
      "zh": "方便"
     },
     {
@@ -199,7 +198,7 @@
     },
     {
      "th": "เซเว่น",
-     "rom": "see-wên",
+     "rom": "say-wên",
      "zh": "7-11（口語）"
     },
     {
@@ -298,7 +297,7 @@
     },
     {
      "th": "เลย",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "（強調）"
     },
     {
@@ -364,7 +363,7 @@
     },
     {
      "th": "เลย",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "完全",
      "p": "p2"
     },
@@ -376,7 +375,7 @@
     },
     {
      "th": "เมนู",
-     "rom": "mee-noo",
+     "rom": "may-noo",
      "zh": "菜單品項",
      "p": "p2"
     }
@@ -400,7 +399,7 @@
     },
     {
      "th": "เลือก",
-     "rom": "lêuak",
+     "rom": "lêuuak",
      "zh": "選"
     },
     {
@@ -415,7 +414,7 @@
     },
     {
      "th": "แฮมชีส",
-     "rom": "haem chéet",
+     "rom": "haem chêet",
      "zh": "火腿起司"
     },
     {
@@ -425,7 +424,7 @@
     },
     {
      "th": "เมนู",
-     "rom": "mee-noo",
+     "rom": "may-noo",
      "zh": "品項"
     },
     {
@@ -452,7 +451,7 @@
    "words": [
     {
      "th": "ส่วน",
-     "rom": "sùan",
+     "rom": "sùuan",
      "zh": "至於"
     },
     {
@@ -467,7 +466,7 @@
     },
     {
      "th": "เลือก",
-     "rom": "lêuak",
+     "rom": "lêuuak",
      "zh": "選"
     },
     {
@@ -477,7 +476,7 @@
     },
     {
      "th": "กะเพรา",
-     "rom": "gà-prao",
+     "rom": "gà prao",
      "zh": "打拋"
     },
     {
@@ -492,12 +491,12 @@
     },
     {
      "th": "น้ำแร่",
-     "rom": "náam râe",
+     "rom": "nám râe",
      "zh": "礦泉水"
     },
     {
      "th": "เซเว่น ",
-     "rom": "see-wên",
+     "rom": "say-wên",
      "zh": "7-11（口語）"
     },
     {
@@ -527,7 +526,7 @@
     },
     {
      "th": "เลือก",
-     "rom": "lêuak",
+     "rom": "lêuuak",
      "zh": "選"
     },
     {
@@ -548,7 +547,7 @@
     },
     {
      "th": "เลย",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "（強調）"
     }
    ]
@@ -571,7 +570,7 @@
     },
     {
      "th": "จัมโบ้",
-     "rom": "jam-bôo",
+     "rom": "jam-bôh",
      "zh": "特大（jumbo）"
     },
     {
@@ -586,7 +585,7 @@
     },
     {
      "th": "บีทาเก้น",
-     "rom": "bee-taa-gên",
+     "rom": "bee taa gên",
      "zh": "Betagen（品牌名）"
     },
     {
@@ -596,7 +595,7 @@
     },
     {
      "th": "ด้วย",
-     "rom": "dûay",
+     "rom": "dûuay",
      "zh": "也"
     },
     {
@@ -657,7 +656,7 @@
     },
     {
      "th": "นะเนี่ย ",
-     "rom": "ná nîa",
+     "rom": "ná nîia",
      "zh": "（語氣詞）"
     },
     {
@@ -699,7 +698,7 @@
     },
     {
      "th": "เลือก",
-     "rom": "lêuak",
+     "rom": "lêuuak",
      "zh": "選"
     },
     {
@@ -719,7 +718,7 @@
     },
     {
      "th": "ด้วย",
-     "rom": "dûay",
+     "rom": "dûuay",
      "zh": "也"
     },
     {
@@ -749,12 +748,12 @@
     },
     {
      "th": "เนี่ย ",
-     "rom": "nîa",
+     "rom": "nîia",
      "zh": "這個"
     },
     {
      "th": "เลือก",
-     "rom": "lêuak",
+     "rom": "lêuuak",
      "zh": "選"
     },
     {
@@ -781,7 +780,7 @@
     },
     {
      "th": "บีทาเก้น",
-     "rom": "bee-taa-gên",
+     "rom": "bee taa gên",
      "zh": "Betagen（品牌名）"
     },
     {
@@ -798,7 +797,7 @@
     },
     {
      "th": "เลย",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "（強調）"
     }
    ]
@@ -830,7 +829,7 @@
     },
     {
      "th": "เลือก",
-     "rom": "lêuak",
+     "rom": "lêuuak",
      "zh": "選"
     },
     {
@@ -850,7 +849,7 @@
     },
     {
      "th": "เลย",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "（強調）"
     },
     {
@@ -896,12 +895,12 @@
     },
     {
      "th": "เนี่ย ",
-     "rom": "nîa",
+     "rom": "nîia",
      "zh": "這樣"
     },
     {
      "th": "เมื่อ",
-     "rom": "mêua",
+     "rom": "mêuua",
      "zh": "當"
     },
     {
@@ -936,7 +935,7 @@
     },
     {
      "th": "ได้รับ",
-     "rom": "dâai ráp",
+     "rom": "dâi ráp",
      "zh": "得到"
     },
     {
@@ -956,12 +955,12 @@
     },
     {
      "th": "เหรียญ",
-     "rom": "rĭan",
+     "rom": "rĭian",
      "zh": "個點數"
     },
     {
      "th": "ด้วย",
-     "rom": "dûay",
+     "rom": "dûuay",
      "zh": "也"
     }
    ]
@@ -1086,7 +1085,7 @@
     },
     {
      "th": "เมื่อไหร่",
-     "rom": "mêua rài",
+     "rom": "mêuua rài",
      "zh": "什麼時候",
      "p": "p7"
     },
@@ -1118,7 +1117,7 @@
     },
     {
      "th": "เลย",
-     "rom": "loie",
+     "rom": "loiie",
      "zh": "（強調）"
     },
     {
@@ -1215,12 +1214,12 @@
    "examples": [
     {
      "th": "ฝากกระเป๋าไว้ที่โรงแรมก่อน แล้วค่อยไปเที่ยว",
-     "rom": "fàak grà-bpăo wái têe roong-raem gòn láew kôi bpai tîieow",
+     "rom": "fàak grà-bpăo wái têe rohng raem gòn láew kôi bpai tîieow",
      "zh": "先把行李寄放在飯店，再去玩。"
     },
     {
      "th": "เลิกงานดึกทุกวัน เลยฝากท้องไว้ที่ร้านข้าวต้มหน้าปากซอย",
-     "rom": "lêrk ngaan dèuk túk wan loie fàak tóng wái têe ráan kâao dtôm nâa bpàak soi",
+     "rom": "lêrk ngaan dèuk túk wan loiie fàak tóng wái têe ráan kâao dtôm nâa bpàak soi",
      "zh": "每天很晚下班，所以都在巷口的稀飯店解決一餐。"
     },
     {
@@ -1238,17 +1237,17 @@
    "examples": [
     {
      "th": "เดือนนี้ฉันไม่มีวันหยุดเลยสักวัน",
-     "rom": "deuan née chăn mâi mee wan yùt loie sàk wan",
+     "rom": "deuuan née chăn mâi mee wan yùt loiie sàk wan",
      "zh": "我這個月連一天假都沒有。"
     },
     {
      "th": "ในห้องนี้ฉันไม่รู้จักเลยสักคน",
-     "rom": "nai hông née chăn mâi róo jàk loie sàk kon",
+     "rom": "nai hông née chăn mâi róo jàk loiie sàk kon",
      "zh": "這房間裡我一個人都不認識。"
     },
     {
      "th": "บัตรคอนเสิร์ตขายหมดแล้ว ไม่เหลือเลยสักใบ",
-     "rom": "bàt kon-sèrt kăai mòt láew mâi lĕua loie sàk bai",
+     "rom": "bàt kon-sèrt kăai mòt láew mâi lĕuua loiie sàk bai",
      "zh": "演唱會的票賣光了，就連一張票都不剩。"
     }
    ]
@@ -1261,17 +1260,17 @@
    "examples": [
     {
      "th": "วันนี้แต่งตัวซะสวยเลย จะไปไหนเหรอ",
-     "rom": "wan-née dtàeng dtua sá sŭay loie jà bpai năi rĕr",
+     "rom": "wan née dtàeng dtuua sá sŭuay loiie jà bpai năi rĕr",
      "zh": "今天打扮得這麼漂亮，要去哪？"
     },
     {
      "th": "เขาสั่งอาหารซะเยอะเลย กินหมดไหมเนี่ย",
-     "rom": "kăo sàng aa-hăan sá yúh loie gin mòt măi nîa",
+     "rom": "kăo sàng aa-hăan sá yúh loiie gin mòt măi nîia",
      "zh": "他點了這麼多，吃得完嗎？"
     },
     {
      "th": "เมื่อคืนฉันนอนซะดึกเลย เช้านี้ตื่นไม่ไหว",
-     "rom": "mêua keun chăn non sá dèuk loie cháo née dtèun mâi wăi",
+     "rom": "mêuua keun chăn non sá dèuk loiie cháo née dtèun mâi wăi",
      "zh": "我昨晚睡得太晚，今早爬不起來。"
     }
    ]
@@ -1289,7 +1288,7 @@
     },
     {
      "th": "คอนเสิร์ตจบแล้ว แอบใจหายเหมือนกัน",
-     "rom": "kon-sèrt jòp láew àep jai hăai mĕuan gan",
+     "rom": "kon-sèrt jòp láew àep jai hăai mĕuuan gan",
      "zh": "演唱會結束了，心裡有點失落。"
     },
     {
@@ -1307,12 +1306,12 @@
    "examples": [
     {
      "th": "เธออยากกินอะไรก็ได้ ฉันเลี้ยงเอง",
-     "rom": "ter yàak gin a-rai gôr dâai chăn líiang eeng",
+     "rom": "ter yàak gin à-rai gôr dâai chăn líiang eng",
      "zh": "你想吃什麼都可以，我請客。"
     },
     {
      "th": "เลือกสีไหนก็ได้ ราคาเท่ากัน",
-     "rom": "lêuak sĕe năi gôr dâai raa-kaa tâo gan",
+     "rom": "lêuuak sĕe năi gôr dâai raa-kaa tâo gan",
      "zh": "選哪個顏色都可以，價格一樣。"
     },
     {
@@ -1330,17 +1329,17 @@
    "examples": [
     {
      "th": "จะชาหรือกาแฟ ร้านนี้ก็ทำอร่อย",
-     "rom": "jà chaa rĕu gaa-fae ráan née gôr tam a-ròi",
+     "rom": "jà chaa rĕu gaa-fae ráan née gôr tam à-ròi",
      "zh": "不管茶還是咖啡，這家都做得好喝。"
     },
     {
      "th": "จะเด็กหรือผู้ใหญ่ ใครก็ชอบเพลงนี้",
-     "rom": "jà dèk rĕu pôo yài krai gôr chôp pleeng née",
+     "rom": "jà dèk rĕu pôo yài krai gôr chôp pleng née",
      "zh": "不管小孩還是大人，大家都喜歡這首歌。"
     },
     {
      "th": "จะรถไฟฟ้าหรือรถเมล์ ก็ไปถึงตลาดได้เหมือนกัน",
-     "rom": "jà rót fai fáa rĕu rót mee gôr bpai tĕung dtà-làat dâai mĕuan gan",
+     "rom": "jà rót fai fáa rĕu rót may gôr bpai tĕung dtà-làat dâai mĕuuan gan",
      "zh": "不管搭捷運還是公車，都到得了市場。"
     }
    ]
@@ -1353,17 +1352,17 @@
    "examples": [
     {
      "th": "ใครเสร็จเมื่อไหร่ก็กลับบ้านได้เลย",
-     "rom": "krai sèt mêua rài gôr glàp bâan dâai loie",
+     "rom": "krai sèt mêuua rài gôr glàp bâan dâai loiie",
      "zh": "誰什麼時候做完，就可以回家。"
     },
     {
      "th": "ใครพร้อมเมื่อไหร่ก็บอกฉันนะ",
-     "rom": "krai prórm mêua rài gôr bòk chăn ná",
+     "rom": "krai próm mêuua rài gôr bòk chăn ná",
      "zh": "誰什麼時候準備好，就跟我說。"
     },
     {
      "th": "ใครว่างเมื่อไหร่ก็มาช่วยกันได้",
-     "rom": "krai wâang mêua rài gôr maa chûay gan dâai",
+     "rom": "krai wâang mêuua rài gôr maa chûuay gan dâai",
      "zh": "誰什麼時候有空，都可以來幫忙。"
     }
    ]
@@ -1376,17 +1375,17 @@
    "examples": [
     {
      "th": "ร้านนี้อาหารอร่อย แถมราคาถูกด้วย",
-     "rom": "ráan née aa-hăan a-ròi tăem raa-kaa tòok dûay",
+     "rom": "ráan née aa-hăan à-ròi tăem raa-kaa tòok dûuay",
      "zh": "這家東西好吃，而且還便宜。"
     },
     {
      "th": "ห้องนี้กว้าง แถมวิวสวยมาก",
-     "rom": "hông née gwâang tăem wiw sŭay mâak",
+     "rom": "hông née gwâang tăem wiw sŭuay mâak",
      "zh": "這間房間很大，而且景色還很美。"
     },
     {
      "th": "ฝนตก แถมรถติดอีก",
-     "rom": "fŏn dtòk tăem rót dtìt ìik",
+     "rom": "fŏn dtòk tăem rót dtìt èek",
      "zh": "下雨，而且還塞車。"
     }
    ]

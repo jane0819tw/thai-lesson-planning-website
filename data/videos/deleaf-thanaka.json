@@ -33,7 +33,7 @@
     },
     {
      "th": "มลภาวะ",
-     "rom": "mon lá paa-wá",
+     "rom": "mon paa-wá",
      "zh": "污染"
     },
     {
@@ -198,7 +198,7 @@
   },
   {
    "start": 12,
-   "zh": "說到 Thanaka，Ing Fah 的第一選擇一定是 De Leaf。",
+   "zh": "說到 Thanaka，Engfa 的第一選擇一定是 De Leaf。",
    "patterns": [
     "p5"
    ],
@@ -229,7 +229,7 @@
     {
      "th": "อิงฟ้า",
      "rom": "ing fáa",
-     "zh": "Ing Fah（人名）"
+     "zh": "Engfa（人名）"
     },
     {
      "th": "ต้อง",
@@ -305,17 +305,17 @@
    "examples": [
     {
      "th": "ครีมนี้ช่วยเติมความฉ่ำไบร์ทให้ผิว",
-     "rom": "kreem née chûay dterm kwaam chàm brai hâi pĭw",
+     "rom": "kreem née chûuay dterm kwaam chàm brai hâi pĭw",
      "zh": "這款霜幫肌膚補充水潤透亮感。"
     },
     {
      "th": "ดื่มน้ำมะนาวเย็น ๆ ช่วยเติมความสดชื่นได้ดี",
-     "rom": "dèum náam má-naao yen yen chûay dterm kwaam sòt chêun dâai dee",
+     "rom": "dèum náam má-naao yen yen chûuay dterm kwaam sòt chêun dâai dee",
      "zh": "喝冰檸檬水很能增添清爽感。"
     },
     {
      "th": "ทาครีมก่อนนอนช่วยเติมความชุ่มชื้นให้ผิว",
-     "rom": "taa kreem gàwn nawn chûay dterm kwaam chûm chéun hâi pĭw",
+     "rom": "taa kreem gòn non chûuay dterm kwaam chûm chéun hâi pĭw",
      "zh": "睡前擦乳霜能幫肌膚補充水潤度。"
     }
    ]
@@ -338,7 +338,7 @@
     },
     {
      "th": "ช่วงลดราคา คนมาเยอะขึ้นถึง 5 เท่า",
-     "rom": "chûang lót raa-kaa kon maa yúh kêun tĕung hâa tâo",
+     "rom": "chûuang lót raa-kaa kon maa yúh kêun tĕung hâa tâo",
      "zh": "打折期間，來的人多了高達五倍。"
     }
    ]
@@ -356,7 +356,7 @@
     },
     {
      "th": "ที่ 1 เรื่องกาแฟ ต้องเชียงราย",
-     "rom": "têe nèung rêuuang gaa-fae dtông chiang-raai",
+     "rom": "têe nèung rêuuang gaa-fae dtông chiiang-raai",
      "zh": "說到咖啡，第一名一定是清萊。"
     },
     {

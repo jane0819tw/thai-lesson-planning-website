@@ -18,6 +18,10 @@ description: 把一支 YouTube 影片做成「歌詞跟讀」頁（data/songs/<i
 - **id**：英文小寫加連字號（`than-fai-kao`、`deleaf-thanaka`），先跟使用者確認。
 - **`createdAt`**：新增時填當天 `YYYY-MM-DD`，放在 `id` 下一行（`song-build.py` 會自動填）。列表靠它排序，舊的在前；沒填的會排到最後。
 - **音標**依 thai2english.com 的寫法（ป＝bp、ต＝dt，聲調符號、詞內連字號照網站輸出）。網站查不到的字，參考同網站相近拼法補上，並寫進 `note`。
+  - 例句也要逐字查，不要憑印象用別套拼音（2026-12 全部影片例句改過一輪）。網站寫法：อือ／อัว／เอีย／เอือ＝eu／uua／iia／euua（chûuay、riian、mêuuan）；ออ 是 o（gòn non、sòp、hông）；อู＝oo（doo、pôot、lôok）；อี＝ee（don-dtree）；เอ 開音節 ay、閉音節 e（tá-lay、pleng、grung têp）；เลย＝loiie。
+  - 連字號只用在網站當成「一個字」的音節之間（raa-kaa、sà-baai、dton-née、prûng-née）；兩個字組成的詞照網站用空格（wan née、rót yon、bpòk bpông、gan dàet）。整句拼音＝每個字的網站拼法用空格接起來。
+  - 數字照唸法寫（ที่ 1＝têe nèung）。品牌、人名、外來語網站沒收錄的沿用原拼法；人名 `zh` 用本人慣用英文名（อิงฟ้า＝Engfa）。
+  - 批次查：Chrome 開 thai2english.com，在頁面內 `fetch('/thai/<字>')` 讀字典頁第一個拼音（翻譯 API 有保護，不要直接打）；句子用 `Intl.Segmenter('th')` 斷詞再逐字查，斷錯的（ขากลับ、เหรอ、外來語）人工修。
 - **泰文原文以字幕為準**。字幕本身寫錯或少了詞時，原文照字幕不改，在 `note` 記下哪裡和實際唱的／說的不同。
 - 中文翻譯用台灣用語、口語自然；品牌名、人名的 `zh` 標「（品牌名）」「（人名）」。
 - 「內容尚未製作」的空殼檔（`lines: []`）就是要補的對象：沿用它的 `id`、`createdAt`、`youtubeId`，其餘照下面分支填。
