@@ -78,5 +78,7 @@ export interface VideoLesson {
   vocab?: VideoVocab[]; patterns: VideoPattern[]; tips?: VideoTip[]
   /** 小測驗（約 3 題）：q 泰文題目、qZh 中文、answer 是正確選項的索引；形狀同歌曲 */
   quiz?: SongQuiz[]
+  /** 填空測驗指定用哪幾句單字例句（照順序出題，文字要跟例句一模一樣）；沒填就自動抽 5 句 */
+  cloze?: string[]
   culture?: VideoCulture
 }

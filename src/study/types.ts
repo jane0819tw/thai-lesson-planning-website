@@ -31,6 +31,8 @@ export interface StudyDoc {
   /** 每則 notes 第一次在哪一句講解（投影片放在那句底下）；-1＝只在最後複習 */
   noteAt: number[]
   quiz?: SongQuiz[]
+  /** 填空測驗指定的單字例句；沒填就自動抽 */
+  cloze?: string[]
   images?: { src: string; alt: string; caption?: string }[]
   tips?: { title: string; body: string }[]
   /** 文化補充（小測驗後面） */

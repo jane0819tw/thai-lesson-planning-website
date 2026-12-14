@@ -21,15 +21,19 @@ const BANK_SIZE = 10
 
 /**
  * 填空測驗：從單字的例句裡挑 5 句（每個字最多一句、例句要真的有這個字），把那個字挖空。
+ * 影片有指定 picked（例句原文）就照那幾句、照順序出題，不自動抽。
  * 選字區最多 10 個字：5 個答案＋其他單字補到 10 個，5 題共用同一組。
  */
-export function clozeQuiz(words: StudyNote[], seed: string): Cloze {
+export function clozeQuiz(words: StudyNote[], seed: string, picked?: string[]): Cloze {
   const rnd = seeded(`${seed}:cloze`)
   const can = words.flatMap(note => {
     const ex = note.examples.filter(x => note.th && x.th.includes(note.th))
     return ex.length ? [{ note, ex }] : []
   })
-  const items = shuffle(can, rnd).slice(0, CLOZE_COUNT).map(({ note, ex }) => {
+  const chosen = picked?.length
+    ? picked.flatMap(th => can.flatMap(({ note, ex }) => ex.filter(x => x.th === th).map(x => ({ note, ex: [x] }))).slice(0, 1))
+    : shuffle(can, rnd).slice(0, CLOZE_COUNT)
+  const items = chosen.map(({ note, ex }) => {
     const x = ex[Math.floor(rnd() * ex.length)]
     const at = x.th.indexOf(note.th)
     return { note, before: x.th.slice(0, at), after: x.th.slice(at + note.th.length), rom: x.rom, zh: x.zh }

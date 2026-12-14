@@ -40,6 +40,6 @@ export function fromVideo(v: VideoLesson): StudyDoc {
     lines,
     notes: [...words, ...pats],
     noteAt: [...noteLines(lines, words), ...pats.map(p => v.lines.findIndex(L => L.patterns.includes(p.id)))],
-    quiz: v.quiz, tips: v.tips, culture: v.culture, pagePath: `/video/${v.id}`,
+    quiz: v.quiz, cloze: v.cloze, tips: v.tips, culture: v.culture, pagePath: `/video/${v.id}`,
   }
 }

@@ -266,7 +266,7 @@ function PresentView({ doc }: { doc: StudyDoc }) {
     doc.quiz?.forEach((q, k) => s.push({ section: `閱讀測驗 ${k + 1}`, chapter: '閱讀測驗', body: (
       <Quiz q={q} n={k + 1} total={doc.quiz!.length} pick={picks[k]} onPick={p => setPicks(m => ({ ...m, [k]: p }))} />
     ) }))
-    const { bank, items: cq } = clozeQuiz(words, doc.id)
+    const { bank, items: cq } = clozeQuiz(words, doc.id, doc.cloze)
     if (cq.length) s.push({ section: '填空測驗', chapter: '填空測驗', body: (
       <ClozeQuiz items={cq} bank={bank} picks={cpicks} at={cAt} onAt={setCAt}
         onPick={(k, th) => {

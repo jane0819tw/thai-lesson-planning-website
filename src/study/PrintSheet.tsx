@@ -26,7 +26,7 @@ export function PrintSheet({ doc, showRom, showZh, art }: { doc: StudyDoc; showR
   const words = doc.notes.filter(n => n.kind === 'word')
   const pats = doc.notes.filter(n => n.kind === 'pattern')
   // 跟投影片的填空測驗同一組題目
-  const cloze = clozeQuiz(words, doc.id)
+  const cloze = clozeQuiz(words, doc.id, doc.cloze)
   let sec = 0
   const head = (t: string) => <h2>{'一二三四五六七八九'[sec++]}、{t}</h2>
   const noteBlock = (n: StudyDoc['notes'][number]) => (
