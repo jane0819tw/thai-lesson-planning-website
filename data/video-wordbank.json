@@ -389,6 +389,11 @@
     "th": "ห้องเรียบร้อยแล้ว เชิญเข้ามาได้เลย",
     "rom": "hông rîiap rói láew chern kâo maa dâai loiie",
     "zh": "房間整理好了，請進。"
+   },
+   {
+    "th": "วันสัมภาษณ์งานต้องแต่งตัวให้เรียบร้อย",
+    "rom": "wan săm-pâat ngaan dtông dtàeng dtuua hâi rîiap rói",
+    "zh": "面試那天要穿得整整齊齊。"
    }
   ]
  },
@@ -402,6 +407,11 @@
     "th": "ราคาแพงจนคาดไม่ถึง",
     "rom": "raa-kaa paeng jon kâat mâi tĕung",
     "zh": "價錢貴到讓人意想不到。"
+   },
+   {
+    "th": "ผลการแข่งขันครั้งนี้คาดไม่ถึงจริง ๆ",
+    "rom": "pŏn gaan kàeng kăn kráng née kâat mâi tĕung jing jing",
+    "zh": "這次比賽的結果真讓人意想不到。"
    }
   ]
  },
@@ -415,6 +425,11 @@
     "th": "พ่อแม่สมัยนี้เปิดกว้างมากขึ้น",
     "rom": "pôr mâe sà-măi née bpèrt gwâang mâak kêun",
     "zh": "現在的爸媽比較開放了。"
+   },
+   {
+    "th": "บริษัทนี้เปิดกว้างสำหรับความคิดใหม่ ๆ",
+    "rom": "bor-rí-sàt née bpèrt gwâang săm-ràp kwaam kít mài mài",
+    "zh": "這家公司對新想法很開放。"
    }
   ]
  },
@@ -428,6 +443,11 @@
     "th": "พรุ่งนี้สอบ คืนนี้ต้องท่องศัพท์",
     "rom": "prûng-née sòp keun née dtông tông sàp",
     "zh": "明天考試，今晚要背單字。"
+   },
+   {
+    "th": "ตอนเด็ก ๆ ครูให้ท่องสูตรคูณทุกวัน",
+    "rom": "dton dèk dèk kroo hâi tông sòot koon túk wan",
+    "zh": "小時候老師要我們每天背九九乘法表。"
    }
   ]
  },
@@ -441,6 +461,11 @@
     "th": "วันแรกที่ทำงาน ฉันเงอะงะไปหมด",
     "rom": "wan râek têe tam ngaan chăn ngúh-ngá bpai mòt",
     "zh": "上班第一天，我什麼都笨手笨腳的。"
+   },
+   {
+    "th": "เขาเพิ่งหัดขับรถ เลยยังเงอะงะอยู่",
+    "rom": "kăo pêrng hàt kàp rót loiie yang ngúh-ngá yòo",
+    "zh": "他剛學開車，所以還笨手笨腳的。"
    }
   ]
  },
@@ -454,6 +479,11 @@
     "th": "เวลาเรียนภาษาไทย แอปนี้เป็นตัวช่วยที่ดีมาก",
     "rom": "way-laa riian paa-săa tai áep née bpen dtuua chûuay têe dee mâak",
     "zh": "學泰文的時候，這個 App 是很好的幫手。"
+   },
+   {
+    "th": "วันไหนขี้เกียจทำอาหาร หม้อทอดไร้น้ำมันคือตัวช่วยของฉัน",
+    "rom": "wan năi kêe gìiat tam aa-hăan môr tôt rái nám man keu dtuua chûuay kŏng chăn",
+    "zh": "懶得煮飯的日子，氣炸鍋就是我的幫手。"
    }
   ]
  },
@@ -467,6 +497,11 @@
     "th": "ข้อสอบวันนี้ยากไหม",
     "rom": "kôr sòp wan née yâak măi",
     "zh": "今天的考題難嗎？"
+   },
+   {
+    "th": "อ่านข้อสอบให้ดีก่อนตอบนะ",
+    "rom": "àan kôr sòp hâi dee gòn dtòp ná",
+    "zh": "作答前先把考題看清楚喔。"
    }
   ]
  },
@@ -480,6 +515,11 @@
     "th": "ถ้าไม่ส่งการบ้าน จะติดศูนย์นะ",
     "rom": "tâa mâi sòng gaan bâan jà dtìt sŏon ná",
     "zh": "不交作業的話會拿零分喔。"
+   },
+   {
+    "th": "เขาไม่ได้ไปสอบ เลยติดศูนย์วิชาเลข",
+    "rom": "kăo mâi dâai bpai sòp loiie dtìt sŏon wí-chaa lêk",
+    "zh": "他沒去考試，所以數學拿零分。"
    }
   ]
  },
@@ -493,6 +533,11 @@
     "th": "ครูวัดผลจากงานกลุ่มด้วย ไม่ใช่แค่สอบ",
     "rom": "kroo wát pŏn jàak ngaan glùm dûuay mâi châi kâe sòp",
     "zh": "老師也看小組作業來評量，不只看考試。"
+   },
+   {
+    "th": "โรงเรียนนี้วัดผลนักเรียนปีละสองครั้ง",
+    "rom": "rohng riian née wát pŏn nák riian bpee lá sŏng kráng",
+    "zh": "這所學校一年評量學生兩次。"
    }
   ]
  },
@@ -506,6 +551,11 @@
     "th": "ที่อีสานมีงานหมอลำเกือบทุกคืน",
     "rom": "têe ee-săan mee ngaan mŏr lam gèuuap túk keun",
     "zh": "在東北幾乎每晚都有 Mor Lam 表演。"
+   },
+   {
+    "th": "คุณตาชอบฟังหมอลำตอนขับรถ",
+    "rom": "kun dtaa chôp fang mŏr lam dton kàp rót",
+    "zh": "外公喜歡開車時聽 Mor Lam。"
    }
   ]
  },
@@ -519,6 +569,11 @@
     "th": "พ่อเกษียณแล้ว ตอนนี้ปลูกผักอยู่บ้าน",
     "rom": "pôr gà-sĭian láew dton-née bplòok pàk yòo bâan",
     "zh": "爸爸退休了，現在在家種菜。"
+   },
+   {
+    "th": "หลังเกษียณ แม่อยากไปเที่ยวรอบโลก",
+    "rom": "lăng gà-sĭian mâe yàak bpai tîieow rôp lôhk",
+    "zh": "退休後，媽媽想去環遊世界。"
    }
   ]
  },
@@ -532,6 +587,11 @@
     "th": "แม่ภูมิใจในตัวลูกมาก",
     "rom": "mâe poom jai nai dtuua lôok mâak",
     "zh": "媽媽非常以孩子為榮。"
+   },
+   {
+    "th": "ฉันภูมิใจในตัวเองที่สอบผ่าน",
+    "rom": "chăn poom jai nai dtuua eng têe sòp pàan",
+    "zh": "我考過了，為自己感到驕傲。"
    }
   ]
  },
@@ -1295,6 +1355,222 @@
     "th": "โปรนี้หมดเขตวันไหนคะ",
     "rom": "bproh née mòt kèt wan năi ká",
     "zh": "這個優惠到哪天截止？"
+   }
+  ]
+ },
+ {
+  "th": "ปรบมือ",
+  "rom": "bpròp meu",
+  "zh": "拍手；鼓掌",
+  "explain": "ปรบ（拍）＋ มือ（手）。請大家給某人掌聲：ขอเสียงปรบมือให้＋人。",
+  "examples": [
+   {
+    "th": "ทุกคนลุกขึ้นปรบมือให้นักร้อง",
+    "rom": "túk kon lúk kêun bpròp meu hâi nák róng",
+    "zh": "大家站起來為歌手鼓掌。"
+   },
+   {
+    "th": "ขอเสียงปรบมือให้ผู้ชนะหน่อยค่ะ",
+    "rom": "kŏr sĭiang bpròp meu hâi pôo chá-ná nòi kâ",
+    "zh": "請給優勝者一點掌聲。"
+   }
+  ]
+ },
+ {
+  "th": "ของแท้",
+  "rom": "kŏng táe",
+  "zh": "真貨；貨真價實",
+  "explain": "ของ（東西）＋ แท้（真正的）。相反詞是 ของปลอม（kŏng bplom）假貨。",
+  "examples": [
+   {
+    "th": "ร้านนี้ขายแต่ของแท้ ไม่มีของปลอม",
+    "rom": "ráan née kăai dtàe kŏng táe mâi mee kŏng bplom",
+    "zh": "這家店只賣真貨，沒有假貨。"
+   },
+   {
+    "th": "ส้มตำร้านนี้เผ็ดมาก ของแท้เลย",
+    "rom": "sôm dtam ráan née pèt mâak kŏng táe loiie",
+    "zh": "這家的涼拌青木瓜很辣，真的道地。"
+   }
+  ]
+ },
+ {
+  "th": "ข้อ",
+  "rom": "kôr",
+  "zh": "題；（題目的量詞）",
+  "explain": "第一題是 ข้อแรก（kôr râek），最後一題是 ข้อสุดท้าย（kôr sùt táai）。",
+  "examples": [
+   {
+    "th": "ข้อนี้ตอบอะไรดี",
+    "rom": "kôr née dtòp à-rai dee",
+    "zh": "這題該答什麼好？"
+   },
+   {
+    "th": "ฉันทำข้อสุดท้ายไม่ทัน",
+    "rom": "chăn tam kôr sùt táai mâi tan",
+    "zh": "我最後一題來不及寫。"
+   }
+  ]
+ },
+ {
+  "th": "มองเห็น",
+  "rom": "mong hĕn",
+  "zh": "看見；看得到",
+  "explain": "มอง（看）＋ เห็น（看見）。看不見是 มองไม่เห็น（mong mâi hĕn）。",
+  "examples": [
+   {
+    "th": "จากห้องนี้มองเห็นทะเลด้วย",
+    "rom": "jàak hông née mong hĕn tá-lay dûuay",
+    "zh": "從這個房間還看得到海。"
+   },
+   {
+    "th": "ครูมองเห็นความพยายามของนักเรียนทุกคน",
+    "rom": "kroo mong hĕn kwaam pá-yaa-yaam kŏng nák riian túk kon",
+    "zh": "老師看見每個學生的努力。"
+   }
+  ]
+ },
+ {
+  "th": "คะแนน",
+  "rom": "ká-naen",
+  "zh": "分數",
+  "explain": "滿分是 คะแนนเต็ม（ká-naen dtem）。",
+  "examples": [
+   {
+    "th": "สอบครั้งนี้ฉันได้แปดสิบคะแนน",
+    "rom": "sòp kráng née chăn dâai bpàet sìp ká-naen",
+    "zh": "這次考試我拿了八十分。"
+   },
+   {
+    "th": "ทีมเราชนะสองคะแนน",
+    "rom": "teem rao chá-ná sŏng ká-naen",
+    "zh": "我們隊贏了兩分。"
+   }
+  ]
+ },
+ {
+  "th": "ทางวิชาการ",
+  "rom": "taang wí-chaa gaan",
+  "zh": "學科方面的；學術上的",
+  "explain": "ทาง（方面）＋ วิชาการ（學科、學術）。",
+  "examples": [
+   {
+    "th": "เด็กคนนี้เก่งทั้งทางวิชาการและทางกีฬา",
+    "rom": "dèk kon née gèng táng taang wí-chaa gaan láe taang gee-laa",
+    "zh": "這孩子學科和運動都很強。"
+   },
+   {
+    "th": "โรงเรียนนี้มีชื่อเสียงทางวิชาการ",
+    "rom": "rohng riian née mee chêu sĭiang taang wí-chaa gaan",
+    "zh": "這所學校以學科表現出名。"
+   }
+  ]
+ },
+ {
+  "th": "พัฒนา",
+  "rom": "pát-tá-naa",
+  "zh": "進步；發展",
+  "explain": "變得更好常接 ขึ้น：พัฒนาขึ้น。名詞是 การพัฒนา（gaan pát-tá-naa）。",
+  "examples": [
+   {
+    "th": "ภาษาไทยของเธอพัฒนาขึ้นมาก",
+    "rom": "paa-săa tai kŏng ter pát-tá-naa kêun mâak",
+    "zh": "你的泰文進步很多。"
+   },
+   {
+    "th": "เราต้องพัฒนาตัวเองทุกวัน",
+    "rom": "rao dtông pát-tá-naa dtuua eng túk wan",
+    "zh": "我們每天都要提升自己。"
+   }
+  ]
+ },
+ {
+  "th": "ผลการสอบ",
+  "rom": "pŏn gaan sòp",
+  "zh": "考試成績；考試結果",
+  "explain": "ผล（結果）＋ การสอบ（考試）。成績公布用 ออก：ผลการสอบออกแล้ว。",
+  "examples": [
+   {
+    "th": "ผลการสอบจะออกวันศุกร์นี้",
+    "rom": "pŏn gaan sòp jà òk wan sùk née",
+    "zh": "考試成績這個星期五公布。"
+   },
+   {
+    "th": "ฉันยังไม่กล้าดูผลการสอบเลย",
+    "rom": "chăn yang mâi glâa doo pŏn gaan sòp loiie",
+    "zh": "我還不敢看考試成績。"
+   }
+  ]
+ },
+ {
+  "th": "ลำดับ",
+  "rom": "lam-dàp",
+  "zh": "名次；順序",
+  "explain": "ลำดับที่＋數字：第…名。",
+  "examples": [
+   {
+    "th": "ทีมไทยอยู่ลำดับที่หนึ่งของกลุ่ม",
+    "rom": "teem tai yòo lam-dàp têe nèung kŏng glùm",
+    "zh": "泰國隊是小組第一名。"
+   },
+   {
+    "th": "กรุณาเรียงชื่อตามลำดับ",
+    "rom": "gà-rú-naa riiang chêu dtaam lam-dàp",
+    "zh": "請按照順序排列名字。"
+   }
+  ]
+ },
+ {
+  "th": "ค้นพบ",
+  "rom": "kón póp",
+  "zh": "發現；找到",
+  "explain": "ค้น（尋找）＋ พบ（找到、遇見）。ค้นพบตัวเอง 是找到自己，知道自己喜歡什麼、擅長什麼。",
+  "examples": [
+   {
+    "th": "เขาเพิ่งค้นพบว่าตัวเองชอบทำอาหาร",
+    "rom": "kăo pêrng kón póp wâa dtuua eng chôp tam aa-hăan",
+    "zh": "他最近才發現自己喜歡做菜。"
+   },
+   {
+    "th": "การเดินทางคนเดียวทำให้ฉันค้นพบตัวเอง",
+    "rom": "gaan dern taang kon diieow tam hâi chăn kón póp dtuua eng",
+    "zh": "一個人旅行讓我找到了自己。"
+   }
+  ]
+ },
+ {
+  "th": "ใช้ชีวิต",
+  "rom": "chái chee-wít",
+  "zh": "過生活",
+  "explain": "ใช้（使用）＋ ชีวิต（生命、生活）。",
+  "examples": [
+   {
+    "th": "เขาใช้ชีวิตอยู่ที่เชียงใหม่มาสิบปีแล้ว",
+    "rom": "kăo chái chee-wít yòo têe chiiang-mài maa sìp bpee láew",
+    "zh": "他在清邁生活十年了。"
+   },
+   {
+    "th": "หลังเกษียณ พ่อใช้ชีวิตแบบเรียบง่าย",
+    "rom": "lăng gà-sĭian pôr chái chee-wít bàep rîiap ngâai",
+    "zh": "退休後，爸爸過著簡單的生活。"
+   }
+  ]
+ },
+ {
+  "th": "อนาคต",
+  "rom": "à-naa-kót",
+  "zh": "未來",
+  "explain": "過去是 อดีต（à-dèet），現在是 ปัจจุบัน（bpàt-jù-ban）。",
+  "examples": [
+   {
+    "th": "ในอนาคตเธออยากทำงานอะไร",
+    "rom": "nai à-naa-kót ter yàak tam ngaan à-rai",
+    "zh": "你未來想做什麼工作？"
+   },
+   {
+    "th": "พ่อแม่เก็บเงินเพื่ออนาคตของลูก",
+    "rom": "pôr mâe gèp ngern pêuua à-naa-kót kŏng lôok",
+    "zh": "爸媽為了孩子的未來存錢。"
    }
   ]
  }
