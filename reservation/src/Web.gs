@@ -166,7 +166,10 @@ function emailFromNote_(note) {
 // ---------- 可預約時段 ----------
 
 function busyIntervals_(fromDate, toDate) {
-  return getCal_().getEvents(fromDate, toDate).map(function (ev) {
+  // Google 日曆會自動把聯絡人的生日加進預設行事曆（全天活動），不算老師沒空，略過
+  return getCal_().getEvents(fromDate, toDate).filter(function (ev) {
+    try { return ev.getEventType() !== CalendarApp.EventType.BIRTHDAY; } catch (e) { return true; }
+  }).map(function (ev) {
     return { start: toLocalStr_(ev.getStartTime()), end: toLocalStr_(ev.getEndTime()), allDay: ev.isAllDayEvent() };
   });
 }
