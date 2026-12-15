@@ -204,8 +204,12 @@ function bustCaches_() {
 
 /** 取快取（JSON＋gzip＋base64，單筆上限 100KB）；沒有或 force 時重算並寫回。compute 回傳 null 時不快取。 */
 function cached_(key, ttlSec, force, compute) {
+  return cachedRaw_(cacheGen_() + ':' + key, ttlSec, force, compute);
+}
+
+/** 同 cached_，但 key 不帶世代號：bustCaches_ 不會清掉，要自己 remove（學生記錄表快取用，見 Record.gs readRecordCached_） */
+function cachedRaw_(k, ttlSec, force, compute) {
   const c = CacheService.getScriptCache();
-  const k = cacheGen_() + ':' + key;
   if (!force) {
     try {
       const hit = c.get(k);
@@ -237,7 +241,7 @@ function getStudentInfo(token) {
   if (token && !s) return { mode: 'invalid' };
   const v = { mode: s ? 'known' : 'generic', name: s ? s.name : '', lessons: null, upcoming: [] };
   if (s) {
-    const rec = s['課程記錄表'] ? cached_('rec:' + s.token, 300, false, function () { return readRecordBundle_(s['課程記錄表']); }) : null;
+    const rec = s['課程記錄表'] ? readRecordCached_(s['課程記錄表']) : null;
     v.courses = s.courses;
     v.platform = String(s.display || '').trim() !== ''; // 學生表有填「平台顯示名稱」＝在 AmazingTalker 預約，學生頁只顯示課程與作業
     v.homework = homeworkOf_(s.name);
@@ -666,12 +670,12 @@ function adminSetRecording(name, on) {
  * 待補錄影：需要錄影的學生裡，開始錄影那天以後、已經上完但「影片連結」還空白的課（舊→新）。
  * 只打開需要錄影的學生的記錄表。沒綁記錄表、或記錄表沒有「影片連結」欄的學生放在 problems，讓老師知道要處理。
  */
-function adminGetPendingVideos() {
+function adminGetPendingVideos(force) {
   const items = [], problems = [];
   readStudents_().forEach(function (s) {
     if (!s.recording) return;
     if (!s['課程記錄表']) { problems.push({ name: s.name, reason: '尚未綁定課程記錄表' }); return; }
-    const rec = readRecordBundle_(s['課程記錄表']);
+    const rec = readRecordCached_(s['課程記錄表'], !!force);
     if (!rec) { problems.push({ name: s.name, reason: '記錄表打不開' }); return; }
     if (!rec.hasVideoCol) { problems.push({ name: s.name, reason: '記錄表「上課記錄」分頁沒有「影片連結」欄' }); return; }
     rec.videos.forEach(function (v) {
@@ -700,17 +704,20 @@ function adminSetVideoLink(name, start, url) {
  * 用途：新綁定記錄表時，老師之前手寫在裡面的課也能在老師頁看到、取消。
  * 每位學生要開一次記錄表，所以只在老師頁進入「上課與預約」時才讀取。
  */
-function adminGetRecordSessions() {
-  return recordOnlySessions_(toLocalStr_(new Date()));
+function adminGetRecordSessions(force) {
+  return recordOnlySessions_(toLocalStr_(new Date()), force ? 'refresh' : 'cache');
 }
 
-/** 各學生記錄表中結束時間在 fromStr 之後、而且不在預約表（待確認／已確認）的課（老師頁與每日 LINE 推播共用） */
-function recordOnlySessions_(nowStr) {
+/**
+ * 各學生記錄表中結束時間在 fromStr 之後、而且不在預約表（待確認／已確認）的課（老師頁與每日 LINE 推播共用）。
+ * mode：省略＝每份記錄表都重開（LINE 推播要最新的）；'cache'＝用記錄表快取（老師頁）；'refresh'＝重開並更新快取（老師按「重新整理」）
+ */
+function recordOnlySessions_(nowStr, mode) {
   const bookings = readBookings_();
   const out = [];
   readStudents_().forEach(function (s) {
     if (!s['課程記錄表']) return;
-    const rec = readRecordBundle_(s['課程記錄表']);
+    const rec = mode ? readRecordCached_(s['課程記錄表'], mode === 'refresh') : readRecordBundle_(s['課程記錄表']);
     if (!rec) return;
     const known = {};
     bookings.forEach(function (b) {

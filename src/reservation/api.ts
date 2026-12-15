@@ -44,10 +44,12 @@ interface Api {
   adminSetDisplay(name: string, display: string): Promise<boolean>
   adminImportPlatformStudents(): Promise<{ added: string[]; linked: string[] }>
   adminSetCourses(name: string, courses: string[]): Promise<boolean>
-  adminGetRecordSessions(): Promise<RecSession[]>
+  /** force＝略過後端的記錄表快取，每份記錄表重開（老師按「重新整理」） */
+  adminGetRecordSessions(force?: boolean): Promise<RecSession[]>
   adminCancelRecordLesson(name: string, start: string): Promise<boolean>
   adminSetRecording(name: string, on: boolean): Promise<boolean>
-  adminGetPendingVideos(): Promise<PendingVideos>
+  /** force＝略過後端的記錄表快取 */
+  adminGetPendingVideos(force?: boolean): Promise<PendingVideos>
   adminSetVideoLink(name: string, start: string, url: string): Promise<string>
 }
 
@@ -112,11 +114,11 @@ const real: Api = {
   adminSetDisplay: (n, d) => call('adminSetDisplay', [n, d]),
   adminImportPlatformStudents: () => call('adminImportPlatformStudents', []),
   adminSetCourses: (n, c) => call('adminSetCourses', [n, c]),
-  adminGetRecordSessions: () => call('adminGetRecordSessions', []),
+  adminGetRecordSessions: f => call('adminGetRecordSessions', [!!f]),
   adminGetHomework: () => call('adminGetHomework', []),
   adminCancelRecordLesson: (n, s) => call('adminCancelRecordLesson', [n, s]),
   adminSetRecording: (n, on) => call('adminSetRecording', [n, on]),
-  adminGetPendingVideos: () => call('adminGetPendingVideos', []),
+  adminGetPendingVideos: f => call('adminGetPendingVideos', [!!f]),
   adminSetVideoLink: (n, s, u) => call('adminSetVideoLink', [n, s, u]),
 }
 

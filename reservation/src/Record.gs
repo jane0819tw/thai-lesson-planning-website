@@ -221,6 +221,35 @@ function readRecordBundle_(recordUrl) {
   } catch (e) { return null; }
 }
 
+/**
+ * 記錄表快取：每份記錄表各自一筆（key＝試算表 ID），10 分鐘。開別人的試算表一次要 1～3 秒，
+ * 老師頁切「上課與預約」「待補錄影」、學生頁都靠這個加速。
+ * 系統寫入記錄表（writeBookingToRecord_、clearBookingFromRecord_、writeVideoToRecord_）會清掉那一份的快取；
+ * 老師直接在試算表手改的，最多 10 分鐘後才看得到，或在老師頁按「重新整理」（force）。
+ */
+const RECORD_CACHE_SEC_ = 600;
+function recordCacheKey_(recordUrl) { return 'recb:' + (recordId_(recordUrl) || String(recordUrl).trim()); }
+function readRecordCached_(recordUrl, force) {
+  return cachedRaw_(recordCacheKey_(recordUrl), RECORD_CACHE_SEC_, !!force, function () { return readRecordBundle_(recordUrl); });
+}
+/** 會改記錄表的動作：前後都清快取（寫入途中有人讀到舊的、又寫回快取也沒關係） */
+function withRecordWrite_(recordUrl, f) {
+  bustRecordCache_(recordUrl);
+  try { return f(); } finally { bustRecordCache_(recordUrl); }
+}
+function writeBookingToRecord_(recordUrl, startStr, minutes, joinUrl) {
+  return withRecordWrite_(recordUrl, function () { return writeBookingToRecordImpl_(recordUrl, startStr, minutes, joinUrl); });
+}
+function clearBookingFromRecord_(recordUrl, startStr, minutes, joinUrl) {
+  return withRecordWrite_(recordUrl, function () { return clearBookingFromRecordImpl_(recordUrl, startStr, minutes, joinUrl); });
+}
+function writeVideoToRecord_(recordUrl, startStr, url) {
+  return withRecordWrite_(recordUrl, function () { return writeVideoToRecordImpl_(recordUrl, startStr, url); });
+}
+function bustRecordCache_(recordUrl) {
+  try { CacheService.getScriptCache().remove(recordCacheKey_(recordUrl)); } catch (e) { /* 快取壞了也不影響功能 */ }
+}
+
 /** 剩餘堂數摘要；打不開或格式不符回傳 null */
 function readLessonSummary_(recordUrl) {
   const b = readRecordBundle_(recordUrl);
@@ -241,7 +270,7 @@ function readRecordEmail_(recordUrl) {
  * 連續的 25 分鐘課共用同一個 Zoom：連結已經出現在別列時，這一列只填日期、不重複填連結（和老師手寫的習慣一致）。
  * @return {string} 結果說明（寫入第幾堂／原因）
  */
-function writeBookingToRecord_(recordUrl, startStr, minutes, joinUrl) {
+function writeBookingToRecordImpl_(recordUrl, startStr, minutes, joinUrl) {
   const ss = openRecord_(recordUrl);
   const sh = tabOf_(ss, RECORD_TABS_.lessons);
   if (!sh) throw new Error('記錄表找不到「上課記錄」分頁');
@@ -267,7 +296,7 @@ function writeBookingToRecord_(recordUrl, startStr, minutes, joinUrl) {
  * 取消／拒絕時：把當初寫進記錄表的那一堂清空（只清「上課日期」與「會議連結」兩格），剩餘堂數會自動加回來。
  * @return {string} 結果說明
  */
-function clearBookingFromRecord_(recordUrl, startStr, minutes, joinUrl) {
+function clearBookingFromRecordImpl_(recordUrl, startStr, minutes, joinUrl) {
   const ss = openRecord_(recordUrl);
   const sh = tabOf_(ss, RECORD_TABS_.lessons);
   if (!sh) throw new Error('記錄表找不到「上課記錄」分頁');
@@ -286,7 +315,7 @@ function clearBookingFromRecord_(recordUrl, startStr, minutes, joinUrl) {
  * 把課後錄影連結填進「影片連結」欄：找開始時間相同的那一堂（連續的課只填第一堂，和會議連結的習慣一致）。
  * url 空白＝清除。@return {string} 結果說明
  */
-function writeVideoToRecord_(recordUrl, startStr, url) {
+function writeVideoToRecordImpl_(recordUrl, startStr, url) {
   const ss = openRecord_(recordUrl);
   const sh = tabOf_(ss, RECORD_TABS_.lessons);
   if (!sh) throw new Error('記錄表找不到「上課記錄」分頁');

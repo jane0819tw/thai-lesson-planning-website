@@ -99,6 +99,9 @@
 .mgr-busy { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.25); padding: 16px; opacity: 0; animation: mgr-in 0s .3s forwards; }
 .mgr-busy > div { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0,0,0,.25); max-width: 420px; }
 .mgr-busy i { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: mgr-spin .7s linear infinite; }
+/* 背景重新載入中（不擋操作） */
+.mgr-sync { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 13px; color: var(--muted, inherit); box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.mgr-sync i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: mgr-spin .7s linear infinite; }
 @keyframes mgr-in { to { opacity: 1; } }
 @keyframes mgr-spin { to { transform: rotate(360deg); } }
 .mgr-newbar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; display: flex; gap: 12px; align-items: center; max-width: calc(100% - 32px); padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--accent); box-shadow: 0 6px 20px rgba(0,0,0,.2); }

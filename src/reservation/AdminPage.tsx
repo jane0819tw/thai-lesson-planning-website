@@ -51,6 +51,7 @@ export default function AdminPage() {
   const [months, setMonths] = useState<Record<string, Month>>({})
   const monthsRef = useRef(months); monthsRef.current = months
   const [moKey, setMoKey] = useState('')
+  const moKeyRef = useRef(moKey); moKeyRef.current = moKey
   const mo = months[moKey] ?? null
   const [moErr, setMoErr] = useState('')
   const [sec, setSec] = useState<Sec>(secGet)
@@ -64,6 +65,10 @@ export default function AdminPage() {
   const [cwTodo, setCwTodo] = useState<number | null>(null)
   const cwLoading = useRef(false)
   const pvLoading = useRef(false)
+  const pvForce = useRef(false) // 「待補錄影」按重新整理：後端略過記錄表快取
+  // 動作完成後在背景重新載入（不蓋遮罩）：syncing＞0 時右下角顯示「更新畫面中」；reloadSeq 讓較舊的重新載入不會蓋掉較新的
+  const [syncing, setSyncing] = useState(0)
+  const reloadSeq = useRef(0)
   const [newBar, setNewBar] = useState('')
   const [busy, setBusy] = useState({ n: 0, text: '' })
   const seen = useRef<Set<string> | null>(null)
@@ -155,7 +160,8 @@ export default function AdminPage() {
   useEffect(() => {
     if (!st || !wk || pv || pvLoading.current) return
     pvLoading.current = true
-    api.adminGetPendingVideos().then(setPv).catch(e => { if (sec === 'videos') flash(false, (e as Error).message) }).finally(() => { pvLoading.current = false })
+    const force = pvForce.current; pvForce.current = false
+    api.adminGetPendingVideos(force).then(setPv).catch(e => { if (sec === 'videos') flash(false, (e as Error).message) }).finally(() => { pvLoading.current = false })
   }, [st, wk, pv, api]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // 進入「上課與預約」時才讀各學生的記錄表（每位要開一次檔，比較慢）
@@ -189,25 +195,39 @@ export default function AdminPage() {
     return () => { clearInterval(timer); document.removeEventListener('click', ask); window.removeEventListener('focus', focus) }
   }, [st !== null, api]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const act = async <T,>(label: string, f: () => Promise<T>, okText: string | ((r: T) => string), keepWeek = false) => {
+  /** 動作中蓋遮罩；成功後先顯示結果（patch：先在畫面上改好，例如把確認的預約從待確認拿掉），再在背景重新載入 */
+  const act = async <T,>(label: string, f: () => Promise<T>, okText: string | ((r: T) => string), keepWeek = false, patch?: (s: AdminState) => AdminState) => {
+    let res: T
+    try { res = await run(label, f) } catch (e) { flash(false, (e as Error).message); return }
+    const ok = typeof okText === 'function' ? okText(res) : okText
+    if (patch) setSt(s => (s ? patch(s) : s))
+    flash(true, ok)
+    // 動作已經成功；之後重新載入失敗只是畫面沒更新，不要講成動作失敗
+    const seq = ++reloadSeq.current
+    const monday = wk?.monday ?? '', month = mo?.month ?? '', hadRec = !!rec
+    setSyncing(n => n + 1)
     try {
-      const res = await run(label, f)
-      const ok = typeof okText === 'function' ? okText(res) : okText
-      // 動作已經成功；之後重新載入失敗只是畫面沒更新，不要講成動作失敗
-      try {
-        await run('重新載入中…', async () => {
-          // 一個一個讀：同時送好幾個請求比較容易遇到 Google 的 404 錯誤頁
-          const s = await api.adminGetState()
-          const w = keepWeek ? wk : await api.adminGetWeek(wk?.monday ?? '')
-          const m = mo && !keepWeek ? await api.adminGetMonth(mo.month + '-01') : null
-          const r = rec ? await api.adminGetRecordSessions() : null
-          setSt(s); setWk(w); if (r) setRec(r)
-          if (!keepWeek) setMonths(m ? { [m.month]: m } : {}) // 其他月份的快取可能過時，丟掉
-        })
-        flash(true, ok)
-      } catch (e) { flash(false, `${ok}，但重新載入畫面失敗，請重新整理頁面。（${(e as Error).message}）`) }
-    } catch (e) { flash(false, (e as Error).message) }
+      // 一個一個讀：同時送好幾個請求比較容易遇到 Google 的 404 錯誤頁
+      const s = await api.adminGetState()
+      const w = keepWeek ? null : await api.adminGetWeek(monday)
+      const m = month && !keepWeek ? await api.adminGetMonth(month + '-01') : null
+      const r = hadRec ? await api.adminGetRecordSessions() : null // 後端有記錄表快取，只有這次改到的學生會重開
+      if (seq !== reloadSeq.current) return // 這段時間又做了別的動作：交給較新的那次重新載入
+      setSt(s)
+      if (w) setWk(c => (!c || c.monday === w.monday ? w : c)) // 等待中換到別週了就不蓋掉
+      if (r) setRec(r)
+      if (!keepWeek) setMonths(c => { // 其他月份的快取可能過時，丟掉（但保留現在正在看的那個月）
+        const cur = moKeyRef.current
+        return { ...(cur && c[cur] ? { [cur]: c[cur] } : {}), ...(m ? { [m.month]: m } : {}) }
+      })
+    } catch (e) {
+      if (seq === reloadSeq.current) flash(false, `${ok}，但重新載入畫面失敗，請重新整理頁面。（${(e as Error).message}）`)
+    } finally { setSyncing(n => n - 1) }
   }
+  /** 改預約狀態：先在畫面上改好，不用等重新載入 */
+  const statusPatch = (id: string, v: string) => (s: AdminState): AdminState =>
+    ({ ...s, pending: s.pending.filter(p => p.id !== id), bookings: s.bookings.map(b => (b.id === id ? { ...b, status: v } : b)) })
+
 
   const saveVideo = async (it: PendingVideo, url: string) => {
     try {
@@ -290,10 +310,14 @@ export default function AdminPage() {
         <div className="mgr-content">
           {sec === 'upcoming' && (
             <UpcomingAdmin bookings={st.bookings} rec={rec} students={st.students} tz={tz} now={now}
-              onStatus={(id, v) => act('處理中…', () => api.adminSetStatus(id, v), v === '已取消' ? '已取消這堂課' : `已更新為${v}`)}
+              onStatus={(id, v) => act('處理中…', () => api.adminSetStatus(id, v), v === '已取消' ? '已取消這堂課' : `已更新為${v}`, false, statusPatch(id, v))}
               onCancelRec={(name, start) => act('清除記錄表中…', () => api.adminCancelRecordLesson(name, start), '已從記錄表取消這堂課')}
               onRefresh={async () => {
-                try { const s = await run('重新載入中…', () => api.adminGetState()); setSt(s); if (!dirty) setDraft(buildDraft(s.rules)); setRec(null) } catch (e) { flash(false, (e as Error).message) }
+                // 重新整理＝重開每份記錄表（老師可能直接在試算表改過，後端快取還是舊的）
+                try {
+                  const [s, r] = await run('重新載入中（重新讀取每位學生的記錄表）…', async () => [await api.adminGetState(), await api.adminGetRecordSessions(true)] as const)
+                  setSt(s); if (!dirty) setDraft(buildDraft(s.rules)); setRec(r)
+                } catch (e) { flash(false, (e as Error).message) }
               }} />
           )}
 
@@ -351,8 +375,8 @@ export default function AdminPage() {
                 <div className="bk-item" key={p.id}>
                   <div>{p.name}　{T(p.start)}（{p.length} 分）<div className="bk-muted">{p.note}</div></div>
                   <div className="bk-row">
-                    <button className="primary" onClick={() => act('處理預約中（建立 Zoom、寫入記錄表、更新行事曆），約需數秒…', () => api.adminSetStatus(p.id, '已確認'), '已確認')}>確認</button>
-                    <button className="danger" onClick={() => act('處理預約中…', () => api.adminSetStatus(p.id, '已拒絕'), '已拒絕')}>拒絕</button>
+                    <button className="primary" onClick={() => act('處理預約中（建立 Zoom、寫入記錄表、更新行事曆），約需數秒…', () => api.adminSetStatus(p.id, '已確認'), `已確認 ${p.name} 的預約`, false, statusPatch(p.id, '已確認'))}>確認</button>
+                    <button className="danger" onClick={() => act('處理預約中…', () => api.adminSetStatus(p.id, '已拒絕'), `已拒絕 ${p.name} 的預約`, false, statusPatch(p.id, '已拒絕'))}>拒絕</button>
                   </div>
                 </div>
               )) : <p className="bk-muted">目前沒有待確認的預約。</p>}
@@ -362,7 +386,7 @@ export default function AdminPage() {
 
           {sec === 'trial' && (
             <TrialAdmin bookings={st.bookings} tz={tz} onBook={bookTrial}
-              onCancel={id => act('取消體驗課中…', () => api.adminSetStatus(id, '已取消'), '已取消體驗課')} />
+              onCancel={id => act('取消體驗課中…', () => api.adminSetStatus(id, '已取消'), '已取消體驗課', false, statusPatch(id, '已取消'))} />
           )}
 
           {sec === 'issues' && (
@@ -390,7 +414,7 @@ export default function AdminPage() {
             <div className="bk-card">
               <div className="bk-row between">
                 <h2 style={{ margin: 0 }}>待補錄影</h2>
-                <button onClick={() => setPv(null)}>重新整理</button>
+                <button onClick={() => { pvForce.current = true; setPv(null) }}>重新整理</button>
               </div>
               <p className="bk-muted">有勾「需要課後錄影」的學生，上完課但記錄表「影片連結」還空白的課（從勾選那天起算）。連續的課算一支影片。貼上連結按儲存，會寫進學生記錄表那一堂，學生在「我的課程與作業」就看得到。</p>
               {!pv ? <p className="bk-muted">載入中…（要打開需錄影學生的記錄表，約需數秒）</p>
@@ -524,6 +548,7 @@ export default function AdminPage() {
         </div>
       )}
       {busy.n > 0 && <Busy text={busy.text} />}
+      {syncing > 0 && busy.n === 0 && <div className="mgr-sync"><i />更新畫面中…</div>}
     </div>
   )
 }

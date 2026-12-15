@@ -109,6 +109,8 @@ AmazingTalker 通知信 ─▶ Gmail 標籤 ─▶ Apps Script（每 10 分鐘 s
 - 已上堂數：「上課記錄」中第幾堂 ≥ 1 且「上課日期」有填的列數。
 - 剩餘＝已購 − 已上。記錄表打不開或格式不符 → 回傳 null，學生頁不顯示課程卡，其他功能不受影響。
 - 寫入格式：`2026/09/29 20:30-21:30`。
+- 快取（`readRecordCached_`）：每份記錄表各快取 10 分鐘（key＝試算表 ID，不受 `bustCaches_` 影響），學生頁、老師頁「上課與預約」「待補錄影」都用它。系統寫入記錄表（`writeBookingToRecord_`／`clearBookingFromRecord_`／`writeVideoToRecord_`）前後會清掉那一份；老師直接在試算表手改的，最多 10 分鐘後才看到，或在老師頁按「重新整理」（`force`）。學生取消、每日 LINE 推播仍每次重開，不用快取。
+- 老師頁的動作（確認、拒絕、取消…）成功後先顯示結果、更新畫面，再在背景重新載入（右下角「更新畫面中…」），不再蓋遮罩等重新載入。
 
 ### H. Zoom 整合（`Zoom.gs`）
 Server-to-Server OAuth，token 以 CacheService 快取約 50 分鐘。會議類型 2（排定），可在開始前加入、無等候室，時長＝實際上課長度。`testZoom()` 可手動驗證設定。
