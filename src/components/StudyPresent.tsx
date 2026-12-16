@@ -195,10 +195,11 @@ function PresentView({ doc }: { doc: StudyDoc }) {
             {rep && <span className="srep">重複第 {visible.indexOf(firstOf[k]) + 1} 句</span>}
           </div>
           {!showSeg ? <>
-            <p className="th spt-th">{notesOn ? L.words.map((w, j) => {
+            {/* 一個字不拆到兩行（瀏覽器不認得的外來語，如 บีทาเก้น，會被切在音節中間）；只在字與字之間換行 */}
+            <p className="th spt-th">{L.words.length ? L.words.map((w, j) => {
               // 字後面的空格放在底色外面
               const t = w.th.trimEnd()
-              return <span key={j}><span {...wordProps(j, 'sw')}>{t}</span>{w.th.slice(t.length)}</span>
+              return <span key={j}>{j > 0 && <wbr />}<span {...(notesOn ? wordProps(j, 'sw') : { className: 'sw' })}>{t}</span>{w.th.slice(t.length)}</span>
             }) : L.th}</p>
             {showRom && rom && <p className="spt-rom"><Rom text={rom} /></p>}
           </> : (
