@@ -11,7 +11,7 @@ const ADMIN_API_ = {
   adminSetStatus: adminSetStatus, adminCreateStudent: adminCreateStudent, adminRenewLink: adminRenewLink, adminSetRecord: adminSetRecord, adminSetDisplay: adminSetDisplay, adminImportPlatformStudents: adminImportPlatformStudents, adminDeleteStudent: adminDeleteStudent, adminSetCourses: adminSetCourses,
   adminGetRecordSessions: adminGetRecordSessions, adminCancelRecordLesson: adminCancelRecordLesson, adminGetHomework: adminGetHomework,
   adminSetRecording: adminSetRecording, adminGetPendingVideos: adminGetPendingVideos, adminSetVideoLink: adminSetVideoLink,
-  adminDismissNote: adminDismissNote, adminRetryRecord: adminRetryRecord, adminBookTrial: adminBookTrial,
+  adminDismissNote: adminDismissNote, adminRetryRecord: adminRetryRecord, adminBookTrial: adminBookTrial, adminBookFor: adminBookFor,
   adminGetClassWork: adminGetClassWork, adminReplyClassWork: adminReplyClassWork, adminCommentClassWork: adminCommentClassWork, adminSetClass: adminSetClass,
 };
 
