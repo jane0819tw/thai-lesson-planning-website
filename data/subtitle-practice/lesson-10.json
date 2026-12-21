@@ -1,0 +1,36 @@
+{
+  "lesson": 10,
+  "title": "泰劇《พิษรัก Poisonous Love》片段",
+  "note": "老師用：泰文照影片畫面上的字幕。不想讓學生打的句子加 \"skip\": true。text 是學生頁的整句字幕；zh 只給老師批改參考，學生頁不顯示（學生自己翻）。n 跨影片連續編號，學生交過作業後不要改。mask 是關掉「字幕」時要遮住的範圍（影片框的百分比：[上緣, 下緣]）。",
+  "clips": [
+    {
+      "title": "照顧自己",
+      "videoId": "O-9-ETTbW8E",
+      "source": {
+        "title": "斷句拼讀練習-L10",
+        "channel": "THAISKR 泰時刻",
+        "url": "https://www.youtube.com/watch?v=O-9-ETTbW8E",
+        "original": "泰劇《พิษรัก Poisonous Love》第 4 集（North Star Entertainment）"
+      },
+      "mask": [
+        [69, 100]
+      ],
+      "lines": [
+        {
+          "n": 1,
+          "start": 0,
+          "end": 1.95,
+          "text": "ฉันดูแลตัวเองได้ค่ะ",
+          "zh": "我可以照顧自己。"
+        },
+        {
+          "n": 2,
+          "start": 1.95,
+          "end": 3.3,
+          "text": "ขำอะไรของคุณ",
+          "zh": "你在笑什麼啊？"
+        }
+      ]
+    }
+  ]
+}

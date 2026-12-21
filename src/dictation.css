@@ -136,3 +136,9 @@
 .sw-spin.sm { width: 14px; height: 14px; border-width: 2px; }
 @keyframes sw-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .sw-spin { animation-duration: 2s; } }
+/* 字幕聽打：一課多支影片、直式影片、遮住燒在畫面上的字幕 */
+.sw-clip-h { margin: 10px 0 0; font-size: 1rem; }
+.sw-clip-h:first-child { margin-top: 0; }
+.sw-src { display: block; }
+.sw-mask { position: absolute; left: 0; right: 0; background: #111; pointer-events: none; }
+.vc-frame.sw-portrait { aspect-ratio: 9 / 16; width: min(100%, calc(62vh * 9 / 16)); margin: 0 auto; }

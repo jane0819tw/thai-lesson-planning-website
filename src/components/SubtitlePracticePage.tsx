@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { getRepository } from '../data/repository'
 import type { Lesson } from '../types'
@@ -186,7 +186,9 @@ function Work({ prac, token, view, onView, submit, saveDraft, comment }: {
                 </div>
               )}
               {prac.lines.map((l, i) => (narrow && i !== active) ? null : (
-                <div className={`sw-line${i === active ? ' act' : ''}`} key={l.n} onFocusCapture={() => setActive(i)}
+                <Fragment key={l.n}>
+                {prac.clips.length > 1 && (narrow || i === 0 || prac.lines[i - 1].clip !== l.clip) && <h3 className="sw-clip-h">🎬 影片 {l.clip + 1}／{prac.clips.length}　{prac.clips[l.clip].title}</h3>}
+                <div className={`sw-line${i === active ? ' act' : ''}`} onFocusCapture={() => setActive(i)}
                   onTouchStart={narrow ? e => { touchX.current = e.touches[0].clientX } : undefined}
                   onTouchEnd={narrow ? e => {
                     const x0 = touchX.current; touchX.current = null
@@ -212,6 +214,7 @@ function Work({ prac, token, view, onView, submit, saveDraft, comment }: {
                     </div>
                   )}
                 </div>
+                </Fragment>
               ))}
             </div>
           </div>
@@ -244,7 +247,7 @@ function Work({ prac, token, view, onView, submit, saveDraft, comment }: {
       ) : (
         <>
           <p className="hw-sent">✅ 已送出{view.mine && `（${fmt(view.mine.updated || view.mine.time)}）`}　<button className="gbtn" onClick={() => setEditing(true)}>修改我的作業</button></p>
-          <details className="sw-replay"><summary>🎬 再看一次影片</summary><div className="vc-layout"><ClipPlayer prac={prac} active={0} full /></div></details>
+          <details className="sw-replay"><summary>🎬 再看一次影片</summary>{prac.clips.map((c, i) => <div className="vc-layout" key={c.videoId}><ClipPlayer prac={prac} active={prac.lines.findIndex(l => l.clip === i)} full /></div>)}</details>
         </>
       )}
 
@@ -259,8 +262,12 @@ function Work({ prac, token, view, onView, submit, saveDraft, comment }: {
         )}
       </section>
       <p className="vc-src small muted">
-        影片來源：{prac.source.channel}・{prac.source.title}<br />
-        <a href={prac.source.url} target="_blank" rel="noopener noreferrer">前往 YouTube 觀看完整影片 ↗</a>
+        {prac.clips.map((c, i) => (
+          <span className="sw-src" key={c.videoId}>
+            影片{prac.clips.length > 1 && ` ${i + 1} `}來源：{c.source.channel}・{c.source.title}{c.source.original && `｜原節目：${c.source.original}`}{' '}
+            <a href={c.source.url} target="_blank" rel="noopener noreferrer">前往 YouTube 觀看 ↗</a>
+          </span>
+        ))}
       </p>
     </div>
   )
@@ -323,6 +330,11 @@ function ClipPlayer({ prac, active, full, rate = 1, aids, narrow }: { prac: SubP
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [errorMsg, setErrorMsg] = useState('')
   const rateRef = useRef(rate)
+  // 目前載入哪一支影片：按「聽」才換，換句不會打斷播放
+  const [cur, setCur] = useState(prac.lines[active]?.clip ?? 0)
+  const curRef = useRef(cur)
+  const first = useRef(prac.clips[cur].videoId).current
+  const clip = prac.clips[cur]
 
   useEffect(() => {
     let cancelled = false
@@ -333,7 +345,7 @@ function ClipPlayer({ prac, active, full, rate = 1, aids, narrow }: { prac: SubP
     loadYouTubeApi().then(() => {
       if (cancelled || !window.YT) return
       player = new window.YT.Player(mount, {
-        videoId: prac.videoId, width: '100%', height: '100%',
+        videoId: first, width: '100%', height: '100%',
         playerVars: full ? { playsinline: 1, rel: 0, cc_load_policy: 0 } : { playsinline: 1, rel: 0, modestbranding: 1, cc_load_policy: 0, controls: 0, disablekb: 1 },
         events: {
           onReady: () => { if (!cancelled) { playerRef.current = player; setStatus('ready') } },
@@ -343,13 +355,16 @@ function ClipPlayer({ prac, active, full, rate = 1, aids, narrow }: { prac: SubP
       })
     }).catch(() => { if (!cancelled) { setStatus('error'); setErrorMsg('無法載入 YouTube 播放器（可能被網路或瀏覽器擋住）。') } })
     return () => { cancelled = true; playerRef.current = null; try { player?.destroy() } catch { /* 已移除 */ } host.innerHTML = '' }
-  }, [prac.videoId, full])
+  }, [first, full])
 
   useEffect(() => {
     if (full) return
-    playLine = l => { const p = playerRef.current; if (!p) return; playing.current = l; arrived.current = false; p.seekTo(l.start, true); p.playVideo() }
+    playLine = l => { const p = playerRef.current; if (!p) return; playing.current = l; arrived.current = false
+      if (l.clip !== curRef.current) { curRef.current = l.clip; setCur(l.clip); p.loadVideoById({ videoId: prac.clips[l.clip].videoId, startSeconds: l.start }) }
+      else { p.seekTo(l.start, true); p.playVideo() }
+    }
     return () => { playLine = null }
-  }, [full])
+  }, [full, prac])
   useEffect(() => { rateRef.current = rate; if (status === 'ready') playerRef.current?.setPlaybackRate(rate) }, [status, rate])
   useEffect(() => {
     if (status !== 'ready' || full) return
@@ -365,8 +380,9 @@ function ClipPlayer({ prac, active, full, rate = 1, aids, narrow }: { prac: SubP
 
   return (
     <div className={`vc-side${narrow ? ' sw-mside' : ''}`}>
-      <div className="dr-frame vc-frame">
+      <div className={`dr-frame vc-frame${clip.portrait ? ' sw-portrait' : ''}`}>
         <div ref={hostRef} className="vc-host" />
+        {aids && !aids.showSub && clip.mask?.map(([a, b]) => <div key={a} className="sw-mask" style={{ top: `${a}%`, height: `${b - a}%` }} aria-hidden />)}
         {status !== 'ready' && <p className="vc-msg">{status === 'error' ? errorMsg : '播放器載入中…'}</p>}
       </div>
       {!full && !narrow && <div className="bk-row">

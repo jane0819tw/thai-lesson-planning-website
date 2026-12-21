@@ -1,0 +1,88 @@
+{
+  "lesson": 12,
+  "title": "嚼飯、擦嘴",
+  "note": "老師用：泰文照影片畫面上的字幕。不想讓學生打的句子加 \"skip\": true。text 是學生頁的整句字幕；zh 只給老師批改參考，學生頁不顯示（學生自己翻）。n 跨影片連續編號，學生交過作業後不要改。mask 是關掉「字幕」時要遮住的範圍（影片框的百分比：[上緣, 下緣]）。",
+  "clips": [
+    {
+      "title": "快點嚼",
+      "videoId": "nS1RARZfAj0",
+      "source": {
+        "title": "斷句拼讀練習-認字L12",
+        "channel": "THAISKR 泰時刻",
+        "url": "https://www.youtube.com/watch?v=nS1RARZfAj0",
+        "original": "泰劇《พิษรัก Poisonous Love》第 6 集（North Star Entertainment）"
+      },
+      "mask": [
+        [72, 100]
+      ],
+      "lines": [
+        {
+          "n": 1,
+          "start": 0,
+          "end": 3.2,
+          "text": "อมข้าวอีกแล้วนะ",
+          "zh": "又把飯含在嘴裡了喔。"
+        },
+        {
+          "n": 2,
+          "start": 3.2,
+          "end": 4.65,
+          "text": "เคี้ยวเลย",
+          "zh": "快嚼。"
+        },
+        {
+          "n": 3,
+          "start": 4.65,
+          "end": 6.35,
+          "text": "เคี้ยวเร็วเร็วสิคะ",
+          "zh": "嚼快一點啊。"
+        }
+      ]
+    },
+    {
+      "title": "擦嘴",
+      "videoId": "dx00SD9lZ7I",
+      "source": {
+        "title": "斷句拼讀練習-L12",
+        "channel": "THAISKR 泰時刻",
+        "url": "https://www.youtube.com/watch?v=dx00SD9lZ7I",
+        "original": "WeTV 戀愛實境節目《LOVE (X)》"
+      },
+      "portrait": true,
+      "mask": [
+        [9, 24],
+        [50, 100]
+      ],
+      "lines": [
+        {
+          "n": 4,
+          "start": 0,
+          "end": 1.55,
+          "text": "เช็ดปากหน่อยไหมคะ",
+          "zh": "要不要擦一下嘴？"
+        },
+        {
+          "n": 5,
+          "start": 1.55,
+          "end": 3.2,
+          "text": "มันเลอะ ใช่",
+          "zh": "嘴巴髒了，對。"
+        },
+        {
+          "n": 6,
+          "start": 3.9,
+          "end": 5.6,
+          "text": "อุ๊ย สายตา",
+          "zh": "哎唷，這個眼神。"
+        },
+        {
+          "n": 7,
+          "start": 9,
+          "end": 10.2,
+          "text": "ห้องเราเตียงยังว่างนะ",
+          "zh": "我的房間還有空床喔。"
+        }
+      ]
+    }
+  ]
+}
