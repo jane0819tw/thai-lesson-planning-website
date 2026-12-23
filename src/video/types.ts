@@ -9,6 +9,11 @@ export interface VideoWord {
 export interface VideoLine {
   /** 這一句開始的秒數；結束時間＝下一句的開始（最後一句＝影片長度） */
   start: number
+  /**
+   * 只在本機影片校對時用：老師在校時模式「打終點」標的這句結束秒數。
+   * 從 end 到下一句 start 之間的畫面要剪掉；跑 scripts/video-trim.py 剪完會拿掉這個欄位
+   */
+  end?: number
   zh: string
   /** true＝字幕不確定，畫面會提醒老師確認 */
   guess?: boolean
