@@ -1,7 +1,6 @@
 {
  "id": "emibonnie-kaohsiung-fanfest",
  "createdAt": "2026-11-24",
- "draft": true,
  "title": "EmiBonnie – Talk (Blush Blossom Fan Fest 2026)",
  "titleZh": "EmiBonnie 高雄粉絲見面會（Blush Blossom Fan Fest 2026）：跟粉絲聊天",
  "youtubeId": "",
@@ -9,7 +8,7 @@
  "duration": 150,
  "topic": "粉絲見面會（聊天）",
  "level": "初中級",
- "note": "影片是老師自己拍攝（2026-11-07 高雄），由 IMG_6425～6427 三段接成一支，再剪掉中文口譯（35 處，共約 2 分 18 秒）和老師標掉的句尾（26 處，約 2 分 12 秒），所以畫面會跳接。沒有字幕，台詞用 Whisper 聽寫並對照同一場活動的 YouTube 自動字幕和口譯內容整理，不確定的句子標 guess。原始三段中間各斷幾秒，「พวกเราก็คิดถึงทุกคนนะคะ」等句沒拍到；尖叫聲中聽不清的短句沒收。音標網站查不到、自己補的：ฮอลล์、สเตจ、เมย์บี、เกาสง、บอนนี่、พี่มี่。",
+ "note": "",
  "lines": [
   {
    "start": 0,
@@ -1481,7 +1480,6 @@
   {
    "start": 109.5,
    "zh": "See you 喔，四月喔。",
-   "guess": true,
    "patterns": [],
    "words": [
     {
@@ -1570,7 +1568,6 @@
   {
    "start": 116.0,
    "zh": "說不定下次就是我們的演唱會來這裡。",
-   "guess": true,
    "patterns": [],
    "words": [
     {
